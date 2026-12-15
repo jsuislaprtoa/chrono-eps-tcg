@@ -49,7 +49,23 @@
             border-radius: 0.85rem;
             overflow: hidden;
         }
-        .card-front { transform: rotateY(180deg); }
+        /* Gestion stricte des pointer-events pour éviter tout blocage du clic 3D */
+        .card-back {
+            z-index: 2;
+            pointer-events: auto;
+        }
+        .card-front {
+            transform: rotateY(180deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .card-flipped .card-back {
+            pointer-events: none;
+        }
+        .card-flipped .card-front {
+            z-index: 3;
+            pointer-events: auto;
+        }
 
         /* Bordures par rareté */
         .rarity-common { border: 2px solid #64748b; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.75); }
@@ -2014,7 +2030,7 @@
 
         function drawOneCardFromExtension(extId, isElite = false, isGodPack = false) {
             if (Math.random() < 0.00005) {
-                return { ...SECRET_CAPEPS_CARD, variant: 'normal' };
+                return { ...SECRET_CAPEPS_CARD, ext: extId, variant: 'normal' };
             }
             const extPool = CARDS_DB.filter(c => c.ext === extId);
             let targetRarity = isGodPack
@@ -2089,7 +2105,8 @@
                 item.isNewVariant = wasFoilUnowned || wasArchiveUnowned;
             });
 
-            saveGame();
+            // Sauvegarde locale immédiate pour éviter toute perte, mais score UI et synchro Cloud gelés jusqu'à révélation complète
+            try { localStorage.setItem('chrono_eps_ecrit1_180_v2', JSON.stringify(gameState)); } catch (e) {}
             updateUI();
 
             const extMeta = EXTENSIONS_META[extId];
@@ -2101,54 +2118,49 @@
             document.getElementById('btn-next-booster').classList.add('hidden');
             document.getElementById('btn-reveal-all').classList.remove('hidden');
 
-            renderPackCards();
+            buildPackCardsDOM();
         }
 
         function isTwoClickRarity(rarity) {
             return rarity === 'epic' || rarity === 'legendary' || rarity === 'mythic' || rarity === 'secret';
         }
 
-        function renderPackCards() {
+        function getBackAuraConfig(rarity) {
+            if (rarity === 'secret') {
+                return { cls: 'back-aura-secret', hint: '🌈 AURA CHROMATIQUE ! 2e clic pour révéler !' };
+            }
+            if (rarity === 'mythic') {
+                return { cls: 'back-aura-mythic', hint: '🔥 AURA MYTHIQUE ! 2e clic pour révéler !' };
+            }
+            if (rarity === 'legendary') {
+                return { cls: 'back-aura-legendary', hint: '👑 AURA LÉGENDAIRE ! 2e clic pour révéler !' };
+            }
+            if (rarity === 'epic') {
+                return { cls: 'back-aura-epic', hint: '💜 AURA ÉPIQUE ! 2e clic pour révéler !' };
+            }
+            return { cls: 'border-2 border-slate-700/80 shadow-2xl', hint: 'Cliquer pour découvrir' };
+        }
+
+        function buildPackCardsDOM() {
             const grid = document.getElementById('cards-reveal-grid');
             grid.innerHTML = '';
 
             currentPack.forEach((card, index) => {
                 const wrapper = document.createElement('div');
-                wrapper.className = 'perspective-1000 w-60 h-[375px] cursor-pointer';
+                wrapper.className = 'perspective-1000 w-60 h-[375px] cursor-pointer select-none';
                 wrapper.id = `pack-card-wrapper-${index}`;
-                wrapper.onclick = () => handlePackCardClick(index, wrapper);
-
-                const isRevealed = revealedIndices.has(index);
-                const hasAura = auraRevealedIndices.has(index);
-
-                let backAuraClass = 'border-2 border-slate-700/80 shadow-2xl';
-                let backHintText = 'Cliquer pour découvrir';
-                if (!isRevealed && hasAura) {
-                    if (card.rarity === 'secret') {
-                        backAuraClass = 'back-aura-secret';
-                        backHintText = '🌈 AURA CHROMATIQUE ! Cliquer pour révéler !';
-                    } else if (card.rarity === 'mythic') {
-                        backAuraClass = 'back-aura-mythic';
-                        backHintText = '🔥 AURA MYTHIQUE ! Cliquer pour révéler !';
-                    } else if (card.rarity === 'legendary') {
-                        backAuraClass = 'back-aura-legendary';
-                        backHintText = '👑 AURA LÉGENDAIRE ! Cliquer pour révéler !';
-                    } else if (card.rarity === 'epic') {
-                        backAuraClass = 'back-aura-epic';
-                        backHintText = '💜 AURA ÉPIQUE ! Cliquer pour révéler !';
-                    }
-                }
+                wrapper.onclick = () => handlePackCardClick(index);
 
                 wrapper.innerHTML = `
-                    <div class="card-inner ${isRevealed ? 'card-flipped' : ''}">
-                        <div class="card-back bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#090d16] ${backAuraClass} flex flex-col items-center justify-center p-4 select-none transition-all duration-300">
+                    <div id="pack-card-inner-${index}" class="card-inner">
+                        <div id="pack-card-back-${index}" class="card-back bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#090d16] border-2 border-slate-700/80 shadow-2xl flex flex-col items-center justify-center p-4 select-none transition-all duration-300">
                             <div class="w-16 h-16 rounded-full border border-slate-600/50 bg-slate-900/80 flex items-center justify-center mb-3 shadow-inner">
                                 <span class="text-2xl">🏛️</span>
                             </div>
                             <span class="font-display text-xs tracking-[0.2em] text-slate-300 font-bold text-center">CHRONO-EPS</span>
                             <span class="text-[10px] text-slate-500 mt-1">ÉCRIT 1 • CAPEPS</span>
-                            <span class="mt-4 px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 text-center font-semibold">
-                                ${backHintText}
+                            <span id="pack-card-hint-${index}" class="mt-4 px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 text-center font-semibold">
+                                Cliquer pour découvrir
                             </span>
                         </div>
                         <div class="card-front">
@@ -2160,7 +2172,48 @@
             });
         }
 
-        function handlePackCardClick(index, wrapperEl) {
+        function activateCardAura(index) {
+            if (auraRevealedIndices.has(index) || revealedIndices.has(index)) return;
+            auraRevealedIndices.add(index);
+
+            const card = currentPack[index];
+            const wrapperEl = document.getElementById(`pack-card-wrapper-${index}`);
+            const backEl = document.getElementById(`pack-card-back-${index}`);
+            const hintEl = document.getElementById(`pack-card-hint-${index}`);
+            const cfg = getBackAuraConfig(card.rarity);
+
+            if (backEl) {
+                backEl.classList.remove('border-2', 'border-slate-700/80', 'shadow-2xl');
+                backEl.classList.add(cfg.cls);
+            }
+            if (hintEl) {
+                hintEl.textContent = cfg.hint;
+                hintEl.classList.add('text-white', 'border-white/30');
+            }
+
+            const rect = wrapperEl ? wrapperEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            if (card.rarity === 'secret') {
+                playTone(523.25, 'sine', 0.5, 0.16);
+                playTone(1046.50, 'triangle', 0.6, 0.14, 0.08);
+                spawnParticles(centerX, centerY, '#ec4899', 45);
+            } else if (card.rarity === 'mythic') {
+                playTone(220, 'sawtooth', 0.55, 0.16);
+                playTone(440, 'triangle', 0.65, 0.16, 0.08);
+                spawnParticles(centerX, centerY, '#f43f5e', 40);
+            } else if (card.rarity === 'legendary') {
+                playTone(329.63, 'triangle', 0.5, 0.15);
+                playTone(659.25, 'sine', 0.6, 0.14, 0.08);
+                spawnParticles(centerX, centerY, '#fbbf24', 32);
+            } else if (card.rarity === 'epic') {
+                playTone(392.00, 'triangle', 0.4, 0.14);
+                spawnParticles(centerX, centerY, '#a855f7', 24);
+            }
+        }
+
+        function handlePackCardClick(index) {
             if (revealedIndices.has(index)) {
                 const c = currentPack[index];
                 if (c.id === 0) openSecretModal();
@@ -2169,40 +2222,29 @@
             }
 
             const card = currentPack[index];
-            const rect = wrapperEl.getBoundingClientRect();
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-
             if (isTwoClickRarity(card.rarity) && !auraRevealedIndices.has(index)) {
-                auraRevealedIndices.add(index);
-                if (card.rarity === 'secret') {
-                    playTone(523.25, 'sine', 0.5, 0.16);
-                    playTone(1046.50, 'triangle', 0.6, 0.14, 0.08);
-                    spawnParticles(centerX, centerY, '#ec4899', 45);
-                } else if (card.rarity === 'mythic') {
-                    playTone(220, 'sawtooth', 0.55, 0.16);
-                    playTone(440, 'triangle', 0.65, 0.16, 0.08);
-                    spawnParticles(centerX, centerY, '#f43f5e', 40);
-                } else if (card.rarity === 'legendary') {
-                    playTone(329.63, 'triangle', 0.5, 0.15);
-                    playTone(659.25, 'sine', 0.6, 0.14, 0.08);
-                    spawnParticles(centerX, centerY, '#fbbf24', 32);
-                } else if (card.rarity === 'epic') {
-                    playTone(392.00, 'triangle', 0.4, 0.14);
-                    spawnParticles(centerX, centerY, '#a855f7', 24);
-                }
-                renderPackCards();
+                activateCardAura(index);
                 return;
             }
 
-            flipCardFaceUp(index, centerX, centerY);
+            flipCardFaceUp(index);
         }
 
-        function flipCardFaceUp(index, centerX, centerY) {
+        function flipCardFaceUp(index) {
             if (revealedIndices.has(index)) return;
             revealedIndices.add(index);
             const card = currentPack[index];
             const rarityInfo = RARITIES[card.rarity];
+            const wrapperEl = document.getElementById(`pack-card-wrapper-${index}`);
+            const innerEl = document.getElementById(`pack-card-inner-${index}`);
+
+            if (innerEl) {
+                innerEl.classList.add('card-flipped');
+            }
+
+            const rect = wrapperEl ? wrapperEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
 
             playRevealSound(card.rarity, card.variant);
             if (card.rarity === 'secret') {
@@ -2224,18 +2266,30 @@
                 spawnParticles(centerX, centerY, '#fde047', 28);
             }
 
-            renderPackCards();
             checkAllRevealed();
         }
 
         function revealAllCards() {
+            const btnRevealAll = document.getElementById('btn-reveal-all');
+            if (btnRevealAll) btnRevealAll.disabled = true;
+
+            let hasHighRarityToAura = false;
             currentPack.forEach((card, idx) => {
-                if (!revealedIndices.has(idx)) {
-                    const wrapper = document.getElementById(`pack-card-wrapper-${idx}`);
-                    const rect = wrapper ? wrapper.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
-                    flipCardFaceUp(idx, rect.left + rect.width / 2, rect.top + rect.height / 2);
+                if (!revealedIndices.has(idx) && isTwoClickRarity(card.rarity) && !auraRevealedIndices.has(idx)) {
+                    activateCardAura(idx);
+                    hasHighRarityToAura = true;
                 }
             });
+
+            const flipDelay = hasHighRarityToAura ? 550 : 0;
+            setTimeout(() => {
+                currentPack.forEach((card, idx) => {
+                    if (!revealedIndices.has(idx)) {
+                        flipCardFaceUp(idx);
+                    }
+                });
+                if (btnRevealAll) btnRevealAll.disabled = false;
+            }, flipDelay);
         }
 
         function checkAllRevealed() {
