@@ -1,0 +1,2906 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrono-EPS TCG : Édition Intégrale (1880 – Aujourd'hui)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-common: #94a3b8;
+            --color-uncommon: #10b981;
+            --color-rare: #3b82f6;
+            --color-epic: #a855f7;
+            --color-legendary: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090c12;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(30, 58, 138, 0.16), transparent 38%),
+                radial-gradient(circle at 88% 82%, rgba(153, 27, 27, 0.14), transparent 38%),
+                radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.06), transparent 55%);
+        }
+
+        .font-display { font-family: 'Cinzel', serif; }
+        .font-serif-quote { font-family: 'Playfair Display', serif; }
+
+        /* Animations du Booster */
+        @keyframes floatBooster {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(0.8deg); }
+        }
+
+        @keyframes shakeHard {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15%, 45%, 75% { transform: translate(-5px, -2px) rotate(-2.5deg); }
+            30%, 60%, 90% { transform: translate(5px, 2px) rotate(2.5deg); }
+        }
+
+        .booster-pack {
+            animation: floatBooster 4.5s ease-in-out infinite;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .booster-pack:hover {
+            transform: scale(1.04) translateY(-4px);
+        }
+
+        .booster-shaking {
+            animation: shakeHard 0.48s ease-in-out !important;
+        }
+
+        /* Retournement de carte 3D */
+        .perspective-1000 { perspective: 1100px; }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .card-flipped .card-inner { transform: rotateY(180deg); }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.85rem;
+            overflow: hidden;
+        }
+
+        .card-front { transform: rotateY(180deg); }
+
+        /* Bordures et Lueurs par Rareté */
+        .rarity-common {
+            border: 2.5px solid #64748b;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.75);
+        }
+
+        .rarity-uncommon {
+            border: 2.5px solid #10b981;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.28);
+        }
+
+        .rarity-rare {
+            border: 2.5px solid #3b82f6;
+            box-shadow: 0 0 22px rgba(59, 130, 246, 0.48);
+        }
+
+        .rarity-epic {
+            border: 2.5px solid #a855f7;
+            box-shadow: 0 0 28px rgba(168, 85, 247, 0.62);
+        }
+
+        .rarity-legendary {
+            border: 3px solid #fbbf24;
+            box-shadow: 0 0 38px rgba(245, 158, 11, 0.85), inset 0 0 16px rgba(251, 191, 36, 0.45);
+        }
+
+        /* Variante Édition Critique / Prestige (Foil Doré Intégral) */
+        .foil-edition {
+            border: 3px solid #fde047 !important;
+            box-shadow: 0 0 32px rgba(250, 204, 21, 0.75), inset 0 0 20px rgba(253, 224, 71, 0.45) !important;
+        }
+
+        .foil-edition::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(253, 224, 71, 0.08) 0px,
+                rgba(253, 224, 71, 0.08) 4px,
+                transparent 4px,
+                transparent 10px
+            );
+            pointer-events: none;
+            z-index: 21;
+        }
+
+        /* Effet Holographique Interactif */
+        .holo-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            mix-blend-mode: color-dodge;
+            background: radial-gradient(
+                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.78) 0%,
+                rgba(255, 255, 255, 0.22) 32%,
+                transparent 72%
+            );
+            z-index: 25;
+        }
+
+        .holo-prism {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            mix-blend-mode: overlay;
+            background: linear-gradient(
+                120deg,
+                transparent 15%,
+                rgba(251, 191, 36, 0.5) 35%,
+                rgba(59, 130, 246, 0.5) 50%,
+                rgba(239, 68, 68, 0.5) 65%,
+                transparent 85%
+            );
+            background-size: 200% 200%;
+            background-position: var(--mouse-x, 50%) var(--mouse-y, 50%);
+            z-index: 24;
+        }
+
+        .card-container:hover .holo-overlay,
+        .card-container:hover .holo-prism {
+            opacity: 1;
+        }
+
+        /* Balayage doré continu pour Légendaires & Foil */
+        @keyframes goldSweep {
+            0% { transform: translateX(-160%) rotate(25deg); }
+            100% { transform: translateX(260%) rotate(25deg); }
+        }
+
+        .legendary-sweep::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 45%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(254, 240, 138, 0.55), transparent);
+            animation: goldSweep 3.2s infinite linear;
+            pointer-events: none;
+            z-index: 22;
+        }
+
+        .tear-perforation {
+            background: repeating-linear-gradient(90deg, #fbbf24, #fbbf24 7px, transparent 7px, transparent 14px);
+        }
+
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #090c12; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Canvas Particules -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- EN-TÊTE PRINCIPAL -->
+    <header class="sticky top-0 z-40 bg-[#0d111a]/95 backdrop-blur-md border-b border-slate-800/90 px-3 sm:px-5 py-2.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+            <!-- Logo & Titre -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 via-amber-500 to-red-700 p-[2px] shadow-lg shadow-amber-500/20 shrink-0">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                        <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display text-base sm:text-xl font-extrabold tracking-wider bg-gradient-to-r from-amber-200 via-white to-amber-300 bg-clip-text text-transparent">
+                            CHRONO-EPS TCG
+                        </h1>
+                        <span class="hidden md:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            Édition Intégrale
+                        </span>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] text-slate-400">Archives Nationales de l'EPS • 1880 – Aujourd'hui</p>
+                </div>
+            </div>
+
+            <!-- Navigation 6 Onglets -->
+            <nav class="flex items-center overflow-x-auto max-w-full bg-slate-950/90 p-1 rounded-xl border border-slate-800 gap-1">
+                <button onclick="switchTab('booster')" id="tab-booster" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-amber-500 text-slate-950 shadow-md">
+                    📦 Boosters
+                </button>
+                <button onclick="switchTab('collection')" id="tab-collection" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
+                    🏛️ Panthéon (<span id="nav-collection-count">0</span>/48)
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
+                    🧠 Quiz & Révision
+                </button>
+                <button onclick="switchTab('duel')" id="tab-duel" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
+                    ⚔️ Duel d'Idées
+                </button>
+                <button onclick="switchTab('timeline')" id="tab-timeline" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
+                    ⏳ Frise 1880–2026
+                </button>
+                <button onclick="switchTab('stats')" id="tab-stats" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
+                    🏆 Quêtes & Stats
+                </button>
+            </nav>
+
+            <!-- Ressources (Crédits, Boosters Gratuits, Son) -->
+            <div class="flex items-center gap-2">
+                <div id="free-packs-badge" onclick="switchTab('booster')" class="hidden cursor-pointer items-center gap-1 bg-emerald-950/90 border border-emerald-500/50 px-2.5 py-1.5 rounded-xl text-emerald-300 text-xs font-bold animate-pulse" title="Boosters offerts disponibles !">
+                    🎁 <span id="free-packs-count">0</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-slate-950 border border-amber-500/30 px-2.5 py-1.5 rounded-xl shadow-inner">
+                    <span class="text-amber-400 text-sm" title="Crédits Académiques">🎓</span>
+                    <span id="credits-display" class="font-bold text-amber-300 text-xs sm:text-sm tabular-nums">600</span>
+                    <button onclick="claimFreeCredits()" title="Recevoir une dotation (+400 Crédits Académiques)" class="ml-1 text-[11px] bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/40 transition font-bold">
+                        +400
+                    </button>
+                </div>
+
+                <button id="sound-toggle" onclick="toggleSound()" class="p-1.5 sm:p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition text-sm" title="Activer/Désactiver le son">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteneur Notifications Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 flex flex-col">
+
+        <!-- ======================================================================
+             ONGLET 1 : OUVERTURE DE BOOSTERS (4 ÉDITIONS THÉMATIQUES)
+             ====================================================================== -->
+        <section id="view-booster" class="flex-grow flex flex-col items-center justify-between gap-5">
+            
+            <!-- Bandeau des Taux de Drop -->
+            <div class="w-full max-w-5xl bg-slate-900/80 border border-slate-800 rounded-2xl p-3 backdrop-blur-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 text-slate-300 font-medium">
+                        <span>Taux par carte (5 cartes / booster) :</span>
+                        <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-semibold">✨ 5% Foil Édition Critique</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded-lg border border-slate-800">
+                            <span class="w-2 h-2 rounded-full bg-slate-400"></span> Commune <strong>60%</strong>
+                        </span>
+                        <span class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded-lg border border-emerald-900/60 text-emerald-400">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Peu commune <strong>25%</strong>
+                        </span>
+                        <span class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded-lg border border-blue-900/60 text-blue-400">
+                            <span class="w-2 h-2 rounded-full bg-blue-400"></span> Rare <strong>10%</strong>
+                        </span>
+                        <span class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded-lg border border-purple-900/60 text-purple-400">
+                            <span class="w-2 h-2 rounded-full bg-purple-400"></span> Épique <strong>4%</strong>
+                        </span>
+                        <span class="flex items-center gap-1 bg-slate-950/80 px-2 py-1 rounded-lg border border-amber-700/60 text-amber-400">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Légendaire <strong>1%</strong>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sélecteur de Booster Thématique -->
+            <div id="booster-selector-bar" class="w-full max-w-5xl grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <button onclick="selectBoosterType('general')" id="btype-general" class="btype-btn text-left p-3 rounded-xl border-2 border-amber-500 bg-slate-900/95 shadow-lg transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-400">ÉDITION GÉNÉRALE</span>
+                        <span class="text-[11px] font-extrabold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded">100 🎓</span>
+                    </div>
+                    <div class="font-display text-sm font-bold text-white mt-1">1880 – Aujourd'hui</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Toutes les 48 archives</div>
+                </button>
+
+                <button onclick="selectBoosterType('fondateurs')" id="btype-fondateurs" class="btype-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-blue-400">PACK FONDATEURS</span>
+                        <span class="text-[11px] font-extrabold text-amber-300 bg-slate-800 px-2 py-0.5 rounded">120 🎓</span>
+                    </div>
+                    <div class="font-display text-sm font-bold text-white mt-1">1880 – 1945</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Gymnastique & Méthode Naturelle</div>
+                </button>
+
+                <button onclick="selectBoosterType('sportivisation')" id="btype-sportivisation" class="btype-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-purple-400">PACK RÉNOVATION</span>
+                        <span class="text-[11px] font-extrabold text-amber-300 bg-slate-800 px-2 py-0.5 rounded">120 🎓</span>
+                    </div>
+                    <div class="font-display text-sm font-bold text-white mt-1">1945 – 1981</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Sportivisation & Psychocinétique</div>
+                </button>
+
+                <button onclick="selectBoosterType('contemporain')" id="btype-contemporain" class="btype-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-400">PACK DIDACTIQUE</span>
+                        <span class="text-[11px] font-extrabold text-amber-300 bg-slate-800 px-2 py-0.5 rounded">120 🎓</span>
+                    </div>
+                    <div class="font-display text-sm font-bold text-white mt-1">1981 – Aujourd'hui</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Éducation Nationale & Praxéologie</div>
+                </button>
+            </div>
+
+            <!-- Scène Centrale : Booster Scellé ou Cartes Révélées -->
+            <div id="stage-area" class="w-full flex-grow flex flex-col items-center justify-center min-h-[430px] my-1">
+                
+                <!-- ÉTAT 1 : LE BOOSTER SCELLÉ -->
+                <div id="closed-booster-state" class="flex flex-col items-center gap-5">
+                    <div id="booster-pack" onclick="openSelectedBooster()" class="booster-pack cursor-pointer relative w-64 sm:w-72 h-96 sm:h-[410px] rounded-2xl bg-gradient-to-b from-[#172033] via-[#0f172a] to-[#1e1b2e] border-2 border-amber-500/70 flex flex-col justify-between overflow-hidden select-none group shadow-[0_22px_50px_-12px_rgba(0,0,0,0.9),0_0_30px_rgba(245,158,11,0.3)]">
+                        
+                        <!-- Liseré tricolore -->
+                        <div class="absolute left-0 top-0 bottom-0 w-1.5 flex flex-col z-20 opacity-85">
+                            <div class="flex-1 bg-blue-600"></div>
+                            <div class="flex-1 bg-white"></div>
+                            <div class="flex-1 bg-red-600"></div>
+                        </div>
+
+                        <!-- Haut du Booster -->
+                        <div class="relative z-10 pt-3.5 pb-2.5 px-4 bg-gradient-to-r from-slate-900 via-amber-950/50 to-slate-900 border-b border-dashed border-amber-400/60 text-center">
+                            <span id="pack-badge-top" class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-bold">Archives Nationales • 5 Cartes</span>
+                            <div class="tear-perforation h-1 w-full mt-2 opacity-75 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+
+                        <!-- Emblème Central -->
+                        <div class="relative z-10 flex flex-col items-center justify-center px-6 text-center my-auto">
+                            <div id="pack-emblem-ring" class="w-28 h-28 rounded-full bg-gradient-to-tr from-blue-900/40 via-amber-500/20 to-red-900/40 border border-amber-400/50 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(245,158,11,0.2)] group-hover:scale-105 transition-transform duration-500">
+                                <svg class="w-16 h-16 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.7)]" viewBox="0 0 64 64" fill="none">
+                                    <path d="M32 10C36 16 39 20 35 26C33 23 31 23 29 26C25 20 28 16 32 10Z" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.5"/>
+                                    <path d="M24 28H40L36 35H28L24 28Z" fill="#D97706" stroke="#FDE68A" stroke-width="1.5"/>
+                                    <path d="M29 35H35L33.5 54H30.5L29 35Z" fill="#92400E" stroke="#FBBF24" stroke-width="1.5"/>
+                                    <path d="M18 46C12 40 12 28 18 22M46 46C52 40 52 28 46 22" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+                                </svg>
+                            </div>
+                            <span id="pack-era-label" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-400">1880 — Aujourd'hui</span>
+                            <h2 id="pack-title-label" class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-wider mt-1 drop-shadow">CHRONO-EPS</h2>
+                            <p id="pack-subtitle-label" class="text-xs text-slate-300 mt-1.5 font-serif-quote italic">Édition Intégrale (48 Archives)</p>
+                        </div>
+
+                        <!-- Pied du Booster -->
+                        <div class="relative z-10 py-3 px-4 bg-slate-950/90 border-t border-amber-500/30 text-center">
+                            <span id="pack-cta-label" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-semibold animate-pulse">
+                                👆 Cliquer pour déchirer (100 🎓)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="openSelectedBooster()" id="btn-open-main" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <span>📦 Ouvrir ce Booster</span>
+                            <span id="btn-open-cost" class="bg-slate-950/20 px-2 py-0.5 rounded-lg text-slate-950 text-sm font-extrabold">100 🎓</span>
+                        </button>
+                        <button onclick="openFreeBooster()" class="px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition">
+                            🎁 Tirage Libre (Gratuit)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ÉTAT 2 : RÉVÉLATION DES 5 CARTES -->
+                <div id="opened-cards-state" class="hidden w-full flex-col items-center gap-5">
+                    <div class="text-center">
+                        <h3 id="reveal-instruction" class="text-lg sm:text-xl font-bold text-amber-200 font-display">
+                            Cliquez sur chaque carte pour révéler l'archive historique !
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Survolez les cartes rares ou Édition Critique pour admirer leur reflet holographique</p>
+                    </div>
+
+                    <!-- Grille des 5 cartes -->
+                    <div id="cards-reveal-grid" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4 w-full max-w-7xl justify-items-center">
+                    </div>
+
+                    <!-- Contrôles Post-Ouverture -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
+                        <button id="btn-reveal-all" onclick="revealAllCards()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg shadow-amber-500/20 transition">
+                            ⚡ Tout révéler
+                        </button>
+                        <button id="btn-next-booster" onclick="resetToBooster()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+                            <span>🔄 Ouvrir un autre Booster</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             ONGLET 2 : PANTHÉON DE L'EPS (COLLECTION + CRAFT + RECYCLAGE)
+             ====================================================================== -->
+        <section id="view-collection" class="hidden flex-col gap-5">
+            
+            <!-- En-tête & Actions -->
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex flex-wrap items-center gap-2">
+                        <span>🏛️ Panthéon des Archives de l'EPS</span>
+                        <span class="text-xs sm:text-sm font-sans font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-3 py-0.5 rounded-full">
+                            <span id="collection-progress-text">0 / 48</span> (<span id="collection-percent">0%</span>)
+                        </span>
+                        <span class="text-xs font-sans font-semibold bg-yellow-500/15 text-yellow-300 border border-yellow-400/40 px-2.5 py-0.5 rounded-full">
+                            ✨ Foil : <span id="foil-progress-text">0 / 48</span>
+                        </span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Explorez les 36 Bâtisseurs et 12 Textes Officiels. Cliquez sur une carte manquante pour la forger via la <strong>Synthèse d'Archives</strong>.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+                    <button onclick="sellAllDuplicates()" id="btn-sell-dupes" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                        <span>♻️ Recycler tous les doublons</span>
+                        <span id="dupes-value-badge" class="bg-emerald-500/20 px-2 py-0.5 rounded-md text-xs font-bold">+0 🎓</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barre de Recherche & Filtres Multiples -->
+            <div class="flex flex-col gap-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80">
+                <div class="flex flex-col md:flex-row gap-2.5 justify-between">
+                    <!-- Recherche -->
+                    <div class="relative flex-grow max-w-md">
+                        <input type="text" id="collection-search" oninput="renderCollection()" placeholder="Rechercher un auteur, un texte, un courant, une œuvre..." class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs sm:text-sm rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-amber-500">
+                        <span class="absolute left-3 top-2.5 text-slate-500 text-xs">🔍</span>
+                    </div>
+
+                    <!-- Filtres Catégorie, Période & Statut -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="category-filter" onchange="renderCollection()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                            <option value="all">Type : Tous (48)</option>
+                            <option value="person">👤 Bâtisseurs (36)</option>
+                            <option value="text">📜 Textes Officiels (12)</option>
+                        </select>
+
+                        <select id="era-filter" onchange="renderCollection()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                            <option value="all">Époque : Toutes</option>
+                            <option value="1880-1918">1880 – 1918 : Gymnastique & Hygiène</option>
+                            <option value="1918-1945">1918 – 1945 : Méthodes & Front Populaire</option>
+                            <option value="1945-1981">1945 – 1981 : Sportivisation & Sciences</option>
+                            <option value="1981-2026">1981 – Aujourd'hui : Éducation Nationale</option>
+                        </select>
+
+                        <select id="ownership-filter" onchange="renderCollection()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                            <option value="all">Statut : Toutes</option>
+                            <option value="owned">Débloquées</option>
+                            <option value="missing">Manquantes (Forgeables)</option>
+                            <option value="foil">✨ Édition Critique (Foil)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Filtres par Rareté -->
+                <div class="flex flex-wrap items-center gap-1.5" id="rarity-filters">
+                    <button onclick="filterCollection('all')" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 transition">
+                        Toutes
+                    </button>
+                    <button onclick="filterCollection('common')" data-filter="common" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Communes (60%)
+                    </button>
+                    <button onclick="filterCollection('uncommon')" data-filter="uncommon" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-emerald-400 hover:bg-slate-700 transition">
+                        Peu communes (25%)
+                    </button>
+                    <button onclick="filterCollection('rare')" data-filter="rare" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-blue-400 hover:bg-slate-700 transition">
+                        Rares (10%)
+                    </button>
+                    <button onclick="filterCollection('epic')" data-filter="epic" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-purple-400 hover:bg-slate-700 transition">
+                        Épiques (4%)
+                    </button>
+                    <button onclick="filterCollection('legendary')" data-filter="legendary" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-amber-400 hover:bg-slate-700 transition">
+                        Légendaires (1%)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille du Panthéon -->
+            <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             ONGLET 3 : QUIZ FLASH & RÉVISION ACTIVE (FLASHCARDS)
+             ====================================================================== -->
+        <section id="view-quiz" class="hidden flex-col gap-6 max-w-4xl mx-auto w-full">
+            
+            <!-- Sélecteur Sous-Mode : Quiz Flash ou Flashcards -->
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white">🧠 Centre d'Entraînement & Révision EPS</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Testez vos connaissances sur les auteurs, dates, œuvres et textes officiels pour gagner des récompenses.</p>
+                </div>
+                <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0">
+                    <button onclick="switchQuizSubmode('quiz')" id="submode-quiz-btn" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
+                        ⚡ Quiz Flash (3 Questions)
+                    </button>
+                    <button onclick="switchQuizSubmode('flashcards')" id="submode-flashcards-btn" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                        🗂️ Flashcards Actives
+                    </button>
+                </div>
+            </div>
+
+            <!-- SOUS-MODE A : QUIZ FLASH -->
+            <div id="quiz-flash-panel" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-7">
+                <!-- Écran d'accueil Quiz -->
+                <div id="quiz-start-screen" class="text-center py-6 space-y-5">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-3xl">
+                        🎓
+                    </div>
+                    <div class="max-w-lg mx-auto space-y-2">
+                        <h3 class="font-display text-xl font-bold text-white">Défi de l'Agrégation & du CAPEPS</h3>
+                        <p class="text-sm text-slate-300">
+                            Répondez à une série de <strong>3 questions</strong> générées aléatoirement à partir des 48 archives historiques.
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-3 pt-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-amber-300 font-semibold">+50 🎓 par bonne réponse</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold">🎁 +1 Booster Gratuit si 3/3 !</span>
+                        </div>
+                    </div>
+                    <button onclick="startQuizSession()" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold shadow-lg shadow-amber-500/25 transition">
+                        Lancer une série de 3 questions
+                    </button>
+                </div>
+
+                <!-- Écran Question Active -->
+                <div id="quiz-question-screen" class="hidden space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span id="quiz-progress-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                            Question 1 / 3
+                        </span>
+                        <span id="quiz-score-live" class="text-xs font-bold text-amber-300">Score : 0 / 3</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span id="quiz-category-tag" class="text-[11px] font-bold uppercase tracking-widest text-amber-400"></span>
+                        <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-white leading-snug"></h3>
+                    </div>
+
+                    <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    </div>
+
+                    <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border text-xs sm:text-sm"></div>
+
+                    <div class="flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition">
+                            Question suivante →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Écran Résultat Quiz -->
+                <div id="quiz-result-screen" class="hidden text-center py-6 space-y-5">
+                    <div id="quiz-result-icon" class="text-5xl">🏆</div>
+                    <h3 id="quiz-result-title" class="font-display text-2xl font-bold text-white"></h3>
+                    <p id="quiz-result-summary" class="text-sm text-slate-300 max-w-md mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="startQuizSession()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">
+                            🔄 Rejouer une série
+                        </button>
+                        <button onclick="switchTab('booster')" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold transition">
+                            📦 Aller aux Boosters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOUS-MODE B : FLASHCARDS DE RÉVISION ACTIVE -->
+            <div id="flashcards-panel" class="hidden bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-7 flex-col items-center gap-6">
+                <div class="text-center max-w-lg">
+                    <h3 class="font-display text-lg font-bold text-amber-300">Révision Active sur vos Cartes Débloquées</h3>
+                    <p class="text-xs text-slate-400 mt-1">Devinez la figure historique ou le texte officiel à partir de son courant, de son œuvre et de sa citation avant de révéler la réponse.</p>
+                </div>
+
+                <div id="flashcard-stage" class="w-full max-w-lg">
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">← Précédente</button>
+                    <button onclick="toggleFlashcardReveal()" id="btn-fc-reveal" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">👁️ Révéler la réponse</button>
+                    <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">Suivante →</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ======================================================================
+             ONGLET 4 : DUEL D'IDÉES (JEU DE CARTES STRATÉGIQUE EN 4 MANCHES)
+             ====================================================================== -->
+        <section id="view-duel" class="hidden flex-col gap-5 max-w-6xl mx-auto w-full">
+            
+            <!-- Bandeau Règles & Score -->
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                        <span>⚔️ Duel d'Idées — Débat Historique</span>
+                        <span class="text-xs font-sans font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40">4 Manches Chronologiques</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Choisissez 1 carte de votre main pour chaque époque. Gagnez des bonus d'<strong>époque (+15)</strong>, de <strong>synergie de courant (+12)</strong> ou déclenchez des <strong>rivalités historiques</strong> !
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="bg-slate-950 border border-slate-800 px-4 py-2 rounded-xl text-center">
+                        <div class="text-[10px] uppercase text-slate-400">Vous</div>
+                        <div id="duel-player-score" class="text-xl font-extrabold text-amber-400">0</div>
+                    </div>
+                    <div class="text-xs font-bold text-slate-500">VS</div>
+                    <div class="bg-slate-950 border border-slate-800 px-4 py-2 rounded-xl text-center">
+                        <div class="text-[10px] uppercase text-slate-400">Académie IA</div>
+                        <div id="duel-ai-score" class="text-xl font-extrabold text-rose-400">0</div>
+                    </div>
+                    <button onclick="startNewDuel()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                        🔄 Nouveau Duel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Indicateur des 4 Manches Chronologiques -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="duel-rounds-bar">
+            </div>
+
+            <!-- Arène Centrale d'Affrontement -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 sm:p-6 flex flex-col items-center gap-5">
+                <div id="duel-round-header" class="text-center">
+                    <span id="duel-era-target" class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40"></span>
+                    <h3 id="duel-criterion-label" class="font-display text-lg sm:text-xl font-bold text-white mt-2"></h3>
+                </div>
+
+                <!-- Zone de confrontation face à face -->
+                <div class="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 items-center justify-items-center gap-4">
+                    <!-- Carte Joueur -->
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs font-bold text-amber-300">Votre Argument</span>
+                        <div id="duel-player-slot" class="w-48 h-64 rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/60 flex items-center justify-center text-center p-4 text-xs text-slate-500">
+                            Sélectionnez une carte ci-dessous
+                        </div>
+                        <div id="duel-player-calc" class="text-xs font-bold text-amber-300 h-5"></div>
+                    </div>
+
+                    <!-- Résultat de la manche -->
+                    <div class="flex flex-col items-center text-center gap-2 px-2">
+                        <div id="duel-vs-badge" class="w-12 h-12 rounded-full bg-slate-950 border border-slate-700 flex items-center justify-center font-display font-bold text-amber-400">
+                            VS
+                        </div>
+                        <p id="duel-synergy-log" class="text-xs text-slate-300 leading-snug min-h-[48px]"></p>
+                        <button id="duel-next-round-btn" onclick="advanceDuelRound()" class="hidden px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-lg transition">
+                            Manche suivante →
+                        </button>
+                    </div>
+
+                    <!-- Carte IA -->
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-xs font-bold text-rose-400">Réplique de l'Académie</span>
+                        <div id="duel-ai-slot" class="w-48 h-64 rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/60 flex items-center justify-center text-center p-4 text-xs text-slate-500">
+                            En attente de votre coup...
+                        </div>
+                        <div id="duel-ai-calc" class="text-xs font-bold text-rose-400 h-5"></div>
+                    </div>
+                </div>
+
+                <!-- Main du Joueur (5 cartes tirées de sa collection) -->
+                <div class="w-full pt-4 border-t border-slate-800">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Votre Main Stratégique (Cliquez pour jouer)</span>
+                        <span id="duel-deck-source" class="text-[11px] text-slate-500"></span>
+                    </div>
+                    <div id="duel-hand-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 justify-items-center">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             ONGLET 5 : FRISE CHRONOLOGIQUE INTERACTIVE (1880 – 2026)
+             ====================================================================== -->
+        <section id="view-timeline" class="hidden flex-col gap-6">
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-6">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">⏳ Frise Chronologique Interactive de l'EPS (1880 – 2026)</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Visualisez les ruptures et continuités de l'éducation physique en France. Chaque carte débloquée illumine sa place dans l'histoire.
+                </p>
+            </div>
+
+            <div id="timeline-container" class="space-y-8">
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             ONGLET 6 : STATISTIQUES, QUÊTES DU PANTHÉON & SAUVEGARDE JSON
+             ====================================================================== -->
+        <section id="view-stats" class="hidden flex-col gap-6 max-w-5xl mx-auto w-full">
+            
+            <!-- Quêtes & Succès du Panthéon -->
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">🏆 Quêtes & Succès du Panthéon</h2>
+                        <p class="text-xs sm:text-sm text-slate-400">Assemblez des ensembles historiques cohérents pour débloquer des récompenses.</p>
+                    </div>
+                </div>
+                <div id="quests-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                </div>
+            </div>
+
+            <!-- Registre des Tirages & Probabilités -->
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">📊 Registre des Tirages & Probabilités</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mb-5">Comparaison en temps réel entre vos tirages cumulés et les taux officiels.</p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-6">
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                        <div class="text-xs text-slate-400">Boosters Ouverts</div>
+                        <div id="stat-boosters" class="text-2xl font-extrabold text-white mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                        <div class="text-xs text-slate-400">Cartes Tirées</div>
+                        <div id="stat-total-cards" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                        <div class="text-xs text-slate-400">Duels Remportés</div>
+                        <div id="stat-duels-won" class="text-2xl font-extrabold text-purple-400 mt-1">0</div>
+                    </div>
+                    <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                        <div class="text-xs text-slate-400">Icônes Légendaires</div>
+                        <div id="stat-legendaries" class="text-2xl font-extrabold text-amber-300 mt-1">0</div>
+                    </div>
+                </div>
+
+                <div class="space-y-3" id="stats-bars-container"></div>
+
+                <!-- Gestion Sauvegarde Export / Import / Reset -->
+                <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportSaveJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+                            💾 Exporter la sauvegarde (.json)
+                        </button>
+                        <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
+                            📂 Importer (.json)
+                            <input type="file" accept=".json" onchange="importSaveJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                    <button onclick="confirmResetSave()" id="btn-reset-save" class="px-4 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 text-xs font-semibold transition">
+                        Réinitialiser les archives
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODALE D'INSPECTION HISTORIQUE & SYNTHÈSE D'ARCHIVES (CRAFT) -->
+    <div id="card-modal" onclick="closeModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div onclick="event.stopPropagation()" class="bg-[#121724] border border-slate-700 rounded-3xl max-w-2xl w-full p-5 sm:p-7 flex flex-col md:flex-row items-center gap-6 shadow-2xl relative my-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold transition">✕</button>
+            
+            <!-- Aperçu Carte Agrandie -->
+            <div id="modal-card-preview" class="w-64 sm:w-72 h-[420px] shrink-0"></div>
+
+            <!-- Fiche Détaillée -->
+            <div class="flex flex-col justify-between text-left w-full space-y-3.5">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="modal-type-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"></span>
+                        <span id="modal-era-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-amber-500/30"></span>
+                        <span id="modal-years-badge" class="text-xs text-slate-400 font-semibold"></span>
+                    </div>
+                    <h3 id="modal-card-title" class="font-display text-xl sm:text-2xl font-bold text-white"></h3>
+                    <p id="modal-card-courant" class="text-xs sm:text-sm font-semibold text-amber-400 mt-0.5"></p>
+                    <p id="modal-card-work" class="text-xs text-slate-400 italic mt-0.5"></p>
+                </div>
+
+                <!-- Citation -->
+                <blockquote id="modal-card-quote" class="font-serif-quote italic text-xs sm:text-sm text-slate-200 bg-slate-950/80 border-l-4 border-amber-500 p-3 rounded-r-xl"></blockquote>
+
+                <!-- Apport historique -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1">Portée historique & institutionnelle</h4>
+                    <p id="modal-card-contribution" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- 3 Statistiques Pédagogiques -->
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+                        <div class="text-[10px] text-slate-400">🏛️ Institution</div>
+                        <div id="modal-stat-inst" class="text-sm font-extrabold text-blue-400 mt-0.5"></div>
+                    </div>
+                    <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+                        <div class="text-[10px] text-slate-400">📚 Pédagogie</div>
+                        <div id="modal-stat-ped" class="text-sm font-extrabold text-emerald-400 mt-0.5"></div>
+                    </div>
+                    <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+                        <div class="text-[10px] text-slate-400">🔬 Science</div>
+                        <div id="modal-stat-sci" class="text-sm font-extrabold text-purple-400 mt-0.5"></div>
+                    </div>
+                </div>
+
+                <!-- Actions : Possession, Recyclage ou Forge (Craft) -->
+                <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <span id="modal-owned-badge" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300"></span>
+                    <div class="flex items-center gap-2">
+                        <button id="modal-craft-btn" onclick="craftCurrentCard()" class="hidden px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shadow-md">
+                            🔨 Forger l'archive
+                        </button>
+                        <button id="modal-sell-btn" onclick="sellSingleDuplicate()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                            ♻️ Recycler 1 doublon
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. CONFIGURATION DES RARETÉS, BOOSTERS & ILLUSTRATIONS SVG
+           ========================================================================== */
+        const RARITIES = {
+            common: {
+                id: 'common', name: 'Commune', rate: 0.60, color: '#94a3b8',
+                textClass: 'text-slate-300', badgeBg: 'bg-slate-800 text-slate-200 border border-slate-600/50',
+                sellValue: 15, craftCost: 60, stars: 1
+            },
+            uncommon: {
+                id: 'uncommon', name: 'Peu commune', rate: 0.25, color: '#10b981',
+                textClass: 'text-emerald-400', badgeBg: 'bg-emerald-950/90 text-emerald-300 border border-emerald-500/50',
+                sellValue: 35, craftCost: 140, stars: 2
+            },
+            rare: {
+                id: 'rare', name: 'Rare', rate: 0.10, color: '#3b82f6',
+                textClass: 'text-blue-400', badgeBg: 'bg-blue-950/90 text-blue-300 border border-blue-500/50',
+                sellValue: 75, craftCost: 300, stars: 3
+            },
+            epic: {
+                id: 'epic', name: 'Épique', rate: 0.04, color: '#a855f7',
+                textClass: 'text-purple-400', badgeBg: 'bg-purple-950/90 text-purple-300 border border-purple-500/50',
+                sellValue: 180, craftCost: 650, stars: 4
+            },
+            legendary: {
+                id: 'legendary', name: 'Légendaire', rate: 0.01, color: '#f59e0b',
+                textClass: 'text-amber-300', badgeBg: 'bg-amber-950/95 text-amber-300 border border-amber-400/70',
+                sellValue: 500, craftCost: 1500, stars: 5
+            }
+        };
+
+        const BOOSTER_TYPES = {
+            general: {
+                id: 'general', title: 'CHRONO-EPS', eraLabel: '1880 — Aujourd\'hui',
+                subtitle: 'Édition Intégrale (48 Archives)', cost: 100,
+                filter: () => true
+            },
+            fondateurs: {
+                id: 'fondateurs', title: 'FONDATEURS', eraLabel: '1880 — 1945',
+                subtitle: 'Gymnastique, Hygiène & Méthode Naturelle', cost: 120,
+                filter: (c) => c.era === '1880-1918' || c.era === '1918-1945'
+            },
+            sportivisation: {
+                id: 'sportivisation', title: 'RÉNOVATION', eraLabel: '1945 — 1981',
+                subtitle: 'Sportivisation, Plein Air & Psychocinétique', cost: 120,
+                filter: (c) => c.era === '1945-1981'
+            },
+            contemporain: {
+                id: 'contemporain', title: 'DIDACTIQUE', eraLabel: '1981 — Aujourd\'hui',
+                subtitle: 'Éducation Nationale, Praxéologie & Programmes', cost: 120,
+                filter: (c) => c.era === '1981-2026'
+            }
+        };
+
+        function generateHistoricalSVG(id, motif, c1, c2) {
+            const motifs = {
+                gym: `
+                    <line x1="20" y1="26" x2="80" y2="26" stroke="${c2}" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="35" y1="26" x2="35" y2="48" stroke="${c1}" stroke-width="2.5"/>
+                    <line x1="65" y1="26" x2="65" y2="48" stroke="${c1}" stroke-width="2.5"/>
+                    <circle cx="35" cy="54" r="6" fill="none" stroke="${c2}" stroke-width="2.5"/>
+                    <circle cx="65" cy="54" r="6" fill="none" stroke="${c2}" stroke-width="2.5"/>
+                    <path d="M25 78 Q50 65 75 78" stroke="${c1}" stroke-width="2" fill="none"/>
+                `,
+                law: `
+                    <path d="M22 38 L50 20 L78 38 Z" fill="${c1}" stroke="${c2}" stroke-width="2"/>
+                    <rect x="26" y="38" width="48" height="6" fill="${c2}"/>
+                    <line x1="32" y1="44" x2="32" y2="72" stroke="${c2}" stroke-width="4"/>
+                    <line x1="44" y1="44" x2="44" y2="72" stroke="${c2}" stroke-width="4"/>
+                    <line x1="56" y1="44" x2="56" y2="72" stroke="${c2}" stroke-width="4"/>
+                    <line x1="68" y1="44" x2="68" y2="72" stroke="${c2}" stroke-width="4"/>
+                    <rect x="22" y="72" width="56" height="6" rx="2" fill="${c1}"/>
+                `,
+                decree: `
+                    <rect x="28" y="18" width="44" height="64" rx="4" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>
+                    <line x1="36" y1="30" x2="64" y2="30" stroke="${c2}" stroke-width="2"/>
+                    <line x1="36" y1="40" x2="64" y2="40" stroke="${c2}" stroke-width="1.5"/>
+                    <line x1="36" y1="48" x2="56" y2="48" stroke="${c2}" stroke-width="1.5"/>
+                    <circle cx="58" cy="66" r="7" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+                `,
+                science: `
+                    <path d="M16 52 H32 L38 32 L46 72 L54 24 L62 62 L68 52 H84" fill="none" stroke="${c2}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="50" cy="50" r="32" fill="none" stroke="${c1}" stroke-width="1.5" stroke-dasharray="4 3"/>
+                `,
+                motion: `
+                    <circle cx="34" cy="34" r="5" fill="${c1}" opacity="0.45"/>
+                    <path d="M34 40 L28 58 M34 44 L42 54 M28 58 L22 74 M28 58 L35 74" stroke="${c1}" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>
+                    <circle cx="50" cy="30" r="5.5" fill="${c1}" opacity="0.75"/>
+                    <path d="M50 37 L46 56 M50 42 L60 50 M46 56 L38 74 M46 56 L55 74" stroke="${c1}" stroke-width="2.5" opacity="0.75" stroke-linecap="round"/>
+                    <circle cx="67" cy="27" r="6" fill="${c2}"/>
+                    <path d="M67 34 L65 54 M67 39 L78 44 M65 54 L56 74 M65 54 L76 74" stroke="${c2}" stroke-width="3" stroke-linecap="round"/>
+                `,
+                nature: `
+                    <path d="M50 22 C35 22 25 35 28 48 C22 52 24 64 36 64 H64 C76 64 78 52 72 48 C75 35 65 22 50 22 Z" fill="${c1}" stroke="${c2}" stroke-width="2"/>
+                    <path d="M50 45 V80 M50 56 L38 46 M50 52 L62 42" stroke="${c2}" stroke-width="3.5" stroke-linecap="round"/>
+                `,
+                olympic: `
+                    <circle cx="34" cy="42" r="10" fill="none" stroke="${c2}" stroke-width="2.5"/>
+                    <circle cx="50" cy="42" r="10" fill="none" stroke="${c1}" stroke-width="2.5"/>
+                    <circle cx="66" cy="42" r="10" fill="none" stroke="${c2}" stroke-width="2.5"/>
+                    <circle cx="42" cy="52" r="10" fill="none" stroke="${c1}" stroke-width="2.5"/>
+                    <circle cx="58" cy="52" r="10" fill="none" stroke="${c1}" stroke-width="2.5"/>
+                    <path d="M50 14 L54 24 L46 24 Z" fill="#fef08a"/>
+                `,
+                network: `
+                    <line x1="50" y1="24" x2="26" y2="52" stroke="${c1}" stroke-width="2"/>
+                    <line x1="50" y1="24" x2="74" y2="52" stroke="${c1}" stroke-width="2"/>
+                    <line x1="26" y1="52" x2="74" y2="52" stroke="${c2}" stroke-width="2" stroke-dasharray="3 2"/>
+                    <line x1="26" y1="52" x2="40" y2="76" stroke="${c1}" stroke-width="2"/>
+                    <line x1="74" y1="52" x2="60" y2="76" stroke="${c1}" stroke-width="2"/>
+                    <line x1="40" y1="76" x2="60" y2="76" stroke="${c2}" stroke-width="2"/>
+                    <circle cx="50" cy="24" r="6" fill="${c2}"/>
+                    <circle cx="26" cy="52" r="5" fill="${c1}" stroke="${c2}" stroke-width="1.5"/>
+                    <circle cx="74" cy="52" r="5" fill="${c1}" stroke="${c2}" stroke-width="1.5"/>
+                    <circle cx="40" cy="76" r="5" fill="${c2}"/>
+                    <circle cx="60" cy="76" r="5" fill="${c2}"/>
+                `,
+                book: `
+                    <path d="M22 28 C34 24 46 28 50 34 C54 28 66 24 78 28 V72 C66 68 54 72 50 78 C46 72 34 68 22 72 Z" fill="${c1}" stroke="${c2}" stroke-width="2.5"/>
+                    <line x1="50" y1="34" x2="50" y2="78" stroke="${c2}" stroke-width="2"/>
+                    <line x1="29" y1="40" x2="43" y2="42" stroke="${c2}" stroke-width="1.5"/>
+                    <line x1="29" y1="50" x2="43" y2="52" stroke="${c2}" stroke-width="1.5"/>
+                    <line x1="57" y1="42" x2="71" y2="40" stroke="${c2}" stroke-width="1.5"/>
+                    <line x1="57" y1="52" x2="71" y2="50" stroke="${c2}" stroke-width="1.5"/>
+                `,
+                tactics: `
+                    <rect x="22" y="24" width="56" height="52" rx="4" fill="none" stroke="${c1}" stroke-width="2.5"/>
+                    <line x1="50" y1="24" x2="50" y2="76" stroke="${c1}" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="35" cy="40" r="4" fill="${c2}"/>
+                    <circle cx="38" cy="62" r="4" fill="${c2}"/>
+                    <path d="M62 36 L68 42 M68 36 L62 42" stroke="#f87171" stroke-width="2.5"/>
+                    <path d="M39 40 Q52 44 62 58" fill="none" stroke="${c2}" stroke-width="2" stroke-dasharray="2 2"/>
+                    <circle cx="64" cy="60" r="3.5" fill="#fef08a"/>
+                `,
+                harmony: `
+                    <path d="M50 20 C65 32 65 48 50 60 C35 48 35 32 50 20 Z" fill="none" stroke="${c2}" stroke-width="2.5"/>
+                    <path d="M30 50 C42 35 58 35 70 50 C58 65 42 65 30 50 Z" fill="none" stroke="${c1}" stroke-width="2.5"/>
+                    <circle cx="50" cy="45" r="5" fill="${c2}"/>
+                    <path d="M26 74 Q50 64 74 74" fill="none" stroke="${c2}" stroke-width="2" stroke-linecap="round"/>
+                `
+            };
+
+            return `
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <defs>
+                        <radialGradient id="grad-card-${id}" cx="50%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="${c1}" stop-opacity="0.34"/>
+                            <stop offset="100%" stop-color="#0b0f19" stop-opacity="0.96"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="100" height="100" fill="url(#grad-card-${id})"/>
+                    <rect x="6" y="6" width="88" height="88" rx="6" fill="none" stroke="${c2}" stroke-width="0.6" opacity="0.35"/>
+                    ${motifs[motif] || motifs.book}
+                </svg>
+            `;
+        }
+
+        /* ==========================================================================
+           2. BASE DE DONNÉES : 48 CARTES HISTORIQUES (36 BÂTISSEURS + 12 TEXTES)
+           ========================================================================== */
+        const CARDS_DB = [
+            // ================= 36 BÂTISSEURS DE L'EPS =================
+            // COMMUNES (13)
+            {
+                id: 1, type: "person", sortYear: 1880, name: "Colonel Amoros", years: "1770 – 1848", era: "1880-1918", rarity: "common",
+                courant: "Gymnastique Amorosienne", work: "Manuel d'Éducation Physique (1830)", motif: "gym", c1: "#64748b", c2: "#cbd5e1",
+                inst: 72, ped: 55, sci: 48,
+                quote: "La gymnastique est la science raisonnée de nos mouvements et de leurs rapports avec nos sens.",
+                contribution: "Son héritage militaire et moral structure les bataillons scolaires et la gymnastique aux agrès au début de la IIIe République (1880)."
+            },
+            {
+                id: 2, type: "person", sortYear: 1881, name: "Eugène Paz", years: "1837 – 1901", era: "1880-1918", rarity: "common",
+                courant: "Gymnastique Conscriptive & Scolaire", work: "La Gymnastique raisonnée (1868)", motif: "gym", c1: "#475569", c2: "#e2e8f0",
+                inst: 68, ped: 58, sci: 50,
+                quote: "Régénérer l'homme physique pour fortifier le citoyen.",
+                contribution: "Fondateur de l'Union des Sociétés de Gymnastique de France (1873), il milite dès 1880 pour rendre la gymnastique obligatoire à l'école."
+            },
+            {
+                id: 3, type: "person", sortYear: 1882, name: "Aristide Rey", years: "1834 – 1901", era: "1880-1918", rarity: "common",
+                courant: "Républicanisme Scolaire", work: "Rapports parlementaires sur l'EP (1880)", motif: "law", c1: "#64748b", c2: "#94a3b8",
+                inst: 74, ped: 50, sci: 45,
+                quote: "L'éducation physique est le complément indispensable de l'instruction civique.",
+                contribution: "Député et rapporteur des commissions scolaires au début de la IIIe République, ardent défenseur de l'intégration de la gymnastique dans les programmes."
+            },
+            {
+                id: 4, type: "person", sortYear: 1882, name: "Jules Ferry", years: "1832 – 1893", era: "1880-1918", rarity: "common",
+                courant: "École Républicaine Obligatoire", work: "Lois Scolaires de 1881–1882", motif: "law", c1: "#334155", c2: "#cbd5e1",
+                inst: 86, ped: 52, sci: 42,
+                quote: "La gymnastique et les exercices militaires figurent au premier rang de l'éducation morale et civique.",
+                contribution: "Inscrit la gymnastique dans les matières obligatoires de l'enseignement primaire public par la loi du 28 mars 1882."
+            },
+            {
+                id: 5, type: "person", sortYear: 1923, name: "Édouard Herriot", years: "1872 – 1957", era: "1918-1945", rarity: "common",
+                courant: "Humanisme Républicain & Éclectisme", work: "Instruction Officielle de 1923", motif: "law", c1: "#475569", c2: "#cbd5e1",
+                inst: 76, ped: 60, sci: 52,
+                quote: "L'école doit former des esprits libres dans des corps robustes.",
+                contribution: "Sous son impulsion politique dans l'entre-deux-guerres, l'EP s'ancre dans l'Instruction Publique et voit naître les premiers IREP."
+            },
+            {
+                id: 6, type: "person", sortYear: 1940, name: "Jean Borotra", years: "1898 – 1994", era: "1918-1945", rarity: "common",
+                courant: "Éducation Générale et Sportive (EGS)", work: "Charte des Sports & IO de 1941", motif: "nature", c1: "#52525b", c2: "#d4d4d8",
+                inst: 79, ped: 56, sci: 46,
+                quote: "Forger la jeunesse par l'effort en plein air et la discipline collective.",
+                contribution: "Commissaire Général à l'EGS (1940–1942), il impose le sport et la méthode naturelle à l'école dans le cadre idéologique de Vichy."
+            },
+            {
+                id: 7, type: "person", sortYear: 1955, name: "Pierre Seurin", years: "1913 – 1983", era: "1945-1981", rarity: "common",
+                courant: "Gymnastique Construite & Rationnelle", work: "Vers une Éducation Physique Méthodique (1949)", motif: "gym", c1: "#64748b", c2: "#e2e8f0",
+                inst: 70, ped: 78, sci: 72,
+                quote: "L'éducation physique doit rester une éducation par des exercices méthodiques et dosés.",
+                contribution: "Secrétaire général de la FFGE et directeur du CREPS de Talence, défenseur d'une EP rationnelle face à la sportivisation intégrale."
+            },
+            {
+                id: 8, type: "person", sortYear: 1968, name: "René Deleplace", years: "1922 – 2010", era: "1945-1981", rarity: "common",
+                courant: "Didactique des Sports Collectifs", work: "Rugby de mouvement – Rugby total (1979)", motif: "tactics", c1: "#475569", c2: "#cbd5e1",
+                inst: 62, ped: 86, sci: 76,
+                quote: "Le joueur doit percevoir, décider et agir en fonction du rapport d'opposition.",
+                contribution: "Révolutionne l'enseignement des sports collectifs en plaçant la tactique et l'adaptabilité perceptive avant la répétition technique isolée."
+            },
+            {
+                id: 9, type: "person", sortYear: 1979, name: "Claude Bayer", years: "1936 – 2018", era: "1945-1981", rarity: "common",
+                courant: "Modélisation des Sports Collectifs", work: "L'Enseignement des jeux sportifs collectifs (1979)", motif: "tactics", c1: "#52525b", c2: "#e4e4e7",
+                inst: 64, ped: 84, sci: 74,
+                quote: "Tous les sports collectifs de démarquage partagent les mêmes principes opérationnels.",
+                contribution: "Formalise les invariants et principes d'action communs en attaque (conserver, progresser, marquer) et en défense."
+            },
+            {
+                id: 10, type: "person", sortYear: 1975, name: "Raymond Thomas", years: "1931 – 2002", era: "1945-1981", rarity: "common",
+                courant: "Psychologie & Histoire du Sport", work: "Histoire de l'Éducation Physique (1985)", motif: "book", c1: "#64748b", c2: "#cbd5e1",
+                inst: 66, ped: 74, sci: 80,
+                quote: "Comprendre les conduites sportives exige d'éclairer leurs ressorts psychologiques.",
+                contribution: "Universitaire prolifique, auteur de nombreux ouvrages de référence en histoire de l'éducation physique et psychologie du sport."
+            },
+            {
+                id: 11, type: "person", sortYear: 1988, name: "Michel Delaunay", years: "1938 – 2020", era: "1981-2026", rarity: "common",
+                courant: "Didactique Scolaire & Groupe de Nantes", work: "Les Activités Physiques et Sportives à l'École", motif: "book", c1: "#475569", c2: "#cbd5e1",
+                inst: 74, ped: 82, sci: 75,
+                quote: "Construire des contenus d'enseignement authentiquement scolaires en EPS.",
+                contribution: "Inspecteur pédagogique et animateur du Groupe de Nantes, figure majeure de l'écriture des programmes et de la didactique de l'EPS."
+            },
+            {
+                id: 12, type: "person", sortYear: 1983, name: "André Rauch", years: "Né en 1942", era: "1981-2026", rarity: "common",
+                courant: "Histoire Culturelle du Corps", work: "Le Souci du corps (1983)", motif: "book", c1: "#52525b", c2: "#d4d4d8",
+                inst: 65, ped: 78, sci: 84,
+                quote: "Chaque époque invente les exercices physiques conformes à sa vision du corps.",
+                contribution: "Historien de l'éducation physique, il éclaire les mutations des normes hygiéniques, esthétiques et pédagogiques."
+            },
+            {
+                id: 13, type: "person", sortYear: 2004, name: "Jean-Luc Ubaldi", years: "Né en 1955", era: "1981-2026", rarity: "common",
+                courant: "Didactique Professionnelle (AE-EPS)", work: "Les Formes de Pratique Scolaire (2004)", motif: "tactics", c1: "#64748b", c2: "#f1f5f9",
+                inst: 68, ped: 88, sci: 78,
+                quote: "Transformer la pratique sociale pour qu'elle devienne un véritable objet d'apprentissage.",
+                contribution: "Figure contemporaine de l'AE-EPS, promoteur des formes de pratique scolaire signifiantes centrées sur ce qu'il y a à apprendre."
+            },
+
+            // PEU COMMUNES (9)
+            {
+                id: 14, type: "person", sortYear: 1888, name: "Fernand Lagrange", years: "1845 – 1909", era: "1880-1918", rarity: "uncommon",
+                courant: "Hygiénisme & Physiologie de l'Exercice", work: "Physiologie des exercices du corps (1888)", motif: "science", c1: "#059669", c2: "#a7f3d0",
+                inst: 75, ped: 78, sci: 88,
+                quote: "L'exercice doit être adapté aux besoins physiologiques et à l'âge de l'enfant.",
+                contribution: "Médecin hygiéniste, il critique l'acrobatie aux agrès et défend les jeux naturels en plein air et la fatigue saine."
+            },
+            {
+                id: 15, type: "person", sortYear: 1922, name: "Irène Popard", years: "1894 – 1950", era: "1918-1945", rarity: "uncommon",
+                courant: "Gymnastique Harmonique & Rythmique", work: "Gymnastique Harmonique (1925)", motif: "harmony", c1: "#10b981", c2: "#d1fae5",
+                inst: 72, ped: 84, sci: 68,
+                quote: "Le mouvement féminin doit allier grâce, rythme naturel et souplesse respiratoire.",
+                contribution: "Première femme diplômée du Cours Supérieur d'EP, créatrice de la gymnastique harmonique qui rénove l'EP féminine."
+            },
+            {
+                id: 16, type: "person", sortYear: 1935, name: "Ernest Loisel", years: "1888 – 1943", era: "1918-1945", rarity: "uncommon",
+                courant: "Pédagogie Nouvelle & Jeu", work: "Les Bases psychologiques de l'EP (1935)", motif: "book", c1: "#047857", c2: "#6ee7b7",
+                inst: 78, ped: 86, sci: 76,
+                quote: "On ne dresse pas un corps, on éduque une personne tout entière par le jeu.",
+                contribution: "Directeur de l'ENSEP, il réhabilite le jeu, le plaisir et l'intérêt psychologique de l'enfant face au formalisme militaire."
+            },
+            {
+                id: 17, type: "person", sortYear: 1937, name: "Jean Zay", years: "1904 – 1944", era: "1918-1945", rarity: "uncommon",
+                courant: "Démocratisation Scolaire (Front Populaire)", work: "Arrêté de la Demi-journée de Plein Air (1937)", motif: "law", c1: "#059669", c2: "#a7f3d0",
+                inst: 88, ped: 76, sci: 62,
+                quote: "Ouvrir l'école sur la vie, la nature et l'épanouissement physique de tous.",
+                contribution: "Ministre de l'Éducation Nationale en 1936–1939, il instaure la demi-journée de plein air et le Brevet Sportif Populaire à l'école."
+            },
+            {
+                id: 18, type: "person", sortYear: 1952, name: "Marie-Thérèse Eyquem", years: "1913 – 1978", era: "1945-1981", rarity: "uncommon",
+                courant: "Sport Féminin & Émancipation", work: "La Femme et le Sport (1944)", motif: "harmony", c1: "#10b981", c2: "#d1fae5",
+                inst: 82, ped: 82, sci: 66,
+                quote: "L'émancipation des femmes passe aussi par la pleine conquête des terrains de sport.",
+                contribution: "Inspectrice de la Jeunesse et des Sports, présidente de la FSFI, pionnière de l'accès des filles à toutes les pratiques sportives."
+            },
+            {
+                id: 19, type: "person", sortYear: 1965, name: "Jacques Ulmann", years: "1913 – 2005", era: "1945-1981", rarity: "uncommon",
+                courant: "Épistémologie & Philosophie de l'EP", work: "De la gymnastique aux sports modernes (1965)", motif: "book", c1: "#047857", c2: "#a7f3d0",
+                inst: 74, ped: 88, sci: 90,
+                quote: "L'éducation physique oscille historiquement entre conformer le corps à la nature ou à la culture.",
+                contribution: "Philosophe, auteur de la thèse monumentale sur l'histoire des doctrines de l'EP, référence absolue de la discipline."
+            },
+            {
+                id: 20, type: "person", sortYear: 1977, name: "Bernard Jeu", years: "1929 – 1991", era: "1945-1981", rarity: "uncommon",
+                courant: "Philosophie & Symbolique Sportive", work: "Le Sport, l'émotion, l'espace (1977)", motif: "olympic", c1: "#059669", c2: "#6ee7b7",
+                inst: 72, ped: 87, sci: 86,
+                quote: "Le sport est une tragédie vécue dans la joie, un espace symbolique d'émotion.",
+                contribution: "Philosophe du sport, il légitime la valeur culturelle, esthétique et émotionnelle du fait sportif dans l'éducation."
+            },
+            {
+                id: 21, type: "person", sortYear: 1990, name: "Jean-Paul Famose", years: "Né en 1941", era: "1981-2026", rarity: "uncommon",
+                courant: "Approche Cognitive & Apprentissage Moteur", work: "Apprentissage moteur et difficulté de la tâche (1990)", motif: "science", c1: "#10b981", c2: "#a7f3d0",
+                inst: 75, ped: 90, sci: 92,
+                quote: "L'aménagement du milieu et de la tâche guide l'apprentissage moteur de l'élève.",
+                contribution: "Introduit les sciences cognitives et le traitement de l'information en EPS pour concevoir les situations d'apprentissage."
+            },
+            {
+                id: 22, type: "person", sortYear: 1991, name: "Annick Davisse", years: "Née en 1942", era: "1981-2026", rarity: "uncommon",
+                courant: "Sociologie Critique & Égalité Filles-Garçons", work: "Sport, école, société : la différence des sexes (1991)", motif: "harmony", c1: "#047857", c2: "#d1fae5",
+                inst: 84, ped: 89, sci: 86,
+                quote: "Pour que l'EPS profite à toutes et tous, il faut interroger nos choix d'activités et d'évaluation.",
+                contribution: "Inspectrice pédagogique régionale, spécialiste de la démocratisation et de la réduction des inégalités sexuées et sociales en EPS."
+            },
+
+            // RARES (7)
+            {
+                id: 23, type: "person", sortYear: 1888, name: "Philippe Tissié", years: "1852 – 1935", era: "1880-1918", rarity: "rare",
+                courant: "Méthode Suédoise & Ligue Girondine", work: "L'Éducation physique et la race (1919)", motif: "science", c1: "#2563eb", c2: "#93c5fd",
+                inst: 86, ped: 84, sci: 88,
+                quote: "L'enfant n'est pas un adulte en miniature ; sa gymnastique doit être hygiénique et corrective.",
+                contribution: "Fondateur de la Ligue Girondine d'Éducation Physique (1888) et des lendits scolaires, ardent promoteur de la gymnastique suédoise de Ling."
+            },
+            {
+                id: 24, type: "person", sortYear: 1888, name: "Paschal Grousset", years: "1844 – 1909", era: "1880-1918", rarity: "rare",
+                courant: "Jeux Scolaires & Ligue Nationale", work: "La Renaissance physique (1888)", motif: "nature", c1: "#3b82f6", c2: "#dbeafe",
+                inst: 85, ped: 86, sci: 70,
+                quote: "Rendez aux écoliers français les jeux de plein air de nos traditions nationales !",
+                contribution: "Fondateur de la Ligue Nationale d'Éducation Physique (1888), opposant à Coubertin, il défend les jeux traditionnels français accessibles à tous."
+            },
+            {
+                id: 25, type: "person", sortYear: 1936, name: "Léo Lagrange", years: "1900 – 1940", era: "1918-1945", rarity: "rare",
+                courant: "Sport Populaire & Loisirs (1936)", work: "Création du Brevet Sportif Populaire (1937)", motif: "olympic", c1: "#1d4ed8", c2: "#93c5fd",
+                inst: 92, ped: 82, sci: 64,
+                quote: "Il ne s'agit pas de fabriquer des champions, mais de donner à toute la jeunesse le goût de l'effort.",
+                contribution: "Sous-secrétaire d'État aux Sports et aux Loisirs en 1936, il démocratise l'accès au sport, crée le BSP et les auberges de jeunesse."
+            },
+            {
+                id: 26, type: "person", sortYear: 1942, name: "Maurice Baquet", years: "1897 – 1965", era: "1945-1981", rarity: "rare",
+                courant: "Sport Éducatif & Méthode INS", work: "Éducation sportive (1942)", motif: "tactics", c1: "#2563eb", c2: "#bfdbfe",
+                inst: 88, ped: 92, sci: 78,
+                quote: "Le sport n'est éducatif que s'il est pensé et adapté pour l'enfant.",
+                contribution: "Directeur technique de l'INS, il pose les fondations pédagogiques de l'initiation sportive éducative en France."
+            },
+            {
+                id: 27, type: "person", sortYear: 1965, name: "Robert Mérand", years: "1921 – 2005", era: "1945-1981", rarity: "rare",
+                courant: "Rénovation Pédagogique & Sport de l'Enfant", work: "Stages de Sète & Revue Éducation Physique et Sport", motif: "tactics", c1: "#3b82f6", c2: "#dbeafe",
+                inst: 84, ped: 94, sci: 84,
+                quote: "Partir de l'activité réelle de l'enfant confronté aux problèmes du jeu sportif.",
+                contribution: "Figure majeure de la FSGT et de l'ENSEP, il impulse le renouveau pédagogique du sport éducatif dès les stages de Sète (1965)."
+            },
+            {
+                id: 28, type: "person", sortYear: 1989, name: "Jacqueline Marsenach", years: "Née en 1932", era: "1981-2026", rarity: "rare",
+                courant: "Didactique de l'EPS & Recherches INRP", work: "EPS : Quel enseignement ? (1991)", motif: "book", c1: "#1d4ed8", c2: "#93c5fd",
+                inst: 86, ped: 95, sci: 92,
+                quote: "Qu'est-ce qui s'enseigne et s'apprend réellement dans les gymnases scolaires ?",
+                contribution: "Chercheuse à l'INRP, pionnière des recherches en didactique de l'EPS et de la transposition didactique des pratiques sociales."
+            },
+            {
+                id: 29, type: "person", sortYear: 1986, name: "Alain Hébrard", years: "Né en 1945", era: "1981-2026", rarity: "rare",
+                courant: "Didactique & Architecture des Programmes", work: "L'EPS : réflexions et perspectives (1986)", motif: "law", c1: "#2563eb", c2: "#dbeafe",
+                inst: 93, ped: 90, sci: 86,
+                quote: "L'EPS vise le développement des conduites motrices et l'accès au patrimoine culturel sportif.",
+                contribution: "Président du Groupe Technique Disciplinaire, il synthétise les apports de la recherche et structure les programmes des années 1990."
+            },
+
+            // ÉPIQUES (4)
+            {
+                id: 30, type: "person", sortYear: 1891, name: "Georges Demenÿ", years: "1850 – 1917", era: "1880-1918", rarity: "epic",
+                courant: "Éducation Physique Scientifique", work: "Les Bases scientifiques de l'EP (1902)", motif: "motion", c1: "#9333ea", c2: "#f3e8ff",
+                inst: 90, ped: 93, sci: 98,
+                quote: "Le mouvement complet, continu et arrondi est la loi de l'économie musculaire.",
+                contribution: "Collaborateur d'Étienne-Jules Marey, inventeur de la chronophotographie du mouvement humain et fondateur du Cours Supérieur d'EP."
+            },
+            {
+                id: 31, type: "person", sortYear: 1962, name: "Maurice Herzog", years: "1919 – 2012", era: "1945-1981", rarity: "epic",
+                courant: "Sportivisation de l'EPS (Gaullisme)", work: "Instructions Officielles de 1962 et 1967", motif: "olympic", c1: "#a855f7", c2: "#fae8ff",
+                inst: 96, ped: 88, sci: 74,
+                quote: "Faire du sport le levier central de l'éducation de la jeunesse française.",
+                contribution: "Vainqueur de l'Annapurna et Haut-Commissaire à la Jeunesse et aux Sports, il orchestre le virage sportif majeur de l'EPS."
+            },
+            {
+                id: 32, type: "person", sortYear: 1971, name: "Jean Le Boulch", years: "1924 – 2001", era: "1945-1981", rarity: "epic",
+                courant: "Psychocinétique & Éducation par le Mouvement", work: "Vers une science du mouvement humain (1971)", motif: "motion", c1: "#7e22ce", c2: "#e9d5ff",
+                inst: 86, ped: 96, sci: 95,
+                quote: "L'éducation par le mouvement vise l'épanouissement psychomoteur global de la personne.",
+                contribution: "Professeur d'EPS et médecin, créateur de la psychocinétique, critique majeur de la sportivisation précoce."
+            },
+            {
+                id: 33, type: "person", sortYear: 1981, name: "Alain Savary", years: "1918 – 1988", era: "1981-2026", rarity: "epic",
+                courant: "Intégration à l'Éducation Nationale", work: "Décret du 28 mai 1981 & Agrégation d'EPS", motif: "law", c1: "#9333ea", c2: "#f3e8ff",
+                inst: 98, ped: 89, sci: 76,
+                quote: "L'éducation physique et sportive est une discipline d'enseignement à part entière.",
+                contribution: "Ministre de l'Éducation Nationale en 1981, il concrétise le rattachement historique de l'EPS au MEN et crée l'agrégation d'EPS (1982)."
+            },
+
+            // LÉGENDAIRES (3)
+            {
+                id: 34, type: "person", sortYear: 1894, name: "Pierre de Coubertin", years: "1863 – 1937", era: "1880-1918", rarity: "legendary",
+                courant: "Rénovation Olympique & Pédagogie Sportive", work: "Pédagogie sportive (1922)", motif: "olympic", c1: "#f59e0b", c2: "#fef08a",
+                inst: 99, ped: 92, sci: 82,
+                quote: "Le sport va chercher la peur pour la dominer, la fatigue pour en triompher, la difficulté pour la vaincre.",
+                contribution: "Rénovateur des Jeux Olympiques modernes (1894) et théoricien de la pédagogie sportive, il a façonné la culture sportive mondiale et scolaire."
+            },
+            {
+                id: 35, type: "person", sortYear: 1912, name: "Georges Hébert", years: "1875 – 1957", era: "1918-1945", rarity: "legendary",
+                courant: "Méthode Naturelle (Hébertisme)", work: "L'Éducation physique par la méthode naturelle (1912)", motif: "nature", c1: "#d97706", c2: "#fef9c3",
+                inst: 95, ped: 98, sci: 90,
+                quote: "Être fort pour être utile.",
+                contribution: "Créateur de la Méthode Naturelle fondée sur 10 familles d'exercices utilitaires en plein air (marcher, courir, sauter, grimper, nager...)."
+            },
+            {
+                id: 36, type: "person", sortYear: 1967, name: "Pierre Parlebas", years: "Né en 1934", era: "1981-2026", rarity: "legendary",
+                courant: "Praxéologie Motrice & Conduites Motrices", work: "Contribution à un lexique commenté (1981)", motif: "network", c1: "#f59e0b", c2: "#ffffff",
+                inst: 94, ped: 99, sci: 99,
+                quote: "L'éducation physique est une pédagogie des conduites motrices.",
+                contribution: "Fondateur de la science de l'action motrice (praxéologie motrice), auteur de 'L'éducation physique en miettes' (1967)."
+            },
+
+            // ================= 12 TEXTES OFFICIELS & RÉFORMES CLÉS =================
+            {
+                id: 37, type: "text", sortYear: 1880, name: "Loi George (1880)", years: "27 janvier 1880", era: "1880-1918", rarity: "uncommon",
+                courant: "Obligation Légale de la Gymnastique", work: "Loi relative à l'enseignement de la gymnastique", motif: "decree", c1: "#059669", c2: "#a7f3d0",
+                inst: 90, ped: 62, sci: 50,
+                quote: "L'enseignement de la gymnastique est obligatoire dans tous les établissements d'instruction publique de garçons.",
+                contribution: "Acte fondateur de l'EPS moderne en France : la gymnastique entre officiellement dans l'école publique sous la IIIe République."
+            },
+            {
+                id: 38, type: "text", sortYear: 1891, name: "Manuel de Gymnastique (1891)", years: "1891", era: "1880-1918", rarity: "common",
+                courant: "Synthèse Hygiénique & Scientifique", work: "Manuel d'exercices gymnastiques et de jeux scolaires", motif: "decree", c1: "#64748b", c2: "#cbd5e1",
+                inst: 78, ped: 72, sci: 76,
+                quote: "Introduire les jeux scolaires et les mouvements rationnels aux côtés de la gymnastique.",
+                contribution: "Rédigé avec le concours de Georges Demenÿ et Fernand Lagrange, il marque le recul de la gymnastique militaire au profit de l'hygiène."
+            },
+            {
+                id: 39, type: "text", sortYear: 1910, name: "Règlement de Joinville (1910)", years: "1910", era: "1880-1918", rarity: "common",
+                courant: "Éclectisme Scientifique", work: "Règlement général d'éducation physique (École de Joinville)", motif: "decree", c1: "#475569", c2: "#e2e8f0",
+                inst: 80, ped: 75, sci: 82,
+                quote: "Fonder les exercices physiques sur les données de la physiologie et de l'anatomie.",
+                contribution: "Consacre l'influence scientifique de Georges Demenÿ et de la gymnastique suédoise au sein de l'École normale de Joinville."
+            },
+            {
+                id: 40, type: "text", sortYear: 1925, name: "Méthode Française (1925)", years: "1925", era: "1918-1945", rarity: "rare",
+                courant: "Doctrine Officielle Éclectique", work: "Règlement général d'éducation physique — Méthode Française", motif: "decree", c1: "#2563eb", c2: "#93c5fd",
+                inst: 91, ped: 80, sci: 82,
+                quote: "Une synthèse raisonnée adaptée aux âges, aux sexes et aux tempéraments.",
+                contribution: "Doctrine officielle de l'entre-deux-guerres unifiant gymnastique suédoise, méthode naturelle et initiation sportive."
+            },
+            {
+                id: 41, type: "text", sortYear: 1940, name: "Charte des Sports (1940)", years: "20 décembre 1940", era: "1918-1945", rarity: "common",
+                courant: "Encadrement Étatique & EGS", work: "Loi relative à l'organisation sportive et à l'EGS", motif: "decree", c1: "#52525b", c2: "#d4d4d8",
+                inst: 84, ped: 58, sci: 50,
+                quote: "Réorganiser le mouvement sportif et placer l'éducation générale au cœur de la jeunesse.",
+                contribution: "Texte majeur de l'État français (Vichy) structurant les fédérations sportives et l'Éducation Générale et Sportive."
+            },
+            {
+                id: 42, type: "text", sortYear: 1959, name: "Circulaire du 20 juin 1959", years: "20 juin 1959", era: "1945-1981", rarity: "uncommon",
+                courant: "Compromis Éclectique & Plein Air", work: "Instructions Officielles de 1959", motif: "decree", c1: "#10b981", c2: "#d1fae5",
+                inst: 86, ped: 82, sci: 76,
+                quote: "Classer les élèves selon leurs aptitudes physiologiques en groupes homogènes.",
+                contribution: "Dernier grand texte d'inspiration médicale et éclectique (leçons en 3 parties et groupes physiologiques) avant le virage sportif."
+            },
+            {
+                id: 43, type: "text", sortYear: 1967, name: "Instructions Officielles de 1967", years: "19 octobre 1967", era: "1945-1981", rarity: "epic",
+                courant: "Sportivisation Officielle de l'EPS", work: "Circulaire du 19 octobre 1967", motif: "decree", c1: "#9333ea", c2: "#f3e8ff",
+                inst: 96, ped: 90, sci: 80,
+                quote: "Les activités physiques et sportives constituent le support privilégié de l'éducation physique.",
+                contribution: "Rupture historique : le sport devient le moyen central de l'EPS scolaire, structuré autour de la maîtrise du milieu, de soi et d'autrui."
+            },
+            {
+                id: 44, type: "text", sortYear: 1975, name: "Loi Mazeaud (1975)", years: "29 octobre 1975", era: "1945-1981", rarity: "rare",
+                courant: "Service Public du Sport & EPS", work: "Loi relative au développement de l'EP et du sport", motif: "decree", c1: "#3b82f6", c2: "#dbeafe",
+                inst: 92, ped: 78, sci: 72,
+                quote: "Le développement de la pratique des activités physiques et sportives est d'intérêt général.",
+                contribution: "Réaffirme le rôle de l'EPS dans l'enseignement (bien que encore rattachée au secrétariat aux Sports) et crée l'INSEP."
+            },
+            {
+                id: 45, type: "text", sortYear: 1981, name: "Décret du 28 mai 1981", years: "28 mai 1981", era: "1981-2026", rarity: "epic",
+                courant: "Rattachement à l'Éducation Nationale", work: "Décret portant transfert des attributions de l'EPS au MEN", motif: "decree", c1: "#a855f7", c2: "#fae8ff",
+                inst: 99, ped: 88, sci: 80,
+                quote: "L'éducation physique et sportive relève désormais du ministère de l'Éducation Nationale.",
+                contribution: "Date charnière : l'EPS quitte Jeunesse et Sports pour rejoindre l'Éducation Nationale, acquérant une pleine légitimité scolaire."
+            },
+            {
+                id: 46, type: "text", sortYear: 1985, name: "Instructions Officielles de 1985", years: "14 novembre 1985", era: "1981-2026", rarity: "rare",
+                courant: "Reconnaissance Disciplinaire & Didactique", work: "Arrêté du 14 novembre 1985 (Collèges)", motif: "decree", c1: "#1d4ed8", c2: "#93c5fd",
+                inst: 94, ped: 92, sci: 88,
+                quote: "L'EPS vise le développement des capacités motrices, l'accès aux pratiques culturelles et la gestion de sa vie physique.",
+                contribution: "Premiers grands textes après le retour au MEN : l'EPS définit ses 3 finalités propres et son autonomie éducative."
+            },
+            {
+                id: 47, type: "text", sortYear: 2008, name: "Programmes Collège (2008)", years: "28 août 2008", era: "1981-2026", rarity: "uncommon",
+                courant: "Compétences Propres & Méthodologiques", work: "Programmes d'enseignement d'EPS pour le collège", motif: "decree", c1: "#047857", c2: "#6ee7b7",
+                inst: 88, ped: 90, sci: 84,
+                quote: "Former un citoyen cultivé, lucide, autonome, physiquement et socialement éduqué.",
+                contribution: "Structuration en 4 Compétences Propres (CP1 à CP4) et Compétences Méthodologiques et Sociales (CMS)."
+            },
+            {
+                id: 48, type: "text", sortYear: 2019, name: "Programmes Lycée (2019)", years: "22 janvier 2019", era: "1981-2026", rarity: "uncommon",
+                courant: "Champs d'Apprentissage (CA1 à CA5)", work: "Programme d'EPS du lycée général et technologique", motif: "decree", c1: "#059669", c2: "#a7f3d0",
+                inst: 90, ped: 92, sci: 86,
+                quote: "Développer sa motricité pour construire un citoyen épanoui et actif tout au long de sa vie.",
+                contribution: "Organisation contemporaine autour de 5 Champs d'Apprentissage et d'Attendus de Fin de Lycée (AFL)."
+            }
+        ];
+
+        /* ==========================================================================
+           3. QUÊTES & SUCCÈS DU PANTHÉON
+           ========================================================================== */
+        const QUESTS_DB = [
+            {
+                id: "medecins_1880",
+                title: "Les 3 Médicaux de 1880",
+                desc: "Débloquez Fernand Lagrange, Philippe Tissié et Georges Demenÿ.",
+                cardIds: [14, 23, 30],
+                rewardCredits: 300,
+                rewardPacks: 1
+            },
+            {
+                id: "virage_1981",
+                title: "Le Virage de 1981",
+                desc: "Débloquez Alain Savary, le Décret du 28 mai 1981 et Alain Hébrard.",
+                cardIds: [33, 45, 29],
+                rewardCredits: 350,
+                rewardPacks: 1
+            },
+            {
+                id: "pionnieres_eps",
+                title: "Les Pionnières de l'EPS",
+                desc: "Débloquez Irène Popard, Marie-Thérèse Eyquem, Jacqueline Marsenach et Annick Davisse.",
+                cardIds: [15, 18, 28, 22],
+                rewardCredits: 400,
+                rewardPacks: 1
+            },
+            {
+                id: "sports_co",
+                title: "Révolution des Sports Collectifs",
+                desc: "Débloquez Maurice Baquet, Robert Mérand, René Deleplace et Claude Bayer.",
+                cardIds: [26, 27, 8, 9],
+                rewardCredits: 300,
+                rewardPacks: 1
+            },
+            {
+                id: "textes_fondateurs",
+                title: "Législateurs de la République",
+                desc: "Débloquez la Loi George (1880), la Méthode Française (1925), les IO de 1967 et les IO de 1985.",
+                cardIds: [37, 40, 43, 46],
+                rewardCredits: 400,
+                rewardPacks: 1
+            },
+            {
+                id: "trinite_legendaire",
+                title: "La Trinité Légendaire",
+                desc: "Réunissez les 3 figures légendaires : Pierre de Coubertin, Georges Hébert et Pierre Parlebas.",
+                cardIds: [34, 35, 36],
+                rewardCredits: 1000,
+                rewardPacks: 2
+            }
+        ];
+
+        /* ==========================================================================
+           4. ÉTAT DU JEU & SAUVEGARDE LOCALE / EXPORT JSON
+           ========================================================================== */
+        let gameState = {
+            credits: 600,
+            freePacks: 1,
+            collection: {},      // { cardId: count }
+            foilCollection: {},  // { cardId: count }
+            claimedQuests: [],   // [ questId ]
+            stats: {
+                boostersOpened: 0,
+                totalCards: 0,
+                duelsWon: 0,
+                byRarity: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 }
+            },
+            soundEnabled: true
+        };
+
+        let selectedBoosterKey = 'general';
+        let currentPack = [];
+        let revealedIndices = new Set();
+        let currentRarityFilter = 'all';
+        let currentModalCardId = null;
+
+        function loadGame() {
+            try {
+                const saved = localStorage.getItem('chrono_eps_tcg_integrale_v2');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    gameState = {
+                        ...gameState,
+                        ...parsed,
+                        stats: { ...gameState.stats, ...(parsed.stats || {}) }
+                    };
+                }
+            } catch (e) {
+                console.warn("Erreur lecture sauvegarde :", e);
+            }
+            updateUI();
+        }
+
+        function saveGame() {
+            try {
+                localStorage.setItem('chrono_eps_tcg_integrale_v2', JSON.stringify(gameState));
+            } catch (e) {
+                console.warn("Erreur sauvegarde :", e);
+            }
+        }
+
+        function exportSaveJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(gameState, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "chrono_eps_tcg_sauvegarde.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast("💾 Sauvegarde exportée en fichier JSON !", "success");
+        }
+
+        function importSaveJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && typeof imported.credits === 'number' && imported.collection) {
+                        gameState = { ...gameState, ...imported };
+                        saveGame();
+                        updateUI();
+                        renderStatsAndQuests();
+                        showToast("📂 Sauvegarde importée avec succès !", "success");
+                    } else {
+                        showToast("Fichier de sauvegarde invalide.", "error");
+                    }
+                } catch (err) {
+                    showToast("Erreur lors de la lecture du fichier JSON.", "error");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        /* ==========================================================================
+           5. SYNTHÉTISEUR AUDIO WEB AUDIO API
+           ========================================================================== */
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            document.getElementById('sound-toggle').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+            saveGame();
+            if (gameState.soundEnabled) {
+                initAudio();
+                playTone(523.25, 'sine', 0.1, 0.1);
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.2, volume = 0.14, delay = 0) {
+            if (!gameState.soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + delay + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration + 0.05);
+            } catch (e) {}
+        }
+
+        function playBoosterTearSound() {
+            if (!gameState.soundEnabled) return;
+            try {
+                initAudio();
+                const bufferSize = audioCtx.sampleRate * 0.35;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+                filter.frequency.exponentialRampToValueAtTime(4200, audioCtx.currentTime + 0.35);
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function playRevealSound(rarity, isFoil = false) {
+            if (!gameState.soundEnabled) return;
+            if (isFoil) {
+                playTone(880, 'sine', 0.3, 0.15);
+                playTone(1318.51, 'triangle', 0.4, 0.12, 0.08);
+            }
+            switch (rarity) {
+                case 'common': playTone(329.63, 'triangle', 0.15, 0.12); break;
+                case 'uncommon':
+                    playTone(440, 'triangle', 0.2, 0.15);
+                    playTone(554.37, 'sine', 0.25, 0.12, 0.06);
+                    break;
+                case 'rare':
+                    playTone(523.25, 'sine', 0.3, 0.18);
+                    playTone(659.25, 'sine', 0.35, 0.18, 0.08);
+                    playTone(783.99, 'triangle', 0.45, 0.15, 0.16);
+                    break;
+                case 'epic':
+                    [440, 554.37, 659.25, 880].forEach((f, idx) => playTone(f, 'sawtooth', 0.45, 0.09, idx * 0.07));
+                    break;
+                case 'legendary':
+                    [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, idx) => {
+                        playTone(f, 'triangle', 0.85, 0.16, idx * 0.08);
+                        playTone(f * 1.5, 'sine', 0.95, 0.08, idx * 0.08);
+                    });
+                    break;
+            }
+        }
+
+        /* ==========================================================================
+           6. SYSTÈME DE PARTICULES VISUELLES
+           ========================================================================== */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function spawnParticles(x, y, color, count = 30) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 6;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    size: 2 + Math.random() * 4,
+                    color, alpha: 1,
+                    decay: 0.015 + Math.random() * 0.02
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.12;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) particles.splice(i, 1);
+                else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* ==========================================================================
+           7. LOGIQUE DES BOOSTERS THÉMATIQUES & TIRAGE (60/25/10/4/1 + 5% FOIL)
+           ========================================================================== */
+        function selectBoosterType(typeKey) {
+            selectedBoosterKey = typeKey;
+            const bType = BOOSTER_TYPES[typeKey];
+
+            document.querySelectorAll('.btype-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-amber-500', 'bg-slate-900/95', 'shadow-lg');
+                btn.classList.add('border', 'border-slate-800', 'bg-slate-900/60');
+            });
+            const activeBtn = document.getElementById(`btype-${typeKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border', 'border-slate-800', 'bg-slate-900/60');
+                activeBtn.classList.add('border-2', 'border-amber-500', 'bg-slate-900/95', 'shadow-lg');
+            }
+
+            document.getElementById('pack-era-label').textContent = bType.eraLabel;
+            document.getElementById('pack-title-label').textContent = bType.title;
+            document.getElementById('pack-subtitle-label').textContent = bType.subtitle;
+            updateBoosterCostLabels();
+        }
+
+        function updateBoosterCostLabels() {
+            const bType = BOOSTER_TYPES[selectedBoosterKey];
+            if (gameState.freePacks > 0) {
+                document.getElementById('pack-cta-label').textContent = `🎁 Utiliser 1 Booster Offert (${gameState.freePacks} disp.)`;
+                document.getElementById('btn-open-cost').textContent = `🎁 Offert (${gameState.freePacks})`;
+            } else {
+                document.getElementById('pack-cta-label').textContent = `👆 Cliquer pour déchirer (${bType.cost} 🎓)`;
+                document.getElementById('btn-open-cost').textContent = `${bType.cost} 🎓`;
+            }
+        }
+
+        function rollRarity() {
+            const rand = Math.random();
+            if (rand < 0.60) return 'common';
+            if (rand < 0.85) return 'uncommon';
+            if (rand < 0.95) return 'rare';
+            if (rand < 0.99) return 'epic';
+            return 'legendary';
+        }
+
+        function generatePack(typeKey) {
+            const bType = BOOSTER_TYPES[typeKey] || BOOSTER_TYPES.general;
+            const eligibleCards = CARDS_DB.filter(bType.filter);
+            const pack = [];
+
+            for (let i = 0; i < 5; i++) {
+                const rarity = rollRarity();
+                let pool = eligibleCards.filter(c => c.rarity === rarity);
+                // Fallback si une époque spécifique n'a pas de carte d'une rareté précise
+                if (pool.length === 0) {
+                    pool = CARDS_DB.filter(c => c.rarity === rarity);
+                }
+                const chosenCard = pool[Math.floor(Math.random() * pool.length)];
+                const isFoil = Math.random() < 0.05; // 5% de chance Édition Critique (Foil)
+                const isNew = !gameState.collection[chosenCard.id];
+
+                gameState.collection[chosenCard.id] = (gameState.collection[chosenCard.id] || 0) + 1;
+                if (isFoil) {
+                    gameState.foilCollection[chosenCard.id] = (gameState.foilCollection[chosenCard.id] || 0) + 1;
+                }
+                gameState.stats.totalCards++;
+                gameState.stats.byRarity[rarity]++;
+
+                pack.push({ ...chosenCard, isNew, isFoil });
+            }
+
+            const order = { common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5 };
+            pack.sort((a, b) => (order[a.rarity] + (a.isFoil ? 0.5 : 0)) - (order[b.rarity] + (b.isFoil ? 0.5 : 0)));
+            return pack;
+        }
+
+        function openSelectedBooster() {
+            const bType = BOOSTER_TYPES[selectedBoosterKey];
+            if (gameState.freePacks > 0) {
+                gameState.freePacks--;
+                triggerBoosterOpening(selectedBoosterKey);
+            } else if (gameState.credits >= bType.cost) {
+                gameState.credits -= bType.cost;
+                triggerBoosterOpening(selectedBoosterKey);
+            } else {
+                showToast("Crédits insuffisants ! Réussissez un Quiz Flash, recyclez vos doublons ou cliquez sur +400 🎓", "error");
+            }
+        }
+
+        function openFreeBooster() {
+            triggerBoosterOpening(selectedBoosterKey);
+        }
+
+        function triggerBoosterOpening(typeKey) {
+            const packEl = document.getElementById('booster-pack');
+            if (packEl.classList.contains('booster-shaking')) return;
+
+            packEl.classList.add('booster-shaking');
+            playBoosterTearSound();
+
+            const rect = packEl.getBoundingClientRect();
+            spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, '#fbbf24', 45);
+
+            setTimeout(() => {
+                packEl.classList.remove('booster-shaking');
+                gameState.stats.boostersOpened++;
+                currentPack = generatePack(typeKey);
+                revealedIndices.clear();
+                checkQuestsProgress(true);
+                saveGame();
+                updateUI();
+                renderPackStage();
+            }, 480);
+        }
+
+        function renderPackStage() {
+            document.getElementById('closed-booster-state').classList.add('hidden');
+            document.getElementById('booster-selector-bar').classList.add('hidden');
+            const openedState = document.getElementById('opened-cards-state');
+            openedState.classList.remove('hidden');
+            openedState.classList.add('flex');
+
+            document.getElementById('btn-reveal-all').classList.remove('hidden');
+            document.getElementById('btn-next-booster').classList.add('hidden');
+            document.getElementById('reveal-instruction').textContent = "Cliquez sur chaque carte pour révéler l'archive historique !";
+
+            const grid = document.getElementById('cards-reveal-grid');
+            grid.innerHTML = '';
+
+            currentPack.forEach((card, index) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'perspective-1000 w-56 sm:w-52 md:w-56 h-[355px] cursor-pointer select-none';
+                wrapper.id = `reveal-slot-${index}`;
+                wrapper.onclick = () => revealCard(index);
+
+                const glowHint = card.rarity === 'legendary' || card.isFoil
+                    ? 'shadow-[0_0_28px_rgba(245,158,11,0.8)] border-amber-400' 
+                    : card.rarity === 'epic' 
+                        ? 'shadow-[0_0_22px_rgba(168,85,247,0.6)] border-purple-400' 
+                        : 'border-amber-500/40';
+
+                wrapper.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-back bg-gradient-to-br from-[#162033] via-[#0f172a] to-[#1e1b2e] border-2 ${glowHint} flex flex-col items-center justify-center p-4 shadow-xl hover:scale-[1.02] transition-transform">
+                            <div class="w-full h-full border border-amber-500/30 rounded-lg flex flex-col items-center justify-center relative overflow-hidden p-3 text-center">
+                                <div class="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-400/40 flex items-center justify-center mb-3">
+                                    <span class="font-display text-lg font-bold text-amber-300">EPS</span>
+                                </div>
+                                <span class="font-display text-xs tracking-widest text-amber-200">CHRONO-EPS</span>
+                                <span class="text-[10px] text-slate-400 mt-1">Archive Scellée</span>
+                                <span class="text-[11px] text-amber-400/90 mt-4 font-semibold animate-pulse">👆 Révéler</span>
+                            </div>
+                        </div>
+                        <div class="card-front">
+                            ${buildCardHTML(card, card.isNew, null, card.isFoil)}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(wrapper);
+            });
+        }
+
+        function revealCard(index) {
+            if (revealedIndices.has(index)) return;
+            revealedIndices.add(index);
+
+            const slot = document.getElementById(`reveal-slot-${index}`);
+            const card = currentPack[index];
+            slot.classList.add('card-flipped');
+
+            const cardEl = slot.querySelector('.card-container');
+            if (cardEl) attachHoloEffect(cardEl);
+
+            playRevealSound(card.rarity, card.isFoil);
+            const rect = slot.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            if (card.isFoil) {
+                spawnParticles(centerX, centerY, '#fde047', 50);
+                showToast(`✨ ÉDITION CRITIQUE (FOIL) ! ${card.name} !`, 'legendary');
+            } else if (card.rarity === 'rare') {
+                spawnParticles(centerX, centerY, '#3b82f6', 25);
+            } else if (card.rarity === 'epic') {
+                spawnParticles(centerX, centerY, '#a855f7', 45);
+            } else if (card.rarity === 'legendary') {
+                spawnParticles(centerX, centerY, '#fbbf24', 85);
+                showToast(`🏛️ ARCHIVE LÉGENDAIRE ! ${card.name} !`, 'legendary');
+            }
+
+            if (revealedIndices.size === currentPack.length) {
+                document.getElementById('btn-reveal-all').classList.add('hidden');
+                document.getElementById('btn-next-booster').classList.remove('hidden');
+                document.getElementById('reveal-instruction').textContent = "Booster révélé ! Toutes les archives ont rejoint votre Panthéon.";
+            }
+        }
+
+        function revealAllCards() {
+            currentPack.forEach((_, idx) => {
+                if (!revealedIndices.has(idx)) setTimeout(() => revealCard(idx), idx * 120);
+            });
+        }
+
+        function resetToBooster() {
+            document.getElementById('opened-cards-state').classList.add('hidden');
+            document.getElementById('opened-cards-state').classList.remove('flex');
+            document.getElementById('closed-booster-state').classList.remove('hidden');
+            document.getElementById('booster-selector-bar').classList.remove('hidden');
+            updateBoosterCostLabels();
+        }
+
+        /* ==========================================================================
+           8. RENDU HTML D'UNE CARTE HISTORIQUE & REFLET HOLOGRAPHIQUE
+           ========================================================================== */
+        function buildCardHTML(card, isNewBadge = false, ownedCount = null, isFoil = false) {
+            const rarityInfo = RARITIES[card.rarity];
+            const isHolo = ['rare', 'epic', 'legendary'].includes(card.rarity) || isFoil;
+            const isLegendary = card.rarity === 'legendary' || isFoil;
+            const stars = '★'.repeat(rarityInfo.stars);
+            const typeIcon = card.type === 'text' ? '📜' : '👤';
+
+            return `
+                <div class="card-container relative w-full h-full bg-[#111622] rounded-xl rarity-${card.rarity} ${isFoil ? 'foil-edition' : ''} ${isLegendary ? 'legendary-sweep' : ''} flex flex-col justify-between overflow-hidden text-left">
+                    ${isHolo ? '<div class="holo-prism"></div><div class="holo-overlay"></div>' : ''}
+                    
+                    <!-- En-tête -->
+                    <div class="px-2.5 pt-2 pb-1.5 bg-slate-950/90 border-b border-white/10 z-10">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-bold text-slate-400">${typeIcon} #${String(card.id).padStart(2, '0')}</span>
+                            <span class="text-[10px] font-semibold text-amber-300/90">${card.years}</span>
+                        </div>
+                        <h4 class="text-xs sm:text-[13px] font-bold text-white leading-tight truncate mt-0.5" title="${card.name}">
+                            ${card.name}
+                        </h4>
+                    </div>
+
+                    <!-- Illustration SVG -->
+                    <div class="relative h-28 sm:h-32 w-full overflow-hidden shrink-0 border-b border-white/10">
+                        ${generateHistoricalSVG(card.id, card.motif, card.c1, card.c2)}
+                        
+                        ${isFoil ? `
+                            <span class="absolute bottom-1.5 left-1.5 z-20 px-1.5 py-0.5 rounded bg-yellow-400/95 text-slate-950 font-extrabold text-[8px] uppercase tracking-wider shadow">
+                                ✨ Édition Critique
+                            </span>
+                        ` : ''}
+
+                        ${isNewBadge ? `
+                            <span class="absolute top-1.5 left-1.5 z-20 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[9px] shadow-md animate-bounce">
+                                NOUVEAU
+                            </span>
+                        ` : ''}
+
+                        ${ownedCount !== null && ownedCount > 0 ? `
+                            <span class="absolute top-1.5 right-1.5 z-20 px-2 py-0.5 rounded-full bg-slate-950/90 border border-white/20 text-white font-bold text-[10px]">
+                                x${ownedCount}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- Corps : Courant, Œuvre & Citation -->
+                    <div class="px-2.5 py-2 flex-grow flex flex-col justify-between bg-gradient-to-b from-[#131927] to-[#0c1018] z-10">
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wide ${rarityInfo.textClass} truncate" title="${card.courant}">
+                                ${card.courant}
+                            </div>
+                            <div class="text-[9px] text-slate-400 truncate mt-0.5" title="${card.work}">
+                                ${card.work}
+                            </div>
+                            <p class="font-serif-quote italic text-[10px] text-slate-300 line-clamp-2 mt-1 leading-snug">
+                                « ${card.quote} »
+                            </p>
+                        </div>
+
+                        <!-- Pied de carte : Rareté & 3 Stats -->
+                        <div class="pt-1.5 mt-1 border-t border-slate-800/90 flex flex-col gap-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${rarityInfo.badgeBg}">
+                                    ${rarityInfo.name}
+                                </span>
+                                <span class="text-[10px] tracking-tighter ${rarityInfo.textClass}">${stars}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] font-semibold text-slate-400">
+                                <span title="Influence Institutionnelle">🏛️ ${card.inst}</span>
+                                <span title="Innovation Pédagogique">📚 ${card.ped}</span>
+                                <span title="Impact Scientifique">🔬 ${card.sci}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function attachHoloEffect(cardEl) {
+            cardEl.addEventListener('mousemove', (e) => {
+                const rect = cardEl.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                cardEl.style.setProperty('--mouse-x', `${x}%`);
+                cardEl.style.setProperty('--mouse-y', `${y}%`);
+            });
+        }
+
+        /* ==========================================================================
+           9. PANTHÉON (COLLECTION), RECYCLAGE & SYNTHÈSE D'ARCHIVES (CRAFT)
+           ========================================================================== */
+        function filterCollection(rarity) {
+            currentRarityFilter = rarity;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === rarity) {
+                    btn.classList.remove('bg-slate-800');
+                    btn.classList.add('bg-amber-500', 'text-slate-950');
+                } else {
+                    btn.classList.add('bg-slate-800');
+                    btn.classList.remove('bg-amber-500', 'text-slate-950');
+                }
+            });
+            renderCollection();
+        }
+
+        function renderCollection() {
+            const grid = document.getElementById('collection-grid');
+            const ownershipFilter = document.getElementById('ownership-filter').value;
+            const eraFilter = document.getElementById('era-filter').value;
+            const categoryFilter = document.getElementById('category-filter').value;
+            const searchQuery = document.getElementById('collection-search').value.trim().toLowerCase();
+
+            grid.innerHTML = '';
+
+            const sortedCards = [...CARDS_DB].sort((a, b) => a.sortYear - b.sortYear || a.id - b.id);
+
+            const filtered = sortedCards.filter(card => {
+                const count = gameState.collection[card.id] || 0;
+                const hasFoil = (gameState.foilCollection[card.id] || 0) > 0;
+
+                if (currentRarityFilter !== 'all' && card.rarity !== currentRarityFilter) return false;
+                if (categoryFilter !== 'all' && card.type !== categoryFilter) return false;
+                if (eraFilter !== 'all' && card.era !== eraFilter) return false;
+                if (ownershipFilter === 'owned' && count === 0) return false;
+                if (ownershipFilter === 'missing' && count > 0) return false;
+                if (ownershipFilter === 'foil' && !hasFoil) return false;
+
+                if (searchQuery) {
+                    const hay = `${card.name} ${card.courant} ${card.work} ${card.years} ${card.contribution}`.toLowerCase();
+                    if (!hay.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">Aucune archive ne correspond à vos critères de recherche.</div>`;
+                return;
+            }
+
+            filtered.forEach(card => {
+                const count = gameState.collection[card.id] || 0;
+                const hasFoil = (gameState.foilCollection[card.id] || 0) > 0;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'h-[355px] cursor-pointer transition-transform hover:-translate-y-1';
+
+                if (count > 0) {
+                    wrapper.innerHTML = buildCardHTML(card, false, count, hasFoil);
+                    const cardEl = wrapper.querySelector('.card-container');
+                    attachHoloEffect(cardEl);
+                    wrapper.onclick = () => openCardModal(card);
+                } else {
+                    const rarityInfo = RARITIES[card.rarity];
+                    const typeLabel = card.type === 'text' ? '📜 Texte Officiel' : '👤 Bâtisseur';
+                    wrapper.onclick = () => openCardModal(card);
+                    wrapper.innerHTML = `
+                        <div class="w-full h-full rounded-xl bg-slate-900/55 hover:bg-slate-900/80 border-2 border-dashed border-slate-800 hover:border-amber-500/40 flex flex-col items-center justify-between p-4 opacity-75 hover:opacity-100 transition">
+                            <div class="w-full flex justify-between items-center text-[10px] text-slate-500 font-semibold">
+                                <span>#${String(card.id).padStart(2, '0')} • ${typeLabel}</span>
+                                <span>${card.years}</span>
+                            </div>
+                            <div class="flex flex-col items-center text-center my-auto px-2">
+                                <span class="text-3xl mb-2 opacity-50">${card.type === 'text' ? '📜' : '🔒'}</span>
+                                <span class="text-xs font-bold text-slate-300">${card.name}</span>
+                                <span class="text-[10px] text-slate-500 mt-1">${card.era}</span>
+                                <span class="mt-3 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                                    🔨 Forger (${rarityInfo.craftCost} 🎓)
+                                </span>
+                            </div>
+                            <div class="w-full text-center text-[10px] font-semibold ${rarityInfo.textClass} border-t border-slate-800/80 pt-2">
+                                Rareté : ${rarityInfo.name}
+                            </div>
+                        </div>
+                    `;
+                }
+                grid.appendChild(wrapper);
+            });
+        }
+
+        function calculateDuplicatesValue() {
+            let totalCredits = 0;
+            let dupeCount = 0;
+            for (const [idStr, count] of Object.entries(gameState.collection)) {
+                if (count > 1) {
+                    const card = CARDS_DB.find(c => c.id === Number(idStr));
+                    if (card) {
+                        const extra = count - 1;
+                        dupeCount += extra;
+                        totalCredits += extra * RARITIES[card.rarity].sellValue;
+                    }
+                }
+            }
+            return { totalCredits, dupeCount };
+        }
+
+        function sellAllDuplicates() {
+            const { totalCredits, dupeCount } = calculateDuplicatesValue();
+            if (dupeCount === 0) {
+                showToast("Aucun doublon à recycler dans votre Panthéon.", "info");
+                return;
+            }
+            for (const [idStr, count] of Object.entries(gameState.collection)) {
+                if (count > 1) gameState.collection[idStr] = 1;
+            }
+            gameState.credits += totalCredits;
+            playTone(659.25, 'sine', 0.15, 0.15);
+            playTone(880, 'sine', 0.25, 0.15, 0.1);
+            showToast(`♻️ ${dupeCount} doublon(s) recyclé(s) pour +${totalCredits} 🎓 !`, "success");
+            saveGame();
+            updateUI();
+            renderCollection();
+        }
+
+        /* ==========================================================================
+           10. MODALE HISTORIQUE, CRAFT & RECYCLAGE INDIVIDUEL
+           ========================================================================== */
+        function openCardModal(card) {
+            currentModalCardId = card.id;
+            const count = gameState.collection[card.id] || 0;
+            const hasFoil = (gameState.foilCollection[card.id] || 0) > 0;
+            const rarityInfo = RARITIES[card.rarity];
+
+            document.getElementById('modal-card-preview').innerHTML = buildCardHTML(card, false, count > 0 ? count : null, hasFoil);
+            const cardEl = document.querySelector('#modal-card-preview .card-container');
+            if (cardEl) attachHoloEffect(cardEl);
+
+            document.getElementById('modal-type-badge').textContent = card.type === 'text' ? '📜 Texte Officiel' : '👤 Bâtisseur EPS';
+            document.getElementById('modal-era-badge').textContent = `Période ${card.era}`;
+            document.getElementById('modal-years-badge').textContent = card.years;
+            document.getElementById('modal-card-title').textContent = card.name;
+            document.getElementById('modal-card-courant').textContent = card.courant;
+            document.getElementById('modal-card-work').textContent = `Référence : ${card.work}`;
+            document.getElementById('modal-card-quote').textContent = `« ${card.quote} »`;
+            document.getElementById('modal-card-contribution').textContent = card.contribution;
+
+            document.getElementById('modal-stat-inst').textContent = `${card.inst} / 100`;
+            document.getElementById('modal-stat-ped').textContent = `${card.ped} / 100`;
+            document.getElementById('modal-stat-sci').textContent = `${card.sci} / 100`;
+
+            const ownedBadge = document.getElementById('modal-owned-badge');
+            const sellBtn = document.getElementById('modal-sell-btn');
+            const craftBtn = document.getElementById('modal-craft-btn');
+
+            if (count > 0) {
+                ownedBadge.textContent = `Possédée : ${count} ex.${hasFoil ? ' (dont ✨ Foil)' : ''}`;
+                craftBtn.classList.add('hidden');
+                if (count > 1) {
+                    sellBtn.classList.remove('hidden');
+                    sellBtn.textContent = `♻️ Recycler 1 doublon (+${rarityInfo.sellValue} 🎓)`;
+                } else {
+                    sellBtn.classList.add('hidden');
+                }
+            } else {
+                ownedBadge.textContent = "Non encore débloquée";
+                sellBtn.classList.add('hidden');
+                craftBtn.classList.remove('hidden');
+                craftBtn.textContent = `🔨 Synthèse d'Archive (${rarityInfo.craftCost} 🎓)`;
+            }
+
+            document.getElementById('card-modal').classList.remove('hidden');
+        }
+
+        function craftCurrentCard() {
+            if (!currentModalCardId) return;
+            const card = CARDS_DB.find(c => c.id === currentModalCardId);
+            const cost = RARITIES[card.rarity].craftCost;
+
+            if (gameState.credits < cost) {
+                showToast(`Crédits insuffisants (${cost} 🎓 requis pour forger cette archive).`, "error");
+                return;
+            }
+
+            gameState.credits -= cost;
+            gameState.collection[card.id] = 1;
+            playRevealSound(card.rarity, false);
+            showToast(`🔨 Archive forgée : ${card.name} rejoint votre Panthéon !`, "success");
+
+            checkQuestsProgress(true);
+            saveGame();
+            updateUI();
+            renderCollection();
+            openCardModal(card);
+        }
+
+        function sellSingleDuplicate() {
+            if (!currentModalCardId) return;
+            const count = gameState.collection[currentModalCardId] || 0;
+            if (count <= 1) return;
+
+            const card = CARDS_DB.find(c => c.id === currentModalCardId);
+            const value = RARITIES[card.rarity].sellValue;
+
+            gameState.collection[currentModalCardId]--;
+            gameState.credits += value;
+            playTone(783.99, 'sine', 0.2, 0.15);
+            showToast(`Doublon de ${card.name} recyclé (+${value} 🎓)`, 'success');
+
+            saveGame();
+            updateUI();
+            renderCollection();
+            openCardModal(card);
+        }
+
+        function closeModal(e) {
+            if (!e || e.target.id === 'card-modal') {
+                document.getElementById('card-modal').classList.add('hidden');
+                currentModalCardId = null;
+            }
+        }
+
+        /* ==========================================================================
+           11. ONGLET 3 : QUIZ FLASH & FLASHCARDS ACTIVES
+           ========================================================================== */
+        let quizQuestions = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        let flashcardList = [];
+        let flashcardIdx = 0;
+        let flashcardRevealed = false;
+
+        function switchQuizSubmode(mode) {
+            const qBtn = document.getElementById('submode-quiz-btn');
+            const fBtn = document.getElementById('submode-flashcards-btn');
+            const qPanel = document.getElementById('quiz-flash-panel');
+            const fPanel = document.getElementById('flashcards-panel');
+
+            if (mode === 'quiz') {
+                qBtn.classList.add('bg-amber-500', 'text-slate-950');
+                qBtn.classList.remove('text-slate-400');
+                fBtn.classList.remove('bg-amber-500', 'text-slate-950');
+                fBtn.classList.add('text-slate-400');
+                qPanel.classList.remove('hidden');
+                fPanel.classList.add('hidden');
+                fPanel.classList.remove('flex');
+            } else {
+                fBtn.classList.add('bg-amber-500', 'text-slate-950');
+                fBtn.classList.remove('text-slate-400');
+                qBtn.classList.remove('bg-amber-500', 'text-slate-950');
+                qBtn.classList.add('text-slate-400');
+                qPanel.classList.add('hidden');
+                fPanel.classList.remove('hidden');
+                fPanel.classList.add('flex');
+                initFlashcards();
+            }
+        }
+
+        function generateQuizQuestions() {
+            const shuffled = [...CARDS_DB].sort(() => Math.random() - 0.5);
+            const selected = shuffled.slice(0, 3);
+
+            return selected.map((target, idx) => {
+                const mode = idx % 3;
+                const distractors = CARDS_DB
+                    .filter(c => c.id !== target.id && c.type === target.type)
+                    .sort(() => Math.random() - 0.5)
+                    .slice(0, 3);
+
+                if (mode === 0) {
+                    // Identifier à partir de la citation
+                    const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+                    return {
+                        tag: "Identification par Citation",
+                        question: `À quelle figure ou quel texte officiel attribue-t-on cette citation : « ${target.quote} » ?`,
+                        options: options.map(o => o.name),
+                        correct: target.name,
+                        explanation: `${target.name} (${target.years}) — ${target.courant}.`
+                    };
+                } else if (mode === 1) {
+                    // Identifier à partir de l'œuvre ou du courant
+                    const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+                    return {
+                        tag: "Œuvre & Courant Historique",
+                        question: `Qui est associé(e) à « ${target.work} » et au courant « ${target.courant} » ?`,
+                        options: options.map(o => o.name),
+                        correct: target.name,
+                        explanation: `${target.name} (${target.years}) : ${target.contribution}`
+                    };
+                } else {
+                    // Identifier la période historique
+                    const eras = [
+                        "1880-1918",
+                        "1918-1945",
+                        "1945-1981",
+                        "1981-2026"
+                    ];
+                    const eraLabels = {
+                        "1880-1918": "1880 – 1918 (Gymnastique & Hygiène)",
+                        "1918-1945": "1918 – 1945 (Méthodes & Front Populaire)",
+                        "1945-1981": "1945 – 1981 (Sportivisation & Sciences)",
+                        "1981-2026": "1981 – Aujourd'hui (Éducation Nationale)"
+                    };
+                    return {
+                        tag: "Repères Chronologiques",
+                        question: `Dans quelle grande période de l'histoire de l'EPS s'inscrit principalement « ${target.name} » (${target.courant}) ?`,
+                        options: eras.map(e => eraLabels[e]),
+                        correct: eraLabels[target.era],
+                        explanation: `${target.name} (${target.years}) appartient à la période ${eraLabels[target.era]}.`
+                    };
+                }
+            });
+        }
+
+        function startQuizSession() {
+            quizQuestions = generateQuizQuestions();
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-question-screen').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[quizIndex];
+            document.getElementById('quiz-progress-badge').textContent = `Question ${quizIndex + 1} / 3`;
+            document.getElementById('quiz-score-live').textContent = `Score : ${quizScore} / 3`;
+            document.getElementById('quiz-category-tag').textContent = q.tag;
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            const fb = document.getElementById('quiz-feedback-box');
+            fb.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const grid = document.getElementById('quiz-options-grid');
+            grid.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn text-left p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition';
+                btn.textContent = opt;
+                btn.onclick = () => submitQuizAnswer(opt, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function submitQuizAnswer(chosen, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const q = quizQuestions[quizIndex];
+            const isCorrect = chosen === q.correct;
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === q.correct) {
+                    b.classList.remove('bg-slate-950', 'border-slate-700');
+                    b.classList.add('bg-emerald-950', 'border-emerald-500', 'text-emerald-200');
+                } else if (b === btnEl && !isCorrect) {
+                    b.classList.remove('bg-slate-950', 'border-slate-700');
+                    b.classList.add('bg-rose-950', 'border-rose-500', 'text-rose-200');
+                }
+            });
+
+            const fb = document.getElementById('quiz-feedback-box');
+            fb.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-950/60', 'border-rose-500/40', 'text-rose-200');
+
+            if (isCorrect) {
+                quizScore++;
+                gameState.credits += 50;
+                playTone(659.25, 'sine', 0.15, 0.15);
+                fb.classList.add('bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200');
+                fb.innerHTML = `<strong>✅ Exact ! (+50 🎓)</strong> — ${q.explanation}`;
+            } else {
+                playTone(220, 'sawtooth', 0.25, 0.12);
+                fb.classList.add('bg-rose-950/60', 'border-rose-500/40', 'text-rose-200');
+                fb.innerHTML = `<strong>❌ Réponse attendue : ${q.correct}</strong> — ${q.explanation}`;
+            }
+
+            document.getElementById('quiz-score-live').textContent = `Score : ${quizScore} / 3`;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = quizIndex < 2 ? "Question suivante →" : "Voir le bilan →";
+            nextBtn.classList.remove('hidden');
+
+            saveGame();
+            updateUI();
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < 2) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quiz-question-screen').classList.add('hidden');
+                document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+                const titleEl = document.getElementById('quiz-result-title');
+                const sumEl = document.getElementById('quiz-result-summary');
+                const iconEl = document.getElementById('quiz-result-icon');
+
+                if (quizScore === 3) {
+                    gameState.freePacks++;
+                    playRevealSound('legendary', false);
+                    iconEl.textContent = "🏆";
+                    titleEl.textContent = "Sans-faute ! 3 / 3";
+                    sumEl.textContent = "Félicitations ! Vous avez remporté 150 🎓 ainsi qu'un Booster Gratuit supplémentaire dans l'onglet Boosters.";
+                } else {
+                    iconEl.textContent = "📚";
+                    titleEl.textContent = `Série terminée : ${quizScore} / 3`;
+                    sumEl.textContent = `Vous avez gagné ${quizScore * 50} 🎓. Réalisez un 3/3 pour débloquer un Booster Gratuit !`;
+                }
+                saveGame();
+                updateUI();
+            }
+        }
+
+        // Flashcards Actives
+        function initFlashcards() {
+            const ownedIds = Object.keys(gameState.collection).filter(id => gameState.collection[id] > 0).map(Number);
+            flashcardList = ownedIds.length > 0
+                ? CARDS_DB.filter(c => ownedIds.includes(c.id))
+                : CARDS_DB.slice(0, 8);
+            flashcardIdx = 0;
+            flashcardRevealed = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const card = flashcardList[flashcardIdx];
+            const stage = document.getElementById('flashcard-stage');
+            const revealBtn = document.getElementById('btn-fc-reveal');
+
+            if (!flashcardRevealed) {
+                revealBtn.textContent = "👁️ Révéler l'identité";
+                stage.innerHTML = `
+                    <div class="bg-slate-950 border-2 border-amber-500/40 rounded-2xl p-6 text-center space-y-4 shadow-xl">
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Fiche ${flashcardIdx + 1} / ${flashcardList.length}</span>
+                            <span class="text-amber-300 font-semibold">Période ${card.era}</span>
+                        </div>
+                        <div class="py-2">
+                            <span class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">${card.courant}</span>
+                            <p class="text-xs text-slate-400 mt-1">Œuvre / Texte : <strong>${card.work}</strong></p>
+                        </div>
+                        <blockquote class="font-serif-quote italic text-sm sm:text-base text-slate-200 bg-slate-900 p-4 rounded-xl border border-slate-800">
+                            « ${card.quote} »
+                        </blockquote>
+                        <p class="text-xs text-slate-400">${card.contribution}</p>
+                        <div class="pt-2 text-sm font-bold text-amber-300 animate-pulse">Qui ou quel texte est-ce ?</div>
+                    </div>
+                `;
+            } else {
+                revealBtn.textContent = "🙈 Masquer l'identité";
+                stage.innerHTML = `
+                    <div class="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-emerald-500/60 rounded-2xl p-6 text-center space-y-3 shadow-xl">
+                        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Réponse</span>
+                        <h4 class="font-display text-2xl font-bold text-white">${card.name}</h4>
+                        <p class="text-sm text-amber-300 font-semibold">${card.years} • ${card.courant}</p>
+                        <p class="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800">${card.contribution}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleFlashcardReveal() {
+            flashcardRevealed = !flashcardRevealed;
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            flashcardIdx = (flashcardIdx + 1) % flashcardList.length;
+            flashcardRevealed = false;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            flashcardIdx = (flashcardIdx - 1 + flashcardList.length) % flashcardList.length;
+            flashcardRevealed = false;
+            renderFlashcard();
+        }
+
+        /* ==========================================================================
+           12. ONGLET 4 : DUEL D'IDÉES (4 MANCHES STRATÉGIQUES + SYNERGIES)
+           ========================================================================== */
+        const DUEL_ROUNDS = [
+            { era: "1880-1918", label: "Manche 1 : 1880–1918", stat: "sci", statLabel: "Impact Scientifique & Hygiénique (🔬)" },
+            { era: "1918-1945", label: "Manche 2 : 1918–1945", stat: "ped", statLabel: "Innovation Pédagogique (📚)" },
+            { era: "1945-1981", label: "Manche 3 : 1945–1981", stat: "inst", statLabel: "Influence Institutionnelle (🏛️)" },
+            { era: "1981-2026", label: "Manche 4 : 1981–Aujourd'hui", stat: "ped", statLabel: "Didactique & Conduites Motrices (📚)" }
+        ];
+
+        // Rivalités historiques et synergies de courant
+        const RIVALRIES = [
+            { a: 35, b: 34, winner: 35, bonus: 18, msg: "⚡ Rivalité Historique : Georges Hébert critique le sport de compétition de Coubertin au nom de la Méthode Naturelle (+18) !" },
+            { a: 24, b: 34, winner: 24, bonus: 16, msg: "⚡ Rivalité Historique : Paschal Grousset oppose les jeux scolaires français à l'élitisme olympique de Coubertin (+16) !" },
+            { a: 32, b: 31, winner: 32, bonus: 16, msg: "⚡ Débat Doctrinal : Jean Le Boulch conteste la sportivisation d'Herzog par la Psychocinétique (+16) !" },
+            { a: 36, b: 43, winner: 36, bonus: 16, msg: "⚡ Rupture Épistémologique : Pierre Parlebas dépasse les IO de 1967 par la Praxéologie Motrice (+16) !" }
+        ];
+
+        const SYNERGY_PAIRS = [
+            [36, 27], // Parlebas + Mérand
+            [30, 23], // Demenÿ + Tissié
+            [33, 45], // Savary + Décret 1981
+            [29, 28], // Hébrard + Marsenach
+            [8, 9]    // Deleplace + Bayer
+        ];
+
+        let duelState = {
+            round: 0,
+            playerScore: 0,
+            aiScore: 0,
+            playerHand: [],
+            aiHand: [],
+            playedPlayerHistory: [],
+            roundResolved: false
+        };
+
+        function startNewDuel() {
+            const ownedIds = Object.keys(gameState.collection).filter(id => gameState.collection[id] > 0).map(Number);
+            let pool = ownedIds.length >= 6
+                ? CARDS_DB.filter(c => ownedIds.includes(c.id))
+                : [...CARDS_DB];
+
+            const sourceLabel = ownedIds.length >= 6
+                ? `Deck issu de votre Panthéon (${ownedIds.length} cartes)`
+                : "Deck de prêt de l'Académie (Débloquez 6 cartes pour utiliser votre propre collection)";
+
+            const shuffledPlayer = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+            const shuffledAI = [...CARDS_DB].sort(() => Math.random() - 0.5).slice(0, 5);
+
+            duelState = {
+                round: 0,
+                playerScore: 0,
+                aiScore: 0,
+                playerHand: shuffledPlayer,
+                aiHand: shuffledAI,
+                playedPlayerHistory: [],
+                roundResolved: false
+            };
+
+            document.getElementById('duel-deck-source').textContent = sourceLabel;
+            renderDuelBoard();
+        }
+
+        function renderDuelBoard() {
+            document.getElementById('duel-player-score').textContent = duelState.playerScore;
+            document.getElementById('duel-ai-score').textContent = duelState.aiScore;
+
+            // Barre des 4 manches
+            const roundsBar = document.getElementById('duel-rounds-bar');
+            roundsBar.innerHTML = '';
+            DUEL_ROUNDS.forEach((r, idx) => {
+                const isCurrent = idx === duelState.round && duelState.round < 4;
+                const isDone = idx < duelState.round;
+                roundsBar.innerHTML += `
+                    <div class="p-2.5 rounded-xl border text-xs ${isCurrent ? 'bg-amber-500/20 border-amber-400 text-amber-200 font-bold' : isDone ? 'bg-slate-900 border-emerald-500/40 text-emerald-300' : 'bg-slate-950/70 border-slate-800 text-slate-500'}">
+                        <div>${r.label}</div>
+                        <div class="text-[10px] opacity-80 truncate">${r.statLabel}</div>
+                    </div>
+                `;
+            });
+
+            if (duelState.round < 4) {
+                const cur = DUEL_ROUNDS[duelState.round];
+                document.getElementById('duel-era-target').textContent = `${cur.label} • Époque cible : ${cur.era}`;
+                document.getElementById('duel-criterion-label').textContent = `Critère dominant : ${cur.statLabel}`;
+            } else {
+                document.getElementById('duel-era-target').textContent = "Débat Historique Terminé";
+                const won = duelState.playerScore > duelState.aiScore;
+                document.getElementById('duel-criterion-label').textContent = won
+                    ? `🏆 Victoire ! (${duelState.playerScore} à ${duelState.aiScore}) — Récompense : +150 🎓`
+                    : `📚 Défaite face à l'Académie (${duelState.playerScore} à ${duelState.aiScore})`;
+            }
+
+            if (!duelState.roundResolved && duelState.round < 4) {
+                document.getElementById('duel-player-slot').innerHTML = `<span class="text-xs text-slate-500">Sélectionnez une carte de votre main</span>`;
+                document.getElementById('duel-ai-slot').innerHTML = `<span class="text-xs text-slate-500">En attente de votre coup...</span>`;
+                document.getElementById('duel-player-calc').textContent = "";
+                document.getElementById('duel-ai-calc').textContent = "";
+                document.getElementById('duel-synergy-log').textContent = "Astuce : Jouer une carte de l'époque demandée octroie +15 pts !";
+                document.getElementById('duel-next-round-btn').classList.add('hidden');
+            }
+
+            // Rendu de la main du joueur
+            const handGrid = document.getElementById('duel-hand-grid');
+            handGrid.innerHTML = '';
+            duelState.playerHand.forEach((card, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = `w-44 h-64 transition-transform ${duelState.roundResolved || duelState.round >= 4 ? 'opacity-50 pointer-events-none' : 'cursor-pointer hover:-translate-y-2'}`;
+                wrapper.innerHTML = buildCardHTML(card, false, null, (gameState.foilCollection[card.id] || 0) > 0);
+                wrapper.onclick = () => playDuelCard(idx);
+                handGrid.appendChild(wrapper);
+            });
+        }
+
+        function playDuelCard(handIndex) {
+            if (duelState.roundResolved || duelState.round >= 4) return;
+            duelState.roundResolved = true;
+
+            const curRound = DUEL_ROUNDS[duelState.round];
+            const playerCard = duelState.playerHand.splice(handIndex, 1)[0];
+            const aiCard = duelState.aiHand.splice(Math.floor(Math.random() * duelState.aiHand.length), 1)[0];
+
+            // Calcul des points
+            let pPts = playerCard[curRound.stat];
+            let aPts = aiCard[curRound.stat];
+            let logs = [];
+
+            // Bonus d'époque (+15)
+            if (playerCard.era === curRound.era) {
+                pPts += 15;
+                logs.push(`✅ Votre carte est ancrée dans l'époque ${curRound.era} (+15).`);
+            }
+            if (aiCard.era === curRound.era) {
+                aPts += 15;
+                logs.push(`🏛️ L'Académie joue une archive de l'époque ${curRound.era} (+15).`);
+            }
+
+            // Synergie avec une carte précédemment jouée (+12)
+            const hasSynergy = duelState.playedPlayerHistory.some(prevId =>
+                SYNERGY_PAIRS.some(pair => (pair[0] === prevId && pair[1] === playerCard.id) || (pair[1] === prevId && pair[0] === playerCard.id))
+            );
+            if (hasSynergy) {
+                pPts += 12;
+                logs.push(`🔗 Synergie de courant activée avec votre manche précédente (+12) !`);
+            }
+
+            // Rivalité historique directe
+            const rivalry = RIVALRIES.find(r => (r.a === playerCard.id && r.b === aiCard.id) || (r.b === playerCard.id && r.a === aiCard.id));
+            if (rivalry) {
+                if (rivalry.winner === playerCard.id) pPts += rivalry.bonus;
+                else aPts += rivalry.bonus;
+                logs.push(rivalry.msg);
+            }
+
+            duelState.playedPlayerHistory.push(playerCard.id);
+            duelState.playerScore += pPts;
+            duelState.aiScore += aPts;
+
+            // Affichage des cartes confrontées
+            const pSlot = document.getElementById('duel-player-slot');
+            pSlot.className = "w-48 h-64";
+            pSlot.innerHTML = buildCardHTML(playerCard);
+
+            const aSlot = document.getElementById('duel-ai-slot');
+            aSlot.className = "w-48 h-64";
+            aSlot.innerHTML = buildCardHTML(aiCard);
+
+            document.getElementById('duel-player-calc').textContent = `Score manche : ${pPts} pts`;
+            document.getElementById('duel-ai-calc').textContent = `Score manche : ${aPts} pts`;
+            document.getElementById('duel-synergy-log').textContent = logs.length > 0 ? logs.join(" ") : (pPts >= aPts ? "Vous remportez cet échange doctrinal !" : "L'argument de l'Académie l'emporte sur cette manche.");
+
+            playTone(pPts >= aPts ? 659.25 : 293.66, 'triangle', 0.25, 0.15);
+
+            const nextBtn = document.getElementById('duel-next-round-btn');
+            nextBtn.textContent = duelState.round < 3 ? "Manche suivante →" : "Clôturer le débat →";
+            nextBtn.classList.remove('hidden');
+
+            document.getElementById('duel-player-score').textContent = duelState.playerScore;
+            document.getElementById('duel-ai-score').textContent = duelState.aiScore;
+        }
+
+        function advanceDuelRound() {
+            duelState.round++;
+            duelState.roundResolved = false;
+
+            if (duelState.round >= 4) {
+                if (duelState.playerScore > duelState.aiScore) {
+                    gameState.credits += 150;
+                    gameState.stats.duelsWon++;
+                    playRevealSound('epic', false);
+                    showToast("🏆 Victoire au Duel d'Idées ! +150 Crédits Académiques !", "success");
+                    saveGame();
+                    updateUI();
+                }
+            }
+            renderDuelBoard();
+        }
+
+        /* ==========================================================================
+           13. ONGLET 5 : FRISE CHRONOLOGIQUE INTERACTIVE (1880 – 2026)
+           ========================================================================== */
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            const eras = [
+                { key: "1880-1918", title: "1880 – 1918 : Gymnastique Scolaire, Hygiénisme & Rénovation Olympique", color: "border-blue-500 text-blue-300" },
+                { key: "1918-1945", title: "1918 – 1945 : Méthode Naturelle, Éclectisme & Front Populaire", color: "border-emerald-500 text-emerald-300" },
+                { key: "1945-1981", title: "1945 – 1981 : Sportivisation de l'EPS, Psychocinétique & Rénovation", color: "border-purple-500 text-purple-300" },
+                { key: "1981-2026", title: "1981 – Aujourd'hui : Intégration à l'Éducation Nationale, Praxéologie & Didactique", color: "border-amber-500 text-amber-300" }
+            ];
+
+            eras.forEach(era => {
+                const cardsInEra = CARDS_DB.filter(c => c.era === era.key).sort((a, b) => a.sortYear - b.sortYear);
+                const unlockedCount = cardsInEra.filter(c => (gameState.collection[c.id] || 0) > 0).length;
+
+                let itemsHTML = cardsInEra.map(card => {
+                    const owned = (gameState.collection[card.id] || 0) > 0;
+                    const rarityInfo = RARITIES[card.rarity];
+
+                    if (owned) {
+                        return `
+                            <div onclick="openCardModal(CARDS_DB.find(x => x.id === ${card.id}))" class="cursor-pointer bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/60 rounded-xl p-3 transition flex flex-col justify-between gap-2 shadow">
+                                <div class="flex items-center justify-between text-[10px]">
+                                    <span class="font-bold text-amber-300">${card.years}</span>
+                                    <span class="px-1.5 py-0.5 rounded ${rarityInfo.badgeBg}">${rarityInfo.name}</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-white">${card.type === 'text' ? '📜' : '👤'} ${card.name}</div>
+                                    <div class="text-[11px] ${rarityInfo.textClass} font-medium mt-0.5">${card.courant}</div>
+                                </div>
+                                <div class="text-[10px] text-slate-400 italic truncate">${card.work}</div>
+                            </div>
+                        `;
+                    } else {
+                        return `
+                            <div onclick="openCardModal(CARDS_DB.find(x => x.id === ${card.id}))" class="cursor-pointer bg-slate-950/60 border border-dashed border-slate-800 rounded-xl p-3 opacity-60 hover:opacity-90 transition flex flex-col justify-between gap-2">
+                                <div class="flex items-center justify-between text-[10px] text-slate-500">
+                                    <span>${card.years}</span>
+                                    <span>${rarityInfo.name}</span>
+                                </div>
+                                <div class="text-xs font-semibold text-slate-500">🔒 Archive non débloquée</div>
+                                <div class="text-[10px] text-amber-400/80">Cliquer pour forger</div>
+                            </div>
+                        `;
+                    }
+                }).join('');
+
+                container.innerHTML += `
+                    <div class="bg-slate-900/60 border-l-4 ${era.color.split(' ')[0]} rounded-r-2xl p-4 sm:p-5 border-y border-r border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="font-display text-base sm:text-lg font-bold ${era.color.split(' ')[1]}">${era.title}</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-300">
+                                ${unlockedCount} / ${cardsInEra.length} débloquées
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            ${itemsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        /* ==========================================================================
+           14. ONGLET 6 : QUÊTES DU PANTHÉON & STATISTIQUES
+           ========================================================================== */
+        function checkQuestsProgress(notify = false) {
+            QUESTS_DB.forEach(q => {
+                if (!gameState.claimedQuests.includes(q.id)) {
+                    const completed = q.cardIds.every(id => (gameState.collection[id] || 0) > 0);
+                    if (completed && notify) {
+                        showToast(`🏆 Quête accomplie : « ${q.title} » ! Réclamez votre récompense dans Quêtes & Stats.`, "legendary");
+                    }
+                }
+            });
+        }
+
+        function claimQuestReward(questId) {
+            const q = QUESTS_DB.find(x => x.id === questId);
+            if (!q || gameState.claimedQuests.includes(questId)) return;
+            const completed = q.cardIds.every(id => (gameState.collection[id] || 0) > 0);
+            if (!completed) return;
+
+            gameState.claimedQuests.push(questId);
+            gameState.credits += q.rewardCredits;
+            gameState.freePacks += q.rewardPacks;
+
+            playRevealSound('legendary', false);
+            showToast(`🏆 Récompense « ${q.title} » reçue : +${q.rewardCredits} 🎓 et +${q.rewardPacks} Booster(s) !`, "legendary");
+            saveGame();
+            updateUI();
+            renderStatsAndQuests();
+        }
+
+        function renderStatsAndQuests() {
+            // Rendu des Quêtes
+            const qGrid = document.getElementById('quests-grid');
+            qGrid.innerHTML = '';
+
+            QUESTS_DB.forEach(q => {
+                const unlockedInQuest = q.cardIds.filter(id => (gameState.collection[id] || 0) > 0).length;
+                const isCompleted = unlockedInQuest === q.cardIds.length;
+                const isClaimed = gameState.claimedQuests.includes(q.id);
+
+                let actionHTML = '';
+                if (isClaimed) {
+                    actionHTML = `<span class="px-3 py-1 rounded-lg bg-emerald-950 text-emerald-400 border border-emerald-500/30 text-xs font-bold">✅ Validée</span>`;
+                } else if (isCompleted) {
+                    actionHTML = `<button onclick="claimQuestReward('${q.id}')" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold animate-bounce">🎁 Réclamer</button>`;
+                } else {
+                    actionHTML = `<span class="text-xs font-bold text-slate-400">${unlockedInQuest} / ${q.cardIds.length}</span>`;
+                }
+
+                qGrid.innerHTML += `
+                    <div class="bg-slate-950/90 border ${isCompleted && !isClaimed ? 'border-amber-400' : 'border-slate-800'} rounded-xl p-4 flex items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="text-sm font-bold text-white">${q.title}</div>
+                            <p class="text-xs text-slate-400">${q.desc}</p>
+                            <div class="text-[11px] font-semibold text-amber-300 pt-1">
+                                Récompense : +${q.rewardCredits} 🎓 & +${q.rewardPacks} Booster(s)
+                            </div>
+                        </div>
+                        <div class="shrink-0">${actionHTML}</div>
+                    </div>
+                `;
+            });
+
+            // Rendu des Statistiques
+            document.getElementById('stat-boosters').textContent = gameState.stats.boostersOpened;
+            document.getElementById('stat-total-cards').textContent = gameState.stats.totalCards;
+            document.getElementById('stat-duels-won').textContent = gameState.stats.duelsWon || 0;
+            document.getElementById('stat-legendaries').textContent = gameState.stats.byRarity.legendary;
+
+            const container = document.getElementById('stats-bars-container');
+            container.innerHTML = '';
+            const total = gameState.stats.totalCards || 1;
+
+            Object.values(RARITIES).forEach(r => {
+                const count = gameState.stats.byRarity[r.id] || 0;
+                const realPct = gameState.stats.totalCards > 0 ? ((count / total) * 100).toFixed(1) : '0.0';
+                const theoPct = (r.rate * 100).toFixed(0);
+
+                container.innerHTML += `
+                    <div class="bg-slate-950/70 border border-slate-800/90 p-3.5 rounded-xl">
+                        <div class="flex justify-between items-center text-sm mb-1.5">
+                            <span class="font-bold ${r.textClass}">${r.name} (${count})</span>
+                            <span class="text-xs text-slate-400">
+                                Obtenu : <strong class="text-white">${realPct}%</strong> • Théorique : <strong>${theoPct}%</strong>
+                            </span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500" style="width: ${Math.min(100, realPct)}%; background-color: ${r.color};"></div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        /* ==========================================================================
+           15. NAVIGATION & UTILITAIRES GÉNÉRAUX
+           ========================================================================== */
+        function switchTab(tabName) {
+            ['booster', 'collection', 'quiz', 'duel', 'timeline', 'stats'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    view.classList.add('flex');
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'shadow-md');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    view.classList.add('hidden');
+                    view.classList.remove('flex');
+                    btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow-md');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            if (tabName === 'collection') renderCollection();
+            if (tabName === 'duel' && duelState.playerHand.length === 0 && duelState.round === 0) startNewDuel();
+            if (tabName === 'timeline') renderTimeline();
+            if (tabName === 'stats') renderStatsAndQuests();
+        }
+
+        function updateUI() {
+            document.getElementById('credits-display').textContent = gameState.credits;
+            document.getElementById('sound-toggle').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+
+            const freeBadge = document.getElementById('free-packs-badge');
+            if (gameState.freePacks > 0) {
+                freeBadge.classList.remove('hidden');
+                freeBadge.classList.add('flex');
+                document.getElementById('free-packs-count').textContent = gameState.freePacks;
+            } else {
+                freeBadge.classList.add('hidden');
+                freeBadge.classList.remove('flex');
+            }
+            updateBoosterCostLabels();
+
+            const uniqueUnlocked = Object.keys(gameState.collection).filter(id => gameState.collection[id] > 0).length;
+            const foilUnlocked = Object.keys(gameState.foilCollection).filter(id => gameState.foilCollection[id] > 0).length;
+            const pct = Math.round((uniqueUnlocked / CARDS_DB.length) * 100);
+
+            document.getElementById('nav-collection-count').textContent = uniqueUnlocked;
+            document.getElementById('collection-progress-text').textContent = `${uniqueUnlocked} / ${CARDS_DB.length}`;
+            document.getElementById('collection-percent').textContent = `${pct}%`;
+            document.getElementById('foil-progress-text').textContent = `${foilUnlocked} / ${CARDS_DB.length}`;
+
+            const { totalCredits } = calculateDuplicatesValue();
+            document.getElementById('dupes-value-badge').textContent = `+${totalCredits} 🎓`;
+        }
+
+        function claimFreeCredits() {
+            gameState.credits += 400;
+            playTone(587.33, 'sine', 0.12, 0.15);
+            playTone(880, 'sine', 0.2, 0.15, 0.08);
+            showToast("🎓 Dotation académique reçue : +400 Crédits !", "success");
+            saveGame();
+            updateUI();
+        }
+
+        let resetPending = false;
+        function confirmResetSave() {
+            const btn = document.getElementById('btn-reset-save');
+            if (!resetPending) {
+                resetPending = true;
+                btn.textContent = "Cliquer encore pour effacer";
+                btn.classList.add('bg-red-600', 'text-white');
+                setTimeout(() => {
+                    resetPending = false;
+                    btn.textContent = "Réinitialiser les archives";
+                    btn.classList.remove('bg-red-600', 'text-white');
+                }, 3500);
+            } else {
+                localStorage.removeItem('chrono_eps_tcg_integrale_v2');
+                location.reload();
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const styles = {
+                info: 'bg-slate-800 border-slate-700 text-slate-200',
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                legendary: 'bg-amber-950/95 border-amber-400 text-amber-200 shadow-[0_0_25px_rgba(245,158,11,0.55)]'
+            };
+
+            toast.className = `px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold shadow-xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        window.onload = () => {
+            loadGame();
+        };
+    </script>
+</body>
+</html>
