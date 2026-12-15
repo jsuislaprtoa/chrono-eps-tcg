@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chrono-EPS TCG : Édition Écrit 1 CAPEPS (180 Cartes + Secret)</title>
+    <title>CAPEPS TCG — Jeu de Cartes à Collectionner Écrit 1 EPS</title>
+    <meta name="description" content="CAPEPS TCG : ouvre des boosters, collectionne les 180 cartes historiques de l'Écrit 1 du CAPEPS, défie tes amis en duel ELO et grimpe dans le classement général.">
+    <meta name="keywords" content="CAPEPS TCG, CAPEPS, Écrit 1, EPS, STAPS, jeu de cartes, révision CAPEPS, TCG EPS">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -178,7 +180,7 @@
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-700 via-amber-500 to-rose-600 p-[2px] shadow-lg mb-3">
                     <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-2xl">🏛️</div>
                 </div>
-                <h2 class="font-display text-2xl font-extrabold text-white">CHRONO-EPS ÉCRIT 1</h2>
+                <h2 class="font-display text-2xl font-extrabold text-white">CAPEPS TCG</h2>
                 <p class="text-xs text-slate-400 mt-1">Synchronisez vos 180 cartes, votre Score, vos Packs ouverts et votre ELO</p>
             </div>
 
@@ -247,7 +249,7 @@
                 <div>
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <h1 class="font-display text-base sm:text-xl font-extrabold tracking-wider bg-gradient-to-r from-amber-200 via-white to-amber-300 bg-clip-text text-transparent">
-                            CHRONO-EPS ÉCRIT 1
+                            CAPEPS TCG
                         </h1>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
                             Saison 2
@@ -256,7 +258,7 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Invité
                         </span>
                     </div>
-                    <p class="text-[10px] sm:text-[11px] text-slate-400">CAPEPS Écrit 1 • 3 Extensions (T1, T2, T3) × 60 Cartes + Secret CAPEPS</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-400">Édition Écrit 1 • 3 Extensions (T1, T2, T3) × 60 Cartes + Secret #000 • Saison 2</p>
                 </div>
             </div>
 
@@ -316,12 +318,6 @@
                     <span class="text-amber-400 text-sm">🎓</span>
                     <span id="credits-display" class="font-bold text-amber-300 text-xs sm:text-sm tabular-nums">0</span>
                 </div>
-                </div>
-
-                <div class="flex items-center gap-1.5 bg-slate-950 border border-amber-500/30 px-2.5 py-1.5 rounded-xl" title="Crédits Académiques">
-                    <span class="text-amber-400 text-sm">🎓</span>
-                    <span id="credits-display" class="font-bold text-amber-300 text-xs sm:text-sm tabular-nums">500</span>
-                </div>
 
                 <div id="user-profile-controls" class="flex items-center gap-1.5">
                     <button onclick="openAuthModal('login')" id="btn-header-login" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow">
@@ -373,7 +369,7 @@
             <!-- ÉTAT 1 : SÉLECTEUR DES 3 BOOSTERS -->
             <div id="closed-booster-state" class="w-full max-w-6xl flex flex-col items-center gap-5 my-auto">
                 <div class="text-center max-w-3xl">
-                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">Boutique & Boosters — Écrit 1 CAPEPS (Saison 2)</h2>
+                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">Boutique & Boosters — CAPEPS TCG (Saison 2)</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
                         Les 5 cartes sont classées automatiquement de la <strong>moins rare à gauche</strong> vers la <strong>plus rare à droite</strong>.
                         Les <strong>Coffrets Élite</strong> (Rare+ garantie) se rechargent gratuitement toutes les <strong>12 heures</strong> (max <strong>2/2</strong>).
@@ -493,7 +489,7 @@
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
                         <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex flex-wrap items-center gap-2">
-                            <span>🏛️ Panthéon Écrit 1 CAPEPS</span>
+                            <span>🏛️ Panthéon CAPEPS TCG</span>
                             <span class="text-xs font-sans font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full">
                                 Archives : <span id="collection-progress-text">0 / 180</span>
                             </span>
@@ -841,7 +837,9 @@
                         <option value="score">Trier par : 🏅 Score de Collection</option>
                         <option value="packs">Trier par : 📦 Packs ouverts</option>
                         <option value="cards">Trier par : 🏛️ Cartes (/180)</option>
+                        <option value="mythics">Trier par : 🔥 Mythiques</option>
                         <option value="elo">Trier par : ⚔️ Cote ELO</option>
+                        <option value="sudden">Trier par : 💀 Mort Subite</option>
                     </select>
                     <button onclick="fetchLeaderboard()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">🔄 Actualiser</button>
                 </div>
@@ -864,12 +862,14 @@
                                 <th class="py-3.5 px-4 text-center">🏅 Score Collection</th>
                                 <th class="py-3.5 px-4 text-center">📦 Packs ouverts</th>
                                 <th class="py-3.5 px-4 text-center">🏛️ Cartes (/180)</th>
+                                <th class="py-3.5 px-4 text-center">🔥 Mythiques</th>
                                 <th class="py-3.5 px-4 text-center">⚔️ Cote ELO</th>
+                                <th class="py-3.5 px-4 text-center">💀 Mort Subite</th>
                                 <th class="py-3.5 px-4 text-right">Défi PvP</th>
                             </tr>
                         </thead>
                         <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm">
-                            <tr><td colspan="7" class="py-8 text-center text-slate-400">Chargement du classement...</td></tr>
+                            <tr><td colspan="9" class="py-8 text-center text-slate-400">Chargement du classement...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1170,7 +1170,7 @@
             inst: 100,
             sci: 100,
             quote: "Concevoir, conduire et réguler l'éducation physique et sportive au service de la réussite de tous les élèves.",
-            contribution: "La carte la plus rare de Chrono-EPS TCG (1 chance sur 20 000 par carte tirée, disponible dans les 3 extensions). Ne rapporte aucun point au classement mais pare définitivement votre nom de l'aura chromatique."
+            contribution: "La carte la plus rare de CAPEPS TCG (1 chance sur 20 000 par carte tirée, disponible dans les 3 extensions). Ne rapporte aucun point au classement mais pare définitivement votre nom de l'aura chromatique."
         };
 
         const EXTENSIONS_META = {
@@ -1773,6 +1773,10 @@
                     })
                     .subscribe();
             } catch (e) {}
+            setInterval(() => {
+                const lbView = document.getElementById('view-leaderboard');
+                if (lbView && !lbView.classList.contains('hidden')) fetchLeaderboard();
+            }, 10000);
         }
 
         async function initAuthSession() {
@@ -1801,11 +1805,11 @@
             const tbody = document.getElementById('leaderboard-tbody');
             if (!tbody) return;
             if (!supabaseClient) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-rose-400">Connexion Cloud indisponible hors-ligne.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-rose-400">Connexion Cloud indisponible hors-ligne.</td></tr>`;
                 return;
             }
             if (leaderboardCache.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">⏳ Chargement du classement...</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">⏳ Chargement du classement...</td></tr>`;
             }
             try {
                 const { data, error } = await supabaseClient
@@ -1820,13 +1824,17 @@
                     const packs = isSeason2 ? resolvePacksOpened(row.save_data) : 0;
                     const elo = isSeason2 ? (row.save_data?.elo || 1000) : 1000;
                     const cards = isSeason2 ? (row.cards_count || 0) : 0;
+                    const mythics = isSeason2
+                        ? CARDS_DB.filter(c => c.rarity === 'mythic' && (row.save_data?.collection?.[c.id] || 0) > 0).length
+                        : 0;
+                    const suddenBest = isSeason2 ? (row.save_data?.stats?.suddenDeathBest || row.quiz_best || 0) : 0;
                     const hasSecret = isSeason2 ? Boolean(row.save_data?.hasSecretCapeps || (row.save_data?.secretCount || 0) > 0) : false;
-                    return { ...row, computedScore: score, computedPacks: packs, computedElo: elo, computedCards: cards, hasSecret };
+                    return { ...row, computedScore: score, computedPacks: packs, computedElo: elo, computedCards: cards, computedMythics: mythics, computedSudden: suddenBest, hasSecret };
                 });
 
                 renderLeaderboardFromCache();
             } catch (err) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-rose-400">Erreur : ${escapeHTML(err.message)}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-rose-400">Erreur : ${escapeHTML(err.message)}</td></tr>`;
             }
         }
 
@@ -1837,14 +1845,16 @@
 
             if (!leaderboardCache || leaderboardCache.length === 0) {
                 podiumEl.innerHTML = '';
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Aucun joueur inscrit pour le moment.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Aucun joueur inscrit pour le moment.</td></tr>`;
                 return;
             }
 
             const sorted = [...leaderboardCache].sort((a, b) => {
                 if (sortBy === 'packs') return b.computedPacks - a.computedPacks || b.computedScore - a.computedScore;
                 if (sortBy === 'cards') return b.computedCards - a.computedCards || b.computedScore - a.computedScore;
+                if (sortBy === 'mythics') return b.computedMythics - a.computedMythics || b.computedScore - a.computedScore;
                 if (sortBy === 'elo') return b.computedElo - a.computedElo || b.computedScore - a.computedScore;
+                if (sortBy === 'sudden') return b.computedSudden - a.computedSudden || b.computedScore - a.computedScore;
                 return b.computedScore - a.computedScore || b.computedCards - a.computedCards || b.computedElo - a.computedElo;
             });
 
@@ -1913,7 +1923,9 @@
                             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-950/90 border border-sky-500/40 text-sky-300 font-bold text-xs tabular-nums">📦 ${formatNumberFR(row.computedPacks)}</span>
                         </td>
                         <td class="py-3 px-4 text-center"><span class="font-extrabold text-white">${row.computedCards}</span><span class="text-slate-500">/180</span></td>
+                        <td class="py-3 px-4 text-center font-extrabold text-rose-400 tabular-nums">🔥 ${row.computedMythics}/6</td>
                         <td class="py-3 px-4 text-center font-extrabold text-purple-300 tabular-nums">${row.computedElo} ELO</td>
+                        <td class="py-3 px-4 text-center font-bold text-slate-300 tabular-nums">${row.computedSudden}</td>
                         <td class="py-3 px-4 text-right">
                             ${isMe ? `<span class="text-[11px] text-slate-500 italic">Votre profil</span>` : `<button onclick="challengePlayer('${row.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 border border-rose-500/40 text-rose-200 text-xs font-bold transition">⚔️ Défier</button>`}
                         </td>
@@ -2218,8 +2230,8 @@
                             <div class="w-16 h-16 rounded-full border border-slate-600/50 bg-slate-900/80 flex items-center justify-center mb-3 shadow-inner">
                                 <span class="text-2xl">🏛️</span>
                             </div>
-                            <span class="font-display text-xs tracking-[0.2em] text-slate-300 font-bold text-center">CHRONO-EPS</span>
-                            <span class="text-[10px] text-slate-500 mt-1">ÉCRIT 1 • CAPEPS</span>
+                            <span class="font-display text-xs tracking-[0.2em] text-slate-300 font-bold text-center">CAPEPS TCG</span>
+                            <span class="text-[10px] text-slate-500 mt-1">ÉCRIT 1 • SAISON 2</span>
                             <span id="pack-card-hint-${index}" class="mt-4 px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-[10px] text-slate-300 text-center font-semibold">
                                 Cliquer pour découvrir
                             </span>
