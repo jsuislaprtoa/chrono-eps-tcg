@@ -15,6 +15,7 @@
             --color-epic: #a855f7;
             --color-legendary: #f59e0b;
             --color-mythic: #f43f5e;
+            --color-secret: #ec4899;
         }
 
         body {
@@ -79,6 +80,59 @@
         .rarity-mythic {
             border: 3px solid #f43f5e;
             box-shadow: 0 0 42px rgba(244, 63, 94, 0.92), 0 0 22px rgba(251, 191, 36, 0.7), inset 0 0 20px rgba(244, 63, 94, 0.5);
+        }
+        .rarity-secret {
+            border: 3px solid transparent;
+            background-image: linear-gradient(#111622, #111622), linear-gradient(120deg, #ff2a85, #ff9900, #ffee00, #00e676, #00b0ff, #d500f9, #ff2a85);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-size: 100% 100%, 300% 300%;
+            animation: chromaticShift 3.5s linear infinite;
+            box-shadow: 0 0 45px rgba(236, 72, 153, 0.9), 0 0 25px rgba(56, 189, 248, 0.8), inset 0 0 22px rgba(255, 255, 255, 0.35);
+        }
+
+        /* Auras de dos (Clic 1 pour Épique, Légendaire, Mythique et Secret) */
+        @keyframes auraPulse {
+            0%, 100% { transform: scale(1.02) rotate(0deg); }
+            25% { transform: scale(1.035) rotate(-0.8deg); }
+            75% { transform: scale(1.035) rotate(0.8deg); }
+        }
+        .back-aura-epic {
+            border: 3px solid #a855f7 !important;
+            box-shadow: 0 0 32px rgba(168, 85, 247, 0.9), inset 0 0 18px rgba(168, 85, 247, 0.55) !important;
+            animation: auraPulse 1.1s ease-in-out infinite;
+        }
+        .back-aura-legendary {
+            border: 3px solid #fbbf24 !important;
+            box-shadow: 0 0 38px rgba(245, 158, 11, 0.95), inset 0 0 20px rgba(251, 191, 36, 0.6) !important;
+            animation: auraPulse 0.95s ease-in-out infinite;
+        }
+        .back-aura-mythic {
+            border: 3px solid #f43f5e !important;
+            box-shadow: 0 0 44px rgba(244, 63, 94, 1), 0 0 22px rgba(251, 191, 36, 0.85), inset 0 0 22px rgba(244, 63, 94, 0.65) !important;
+            animation: auraPulse 0.8s ease-in-out infinite;
+        }
+        .back-aura-secret {
+            border: 3px solid #f472b6 !important;
+            box-shadow: 0 0 48px rgba(236, 72, 153, 1), 0 0 30px rgba(56, 189, 248, 0.95), 0 0 18px rgba(250, 204, 21, 0.95), inset 0 0 26px rgba(255, 255, 255, 0.6) !important;
+            animation: auraPulse 0.7s ease-in-out infinite;
+        }
+
+        /* Pseudo chromatique animé pour les détenteurs de la Secret CAPEPS */
+        @keyframes chromaticShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .chromatic-name {
+            background: linear-gradient(90deg, #ff4d94, #ffb800, #ffe600, #34d399, #38bdf8, #c084fc, #ff4d94);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
+            animation: chromaticShift 3.2s linear infinite;
+            font-weight: 900;
+            text-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
         }
 
         /* Finitions spéciales : Foil & Archive Originale */
@@ -313,11 +367,20 @@
                 </div>
 
                 <!-- Jauge Wikimaster -->
-                <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-1 rounded-xl text-emerald-300 shadow-inner" title="Jauge Wikimaster : +1 booster toutes les 10 minutes (max 10)">
+                <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-1 rounded-xl text-emerald-300 shadow-inner" title="Jauge Wikimaster : +1 booster standard toutes les 10 minutes (max 10)">
                     <span class="text-sm">⚡</span>
                     <div class="leading-tight">
                         <div class="text-xs font-extrabold tabular-nums"><span id="energy-packs-count">10</span>/10</div>
                         <div id="energy-timer-label" class="text-[9px] text-emerald-400/90 font-mono">MAX</div>
+                    </div>
+                </div>
+
+                <!-- Jauge Coffret Élite (1 toutes les 12h, max 2) -->
+                <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-rose-950/90 border border-rose-500/45 px-2.5 py-1 rounded-xl text-rose-200 shadow-inner" title="Coffret Élite : +1 coffret gratuit toutes les 12 heures (max 2 accumulables, Rare+ garantie)">
+                    <span class="text-sm">✨</span>
+                    <div class="leading-tight">
+                        <div class="text-xs font-extrabold tabular-nums"><span id="elite-packs-count">1</span>/2</div>
+                        <div id="elite-timer-label" class="text-[9px] text-rose-300/90 font-mono">PRÊT</div>
                     </div>
                 </div>
 
@@ -364,6 +427,7 @@
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2 text-xs">
                     <div class="flex flex-wrap items-center gap-2 text-slate-300 font-medium">
                         <span>Taux / carte (5/pack) :</span>
+                        <span class="px-2 py-0.5 rounded bg-gradient-to-r from-pink-500/25 via-amber-500/25 to-sky-500/25 text-pink-200 border border-pink-400/50 text-[11px] font-extrabold">🌈 Secret CAPEPS 1/20 000</span>
                         <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold">🔥 Mythique 0.15%</span>
                         <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold">👑 Légendaire 0.60%</span>
                         <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[11px] font-bold">🌟 God Pack : 1/1000</span>
@@ -379,12 +443,18 @@
             </div>
 
             <!-- ÉTAT 1 : SÉLECTEUR DES 3 BOOSTERS EXCLUSIFS D'ÉCRIT 1 -->
-            <div id="closed-booster-state" class="w-full max-w-6xl flex flex-col items-center gap-6 my-auto">
-                <div class="text-center max-w-2xl">
+            <div id="closed-booster-state" class="w-full max-w-6xl flex flex-col items-center gap-5 my-auto">
+                <div class="text-center max-w-3xl">
                     <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">Boutique & Boosters — Écrit 1 CAPEPS</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                        Choisissez une extension thématique (<strong>60 cartes</strong> chacune). Un booster standard compte pour <strong>+1 pack ouvert</strong> ; un Coffret Élite (Rare+ garantie) compte pour <strong>+4 packs ouverts</strong> !
+                        Choisissez une extension thématique (<strong>60 cartes</strong> + la légendaire <strong>Secret CAPEPS</strong> à 1/20 000).
+                        Les <strong>Coffrets Élite</strong> (Rare+ garantie) se rechargent gratuitement toutes les <strong>12 heures</strong> (max <strong>2/2</strong>).
                     </p>
+                    <div class="mt-2.5 inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200">
+                        <span>✨ Stock Coffret Élite : <strong id="shop-elite-count" class="text-white">1/2</strong></span>
+                        <span class="text-rose-400">•</span>
+                        <span id="shop-elite-timer" class="font-mono text-rose-300">Recharge complète (2/2 max)</span>
+                    </div>
                 </div>
 
                 <!-- Grille des 3 Boosters -->
@@ -422,10 +492,10 @@
 
                         <div class="flex items-center gap-2 w-full">
                             <button onclick="openPackPreviewModal('T1')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300 text-xs font-bold transition">
-                                👁️ Aperçu des 60 cartes
+                                👁️ Aperçu (60)
                             </button>
-                            <button onclick="openExtensionBooster('T1', true)" class="py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition" title="Coffret Élite : Rare+ garantie & +4 packs ouverts !">
-                                ✨ Élite (350 🎓)
+                            <button onclick="openExtensionBooster('T1', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition" title="Coffret Élite gratuit toutes les 12h (max 2) : Rare+ garantie & +4 packs ouverts !">
+                                ✨ Élite (1/2)
                             </button>
                         </div>
                     </div>
@@ -462,10 +532,10 @@
 
                         <div class="flex items-center gap-2 w-full">
                             <button onclick="openPackPreviewModal('T2')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 text-xs font-bold transition">
-                                👁️ Aperçu des 60 cartes
+                                👁️ Aperçu (60)
                             </button>
-                            <button onclick="openExtensionBooster('T2', true)" class="py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition" title="Coffret Élite : Rare+ garantie & +4 packs ouverts !">
-                                ✨ Élite (350 🎓)
+                            <button onclick="openExtensionBooster('T2', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition" title="Coffret Élite gratuit toutes les 12h (max 2) : Rare+ garantie & +4 packs ouverts !">
+                                ✨ Élite (1/2)
                             </button>
                         </div>
                     </div>
@@ -502,10 +572,10 @@
 
                         <div class="flex items-center gap-2 w-full">
                             <button onclick="openPackPreviewModal('T3')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-rose-300 text-xs font-bold transition">
-                                👁️ Aperçu des 60 cartes
+                                👁️ Aperçu (60)
                             </button>
-                            <button onclick="openExtensionBooster('T3', true)" class="py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition" title="Coffret Élite : Rare+ garantie & +4 packs ouverts !">
-                                ✨ Élite (350 🎓)
+                            <button onclick="openExtensionBooster('T3', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition" title="Coffret Élite gratuit toutes les 12h (max 2) : Rare+ garantie & +4 packs ouverts !">
+                                ✨ Élite (1/2)
                             </button>
                         </div>
                     </div>
@@ -513,7 +583,7 @@
                 </div>
             </div>
 
-            <!-- ÉTAT 2 : RÉVÉLATION DES 5 CARTES -->
+            <!-- ÉTAT 2 : RÉVÉLATION DES 5 CARTES SANS SPOIL -->
             <div id="opened-cards-state" class="hidden w-full flex-col items-center gap-5 my-auto">
                 <div class="text-center">
                     <div id="godpack-banner" class="hidden mb-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-600 via-amber-500 to-purple-600 text-white font-display font-extrabold text-sm tracking-widest animate-bounce shadow-lg">
@@ -521,7 +591,7 @@
                     </div>
                     <span id="opened-ext-label" class="text-xs font-bold uppercase tracking-widest text-amber-400"></span>
                     <h3 id="reveal-instruction" class="text-lg sm:text-xl font-bold text-white font-display mt-0.5">
-                        Cliquez sur chaque carte pour révéler l'archive historique !
+                        Cliquez sur les cartes : révélation directe (Commune à Rare) ou aura au 1er clic (Épique+) !
                     </h3>
                 </div>
 
@@ -532,7 +602,7 @@
                         ⚡ Tout révéler
                     </button>
                     <button id="btn-next-booster" onclick="resetToBooster()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
-                        <span>🔄 Retour aux 3 Boosters</span>
+                        <span>✅ Collecter & Retour aux 3 Boosters</span>
                     </button>
                 </div>
             </div>
@@ -540,7 +610,7 @@
         </section>
 
         <!-- ======================================================================
-             ONGLET 2 : PANTHÉON (/180) AVEC KPI PACKS OUVERTS & SCORE EXPONENTIEL
+             ONGLET 2 : PANTHÉON (/180) AVEC ENCART SECRET CAPEPS & SCORE EXPONENTIEL
              ====================================================================== -->
         <section id="view-collection" class="hidden flex-col gap-5">
             
@@ -593,6 +663,25 @@
                         <div id="kpi-archive-cards" class="text-lg sm:text-xl font-extrabold text-amber-200 mt-0.5 tabular-nums">0 / 180</div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Encart Prestige : Carte Secret CAPEPS (#000 Hors-Série) -->
+            <div id="secret-capeps-showcase" class="rounded-2xl border border-pink-500/40 bg-gradient-to-r from-slate-950 via-[#1b1026] to-slate-950 p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 via-amber-400 to-sky-400 p-[2px] shrink-0">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-2xl">🌈</div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 border border-pink-400/50">Hors-Série • 1 / 20 000</span>
+                            <h3 class="font-display text-base sm:text-lg font-extrabold text-white">Carte Secret — CAPEPS (0 pt)</h3>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            Droppable dans les 3 extensions. Ne rapporte aucun point, mais débloque définitivement le <strong class="chromatic-name">Pseudo Chromatique Animé</strong> dans le Classement Général !
+                        </p>
+                    </div>
+                </div>
+                <div id="secret-capeps-status" class="shrink-0"></div>
             </div>
 
             <!-- 3 Onglets Albums d'Extension (T1 / T2 / T3) -->
@@ -1121,7 +1210,34 @@
                             ...gameState,
                             ...data.save_data,
                             packsOpened: resolvedPacks,
+                            hasSecretCapeps: Boolean(data.save_data.hasSecretCapeps || data.save_data.secretCount > 0),
                             stats: {
+                                ...gameState.stats,
+                                ...(data.save_data.stats || {}),
+                                boostersOpened: resolvedPacks
+                            }
+                        };
+                        recalculateEnergyPacks();
+                        recalculateElitePacks();
+                        localStorage.setItem('chrono_eps_ecrit1_180_v2', JSON.stringify(gameState));
+                    } else if (data.save_data) {
+                        // Migration fluide depuis un compte antérieur
+                        const resolvedPacks = resolvePacksOpened(data.save_data);
+                        gameState.credits = Math.max(gameState.credits, data.save_data.credits || 500);
+                        gameState.elo = data.save_data.elo || 1000;
+                        gameState.packsOpened = resolvedPacks;
+                        gameState.stats.boostersOpened = resolvedPacks;
+                        await syncToCloudImmediate();
+                    }
+                    setCloudStatus('synced');
+                    updateUI();
+                    updateAuthHeaderUI();
+                } else if (error && error.code === 'PGRST116') {
+                    currentUsername = currentUser.user_metadata?.username || currentUser.email.split('@')[0];
+                    await syncToCloudImmediate();
+                }
+            } catch (e) {
+
                                 ...gameState.stats,
                                 ...(data.save_data.stats || {}),
                                 boostersOpened: resolvedPacks
@@ -1158,14 +1274,15 @@
             rare: 100,
             epic: 1000,
             legendary: 10000,
-            mythic: 100000
+            mythic: 100000,
+            secret: 0
         };
 
         function computeCollectionScoreFromSave(saveObj) {
             if (!saveObj || !saveObj.collection) return 0;
             let total = 0;
             for (const card of CARDS_DB) {
-                const basePts = RARITY_POINTS[card.rarity] || 1;
+                const basePts = RARITY_POINTS[card.rarity] || 0;
                 const hasNormal = (saveObj.collection[card.id] || 0) > 0;
                 const hasFoil = (saveObj.foilCollection?.[card.id] || 0) > 0;
                 const hasArchive = (saveObj.archiveCollection?.[card.id] || 0) > 0;
@@ -1178,7 +1295,7 @@
         }
 
         function computeProfileMetrics() {
-            const cardsCount = Object.keys(gameState.collection).filter(id => gameState.collection[id] > 0).length;
+            const cardsCount = Object.keys(gameState.collection).filter(id => Number(id) > 0 && gameState.collection[id] > 0).length;
             const collectionScore = computeCollectionScoreFromSave(gameState);
             const packsOpened = resolvePacksOpened(gameState);
             return {
@@ -1248,7 +1365,15 @@
                 loginBtn.classList.add('hidden');
                 userPill.classList.remove('hidden');
                 userPill.classList.add('flex');
+                const hasSecret = Boolean(gameState.hasSecretCapeps && !isPackRevealPending);
                 nameLabel.textContent = currentUsername || 'Joueur';
+                if (hasSecret) {
+                    nameLabel.classList.add('chromatic-name');
+                    nameLabel.classList.remove('text-amber-300');
+                } else {
+                    nameLabel.classList.remove('chromatic-name');
+                    nameLabel.classList.add('text-amber-300');
+                }
                 closeBtn.classList.remove('hidden');
                 if (guestBanner) guestBanner.classList.add('hidden');
                 setCloudStatus('synced');
@@ -1314,7 +1439,8 @@
                     const packs = resolvePacksOpened(row.save_data);
                     const elo = row.save_data?.elo || 1000;
                     const cards = row.cards_count || 0;
-                    return { ...row, computedScore: score, computedPacks: packs, computedElo: elo, computedCards: cards };
+                    const hasSecret = Boolean(row.save_data?.hasSecretCapeps || (row.save_data?.secretCount || 0) > 0);
+                    return { ...row, computedScore: score, computedPacks: packs, computedElo: elo, computedCards: cards, hasSecret };
                 });
 
                 renderLeaderboardFromCache();
@@ -1341,7 +1467,7 @@
                 return b.computedScore - a.computedScore || b.computedCards - a.computedCards || b.computedElo - a.computedElo;
             });
 
-            // 1) Rendu du Podium Top 3 (incluant explicitement le nombre de packs ouverts)
+            // 1) Rendu du Podium Top 3 (avec nom chromatique si Secret CAPEPS débloquée)
             const top3 = sorted.slice(0, 3);
             const podiumOrder = [top3[1], top3[0], top3[2]].filter(Boolean);
             podiumEl.innerHTML = podiumOrder.map(player => {
@@ -1355,10 +1481,18 @@
                         ? 'border-slate-400/70 bg-gradient-to-b from-slate-800/60 to-slate-950 md:order-1'
                         : 'border-amber-700/70 bg-gradient-to-b from-orange-950/40 to-slate-950 md:order-3';
 
+                const nameHTML = player.hasSecret
+                    ? `<span class="chromatic-name">${escapeHTML(player.username)}</span>`
+                    : `<span class="text-white">${escapeHTML(player.username)}</span>`;
+                const secretTag = player.hasSecret
+                    ? `<span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-500/25 via-amber-500/25 to-sky-500/25 border border-pink-400/50 text-pink-200">🌈 SECRET CAPEPS</span>`
+                    : '';
+
                 return `
                     <div class="rounded-2xl border-2 ${borderStyle} p-4 text-center flex flex-col items-center gap-1.5">
                         <div class="text-3xl">${medal}</div>
-                        <div class="font-display font-extrabold text-base text-white truncate max-w-full">${escapeHTML(player.username)}</div>
+                        <div class="font-display font-extrabold text-base truncate max-w-full">${nameHTML}</div>
+                        ${secretTag}
                         <div class="text-sm font-extrabold text-amber-300 tabular-nums">${formatNumberFR(player.computedScore)} pts</div>
                         <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] mt-1">
                             <span class="px-2 py-0.5 rounded-full bg-sky-950/90 border border-sky-500/40 text-sky-300 font-bold">
@@ -1375,7 +1509,7 @@
                 `;
             }).join('');
 
-            // 2) Rendu du Tableau complet (colonne dédiée "Packs ouverts")
+            // 2) Rendu du Tableau complet (nom chromatique animé pour les détenteurs de la Secret CAPEPS)
             tbody.innerHTML = sorted.map((row, idx) => {
                 const rank = idx + 1;
                 const isMe = currentUser && row.id === currentUser.id;
@@ -1384,12 +1518,21 @@
                 else if (rank === 2) rankBadge = `<span class="text-base">🥈</span>`;
                 else if (rank === 3) rankBadge = `<span class="text-base">🥉</span>`;
 
+                const nameSpan = row.hasSecret
+                    ? `<span class="chromatic-name text-sm sm:text-base">${escapeHTML(row.username)}</span>`
+                    : `<span class="font-bold ${isMe ? 'text-amber-300' : 'text-white'}">${escapeHTML(row.username)}</span>`;
+                const secretPill = row.hasSecret
+                    ? `<span class="ml-1.5 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-gradient-to-r from-pink-500/25 via-amber-500/25 to-sky-500/25 border border-pink-400/50 text-pink-200">🌈 SECRET</span>`
+                    : '';
+
                 return `
                     <tr class="${isMe ? 'bg-amber-500/10' : 'hover:bg-slate-800/40'} transition">
                         <td class="py-3 px-4">${rankBadge}</td>
                         <td class="py-3 px-4">
-                            <div class="font-bold ${isMe ? 'text-amber-300' : 'text-white'}">
-                                ${escapeHTML(row.username)} ${isMe ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Vous</span>' : ''}
+                            <div class="flex items-center flex-wrap">
+                                ${nameSpan}
+                                ${secretPill}
+                                ${isMe ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Vous</span>' : ''}
                             </div>
                         </td>
                         <td class="py-3 px-4 text-center font-extrabold text-amber-300 tabular-nums">
@@ -1417,7 +1560,7 @@
         }
 
         /* ==========================================================================
-           1. CONFIGURATION DES RARETÉS, EXTENSIONS T1/T2/T3 & SVG
+           1. CONFIGURATION DES RARETÉS, CARTE SECRET CAPEPS & EXTENSIONS T1/T2/T3
            ========================================================================== */
         const RARITIES = {
             common: {
@@ -1449,7 +1592,31 @@
                 id: 'mythic', name: 'Mythique', rate: 0.0015, points: 100000, color: '#f43f5e',
                 textClass: 'text-rose-400', badgeBg: 'bg-rose-950/95 text-rose-300 border border-rose-500/80',
                 sellValue: 2000, stars: 6
+            },
+            secret: {
+                id: 'secret', name: 'Secret CAPEPS', rate: 0.00005, points: 0, color: '#ec4899',
+                textClass: 'chromatic-name', badgeBg: 'bg-gradient-to-r from-pink-950 via-amber-950 to-sky-950 text-pink-200 border border-pink-400/80',
+                sellValue: 5000, stars: 7
             }
+        };
+
+        const SECRET_CAPEPS_CARD = {
+            id: 0,
+            ext: 'ALL',
+            sortYear: 2026,
+            name: "CAPEPS — Le Graal de la Profession",
+            years: "1 / 20 000 • Hors-Série",
+            rarity: "secret",
+            courant: "Concours National & Prestige Ultime",
+            work: "Certificat d'Aptitude au Professorat d'Éducation Physique et Sportive",
+            motif: "olympic",
+            c1: "#ec4899",
+            c2: "#38bdf8",
+            ped: 100,
+            inst: 100,
+            sci: 100,
+            quote: "Concevoir, conduire et réguler l'éducation physique et sportive au service de la réussite de tous les élèves.",
+            contribution: "La carte la plus rare de Chrono-EPS TCG (1 chance sur 20 000 par carte tirée, disponible dans les 3 extensions). Ne rapporte aucun point au classement mais pare définitivement votre nom de l'aura chromatique."
         };
 
         const EXTENSIONS_META = {
@@ -1724,10 +1891,12 @@
         }));
 
         /* ==========================================================================
-           3. ÉTAT DU JEU (INCLUANT packsOpened) & JAUGE TEMPORELLE WIKIMASTER
+           3. ÉTAT DU JEU (JAUGE WIKIMASTER + JAUGE COFFRET ÉLITE 12H + ANTI-SPOIL)
            ========================================================================== */
         const MAX_ENERGY_PACKS = 10;
         const RECHARGE_INTERVAL_MS = 10 * 60 * 1000;
+        const MAX_ELITE_PACKS = 2;
+        const ELITE_RECHARGE_INTERVAL_MS = 12 * 60 * 60 * 1000;
 
         let gameState = {
             edition: 'ecrit1_180',
@@ -1735,6 +1904,10 @@
             packsOpened: 0,
             energyPacks: 10,
             lastEnergyUpdate: Date.now(),
+            elitePacks: 1,
+            lastEliteUpdate: Date.now(),
+            hasSecretCapeps: false,
+            secretCount: 0,
             elo: 1000,
             titularDeck: [],
             collection: {},
@@ -1746,42 +1919,53 @@
                 duelsWon: 0,
                 quizBest: 0,
                 suddenDeathBest: 0,
-                byRarity: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, mythic: 0 }
+                byRarity: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, mythic: 0, secret: 0 }
             },
             soundEnabled: true
         };
 
         let currentPack = [];
+        let auraRevealedIndices = new Set();
         let revealedIndices = new Set();
+        let isPackRevealPending = false;
         let currentPantheonExt = 'T1';
         let currentRarityFilter = 'all';
         let currentModalCardId = null;
 
-        function recalculateEnergyPacks() {
-            if (typeof gameState.energyPacks !== 'number') gameState.energyPacks = MAX_ENERGY_PACKS;
-            if (!gameState.lastEnergyUpdate) gameState.lastEnergyUpdate = Date.now();
+        function recalculateElitePacks() {
+            if (typeof gameState.elitePacks !== 'number') gameState.elitePacks = 1;
+            if (!gameState.lastEliteUpdate) gameState.lastEliteUpdate = Date.now();
 
-            if (gameState.energyPacks >= MAX_ENERGY_PACKS) {
-                gameState.energyPacks = MAX_ENERGY_PACKS;
-                gameState.lastEnergyUpdate = Date.now();
+            if (gameState.elitePacks >= MAX_ELITE_PACKS) {
+                gameState.elitePacks = MAX_ELITE_PACKS;
+                gameState.lastEliteUpdate = Date.now();
                 return false;
             }
 
             const now = Date.now();
-            const elapsed = now - gameState.lastEnergyUpdate;
-            if (elapsed >= RECHARGE_INTERVAL_MS) {
-                const gained = Math.floor(elapsed / RECHARGE_INTERVAL_MS);
-                gameState.energyPacks = Math.min(MAX_ENERGY_PACKS, gameState.energyPacks + gained);
-                if (gameState.energyPacks >= MAX_ENERGY_PACKS) gameState.lastEnergyUpdate = now;
-                else gameState.lastEnergyUpdate += gained * RECHARGE_INTERVAL_MS;
+            const elapsed = now - gameState.lastEliteUpdate;
+            if (elapsed >= ELITE_RECHARGE_INTERVAL_MS) {
+                const gained = Math.floor(elapsed / ELITE_RECHARGE_INTERVAL_MS);
+                gameState.elitePacks = Math.min(MAX_ELITE_PACKS, gameState.elitePacks + gained);
+                if (gameState.elitePacks >= MAX_ELITE_PACKS) gameState.lastEliteUpdate = now;
+                else gameState.lastEliteUpdate += gained * ELITE_RECHARGE_INTERVAL_MS;
                 return true;
             }
             return false;
         }
 
+        function formatHMS(ms) {
+            const totalSec = Math.max(0, Math.floor(ms / 1000));
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
         function updateEnergyTimerUI() {
-            const changed = recalculateEnergyPacks();
-            if (changed) { saveGame(); updateUI(); }
+            const changedEnergy = recalculateEnergyPacks();
+            const changedElite = recalculateElitePacks();
+            if (changedEnergy || changedElite) { saveGame(); updateUI(); }
 
             const countEl = document.getElementById('energy-packs-count');
             const timerEl = document.getElementById('energy-timer-label');
@@ -1798,11 +1982,41 @@
                 }
             }
 
+            // Mise à jour de la jauge Coffret Élite (1 toutes les 12h, max 2)
+            const eliteCountEl = document.getElementById('elite-packs-count');
+            const eliteTimerEl = document.getElementById('elite-timer-label');
+            const shopEliteCount = document.getElementById('shop-elite-count');
+            const shopEliteTimer = document.getElementById('shop-elite-timer');
+
+            if (eliteCountEl) eliteCountEl.textContent = gameState.elitePacks;
+            if (shopEliteCount) shopEliteCount.textContent = `${gameState.elitePacks}/${MAX_ELITE_PACKS}`;
+
+            let eliteStatusShort = "MAX";
+            let eliteStatusLong = "Stock maximum atteint (2/2)";
+            if (gameState.elitePacks < MAX_ELITE_PACKS) {
+                const remElite = Math.max(0, ELITE_RECHARGE_INTERVAL_MS - (Date.now() - gameState.lastEliteUpdate));
+                const hms = formatHMS(remElite);
+                eliteStatusShort = hms;
+                eliteStatusLong = `Prochain coffret dans ${hms}`;
+            }
+            if (eliteTimerEl) eliteTimerEl.textContent = eliteStatusShort;
+            if (shopEliteTimer) shopEliteTimer.textContent = eliteStatusLong;
+
             document.querySelectorAll('.pack-gauge-cta').forEach(el => {
                 if (gameState.energyPacks > 0) {
                     el.textContent = `📦 Ouvrir (Jauge ${gameState.energyPacks}/10 • +1 pack)`;
                 } else {
                     el.textContent = `🎓 Ouvrir (100 Crédits • +1 pack)`;
+                }
+            });
+
+            document.querySelectorAll('.elite-pack-cta').forEach(btn => {
+                if (gameState.elitePacks > 0) {
+                    btn.textContent = `✨ Élite (${gameState.elitePacks}/${MAX_ELITE_PACKS})`;
+                    btn.classList.remove('opacity-50');
+                } else {
+                    btn.textContent = `⏳ Élite (0/${MAX_ELITE_PACKS})`;
+                    btn.classList.add('opacity-50');
                 }
             });
         }
@@ -1817,6 +2031,7 @@
                         ...gameState,
                         ...parsed,
                         packsOpened: resolvedPacks,
+                        hasSecretCapeps: Boolean(parsed.hasSecretCapeps || parsed.secretCount > 0),
                         stats: {
                             ...gameState.stats,
                             ...(parsed.stats || {}),
@@ -1826,6 +2041,7 @@
                 }
             } catch (e) {}
             recalculateEnergyPacks();
+            recalculateElitePacks();
             updateUI();
         }
 
@@ -1931,6 +2147,12 @@
                         playTone(f * 0.5, 'sawtooth', 1.1, 0.08, idx * 0.07);
                     });
                     break;
+                case 'secret':
+                    [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98, 2093.00].forEach((f, idx) => {
+                        playTone(f, 'sine', 1.35, 0.2, idx * 0.065);
+                        playTone(f * 0.75, 'triangle', 1.35, 0.12, idx * 0.065);
+                    });
+                    break;
             }
         }
 
@@ -1976,9 +2198,12 @@
         animateParticles();
 
         /* ==========================================================================
-           5. OUVERTURE DES 3 BOOSTERS (T1, T2, T3) & INCRÉMENTATION packsOpened
+           5. OUVERTURE DES 3 BOOSTERS (T1, T2, T3) & DÉCOUVERTE SANS SPOIL
            ========================================================================== */
         function rollRarity(isElitePack = false, isGodPack = false) {
+            // 1 chance sur 20 000 (0.00005) par carte tirée dans n'importe quel pack pour la Secret CAPEPS
+            if (Math.random() < (1 / 20000)) return 'secret';
+
             const rand = Math.random();
             if (isGodPack) {
                 // God Pack (1/1000) : uniquement Épique, Légendaire ou Mythique
@@ -1987,7 +2212,7 @@
                 return 'mythic';
             }
             if (isElitePack) {
-                // Coffret Élite (350 crédits) : Rare+ garantie (0% Commune, 0% Peu commune)
+                // Coffret Élite (1 toutes les 12h, max 2) : Rare+ garantie (0% Commune, 0% Peu commune)
                 if (rand < 0.72) return 'rare';
                 if (rand < 0.93) return 'epic';
                 if (rand < 0.985) return 'legendary';
@@ -2009,6 +2234,13 @@
 
             for (let i = 0; i < 5; i++) {
                 const rarity = rollRarity(isElitePack, isGodPack);
+
+                if (rarity === 'secret') {
+                    const isNew = !gameState.hasSecretCapeps;
+                    pack.push({ ...SECRET_CAPEPS_CARD, isNew, variant: 'normal' });
+                    continue;
+                }
+
                 const pool = eligibleCards.filter(c => c.rarity === rarity);
                 const chosenCard = pool[Math.floor(Math.random() * pool.length)];
 
@@ -2019,30 +2251,51 @@
                 else if (vRoll < 0.07) variant = 'foil';
 
                 const isNew = !gameState.collection[chosenCard.id];
-                gameState.collection[chosenCard.id] = (gameState.collection[chosenCard.id] || 0) + 1;
-                if (variant === 'foil') gameState.foilCollection[chosenCard.id] = (gameState.foilCollection[chosenCard.id] || 0) + 1;
-                else if (variant === 'archive') gameState.archiveCollection[chosenCard.id] = (gameState.archiveCollection[chosenCard.id] || 0) + 1;
-
-                gameState.stats.totalCards++;
-                gameState.stats.byRarity[rarity] = (gameState.stats.byRarity[rarity] || 0) + 1;
                 pack.push({ ...chosenCard, isNew, variant });
             }
 
-            const order = { common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, mythic: 6 };
+            const order = { common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, mythic: 6, secret: 7 };
             pack.sort((a, b) => (order[a.rarity] + (a.variant !== 'normal' ? 0.5 : 0)) - (order[b.rarity] + (b.variant !== 'normal' ? 0.5 : 0)));
             return { pack, isGodPack };
         }
 
+        function commitPendingPackToCollection() {
+            if (!isPackRevealPending || !currentPack || currentPack.length === 0) return;
+
+            for (const card of currentPack) {
+                if (card.rarity === 'secret') {
+                    gameState.hasSecretCapeps = true;
+                    gameState.secretCount = (gameState.secretCount || 0) + 1;
+                } else {
+                    gameState.collection[card.id] = (gameState.collection[card.id] || 0) + 1;
+                    if (card.variant === 'foil') gameState.foilCollection[card.id] = (gameState.foilCollection[card.id] || 0) + 1;
+                    else if (card.variant === 'archive') gameState.archiveCollection[card.id] = (gameState.archiveCollection[card.id] || 0) + 1;
+                }
+                gameState.stats.totalCards++;
+                gameState.stats.byRarity[card.rarity] = (gameState.stats.byRarity[card.rarity] || 0) + 1;
+            }
+
+            isPackRevealPending = false;
+            saveGame();
+            updateUI();
+            updateAuthHeaderUI();
+        }
+
         function openExtensionBooster(extKey, isElitePack = false) {
+            if (isPackRevealPending) commitPendingPackToCollection();
+
             recalculateEnergyPacks();
+            recalculateElitePacks();
             let packsIncrement = 1;
 
             if (isElitePack) {
-                if (gameState.credits < 350) {
-                    showToast("350 🎓 requis pour le Coffret Élite (Rare+ garantie).", "error");
+                if (gameState.elitePacks <= 0) {
+                    const rem = formatHMS(Math.max(0, ELITE_RECHARGE_INTERVAL_MS - (Date.now() - gameState.lastEliteUpdate)));
+                    showToast(`⏳ Aucun Coffret Élite disponible (0/2). Prochain coffret gratuit dans ${rem}.`, "error");
                     return;
                 }
-                gameState.credits -= 350;
+                if (gameState.elitePacks === MAX_ELITE_PACKS) gameState.lastEliteUpdate = Date.now();
+                gameState.elitePacks--;
                 packsIncrement = 4; // Un Coffret Élite compte pour +4 packs ouverts
             } else {
                 if (gameState.energyPacks > 0) {
@@ -2060,13 +2313,16 @@
             playBoosterTearSound();
             spawnParticles(window.innerWidth / 2, window.innerHeight / 2, '#fbbf24', 50);
 
-            // Mise à jour synchronisée de packsOpened et stats.boostersOpened
+            // Mise à jour du compteur de packs et des jauges (sans encore créditer les points ni la collection pour zéro spoil)
             gameState.packsOpened = resolvePacksOpened(gameState) + packsIncrement;
             gameState.stats.boostersOpened = gameState.packsOpened;
 
             const result = generateExtensionPack(extKey, isElitePack);
             currentPack = result.pack;
+            auraRevealedIndices.clear();
             revealedIndices.clear();
+            isPackRevealPending = true;
+
             saveGame();
             updateUI();
             renderPackStage(extKey, isElitePack, result.isGodPack, packsIncrement);
@@ -2081,18 +2337,14 @@
             const meta = EXTENSIONS_META[extKey];
             document.getElementById('opened-ext-label').textContent = `${meta.icon} ${meta.fullName}${isElitePack ? ' • COFFRET ÉLITE' : ''} (+${packsIncrement} pack${packsIncrement > 1 ? 's' : ''})`;
 
+            // On ne spoile pas le God Pack avant le retournement complet
             const gpBanner = document.getElementById('godpack-banner');
-            if (isGodPack) {
-                gpBanner.classList.remove('hidden');
-                triggerScreenFlash();
-                playRevealSound('mythic', 'archive');
-            } else {
-                gpBanner.classList.add('hidden');
-            }
+            gpBanner.classList.add('hidden');
+            gpBanner.dataset.isGodPack = isGodPack ? 'true' : 'false';
 
             document.getElementById('btn-reveal-all').classList.remove('hidden');
             document.getElementById('btn-next-booster').classList.add('hidden');
-            document.getElementById('reveal-instruction').textContent = "Cliquez sur chaque carte pour révéler l'archive historique !";
+            document.getElementById('reveal-instruction').textContent = "Dos neutres : cliquez sur chaque carte pour la découvrir !";
 
             const grid = document.getElementById('cards-reveal-grid');
             grid.innerHTML = '';
@@ -2101,26 +2353,18 @@
                 const wrapper = document.createElement('div');
                 wrapper.className = 'perspective-1000 w-56 sm:w-52 md:w-56 h-[355px] cursor-pointer select-none';
                 wrapper.id = `reveal-slot-${index}`;
-                wrapper.onclick = () => revealCard(index);
+                wrapper.onclick = () => handleCardSlotClick(index);
 
-                const glowHint = card.rarity === 'mythic'
-                    ? 'shadow-[0_0_32px_rgba(244,63,94,0.9)] border-rose-500'
-                    : card.rarity === 'legendary' || card.variant !== 'normal'
-                        ? 'shadow-[0_0_28px_rgba(245,158,11,0.8)] border-amber-400' 
-                        : card.rarity === 'epic' 
-                            ? 'shadow-[0_0_22px_rgba(168,85,247,0.6)] border-purple-400' 
-                            : 'border-amber-500/40';
-
+                // Toutes les cartes ont exactement le même dos neutre (zéro couleur de rareté avant le clic)
                 wrapper.innerHTML = `
                     <div class="card-inner">
-                        <div class="card-back bg-gradient-to-br from-[#162033] via-[#0f172a] to-[#1e1b2e] border-2 ${glowHint} flex flex-col items-center justify-center p-4 shadow-xl hover:scale-[1.02] transition-transform">
-                            <div class="w-full h-full border border-amber-500/30 rounded-lg flex flex-col items-center justify-center relative overflow-hidden p-3 text-center">
-                                <div class="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-400/40 flex items-center justify-center mb-3">
-                                    <span class="font-display text-lg font-bold text-amber-300">${meta.id}</span>
+                        <div id="card-back-${index}" class="card-back bg-gradient-to-br from-[#162033] via-[#0f172a] to-[#1e1b2e] border-2 border-slate-700/80 flex flex-col items-center justify-center p-4 shadow-xl hover:scale-[1.02] transition-all duration-300">
+                            <div class="w-full h-full border border-slate-700/60 rounded-lg flex flex-col items-center justify-center relative overflow-hidden p-3 text-center">
+                                <div class="w-14 h-14 rounded-full bg-slate-800/80 border border-slate-600/60 flex items-center justify-center mb-3">
+                                    <span class="font-display text-lg font-bold text-slate-300">${meta.id}</span>
                                 </div>
-                                <span class="font-display text-xs tracking-widest text-amber-200">${meta.shortName}</span>
-                                <span class="text-[10px] text-slate-400 mt-1">Archive Scellée</span>
-                                <span class="text-[11px] text-amber-400/90 mt-4 font-semibold animate-pulse">👆 Révéler</span>
+                                <span class="font-display text-xs tracking-widest text-slate-200">${meta.shortName}</span>
+                                <span id="card-back-hint-${index}" class="text-[11px] text-slate-400 mt-4 font-semibold">👆 Cliquer</span>
                             </div>
                         </div>
                         <div class="card-front">
@@ -2132,7 +2376,67 @@
             });
         }
 
-        function revealCard(index) {
+        function requiresTwoStepAura(rarity) {
+            return ['epic', 'legendary', 'mythic', 'secret'].includes(rarity);
+        }
+
+        function triggerCardAura(index) {
+            if (auraRevealedIndices.has(index) || revealedIndices.has(index)) return;
+            auraRevealedIndices.add(index);
+
+            const card = currentPack[index];
+            const backEl = document.getElementById(`card-back-${index}`);
+            const hintEl = document.getElementById(`card-back-hint-${index}`);
+            const slot = document.getElementById(`reveal-slot-${index}`);
+            if (!backEl) return;
+
+            backEl.classList.remove('border-slate-700/80');
+            if (card.rarity === 'epic') {
+                backEl.classList.add('back-aura-epic');
+                playTone(440, 'triangle', 0.25, 0.14);
+            } else if (card.rarity === 'legendary') {
+                backEl.classList.add('back-aura-legendary');
+                playTone(587.33, 'triangle', 0.32, 0.16);
+            } else if (card.rarity === 'mythic') {
+                backEl.classList.add('back-aura-mythic');
+                playTone(659.25, 'sawtooth', 0.4, 0.15);
+            } else if (card.rarity === 'secret') {
+                backEl.classList.add('back-aura-secret');
+                playTone(880, 'sine', 0.5, 0.18);
+                playTone(1318.51, 'triangle', 0.55, 0.15, 0.06);
+            }
+
+            if (hintEl) {
+                hintEl.textContent = "✨ Aura détectée ! Cliquez encore pour ouvrir";
+                hintEl.className = "text-[11px] text-amber-300 mt-4 font-extrabold animate-pulse";
+            }
+
+            if (slot) {
+                const rect = slot.getBoundingClientRect();
+                const auraColor = RARITIES[card.rarity]?.color || '#fbbf24';
+                spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, auraColor, 24);
+            }
+        }
+
+        function handleCardSlotClick(index) {
+            if (revealedIndices.has(index)) return;
+            const card = currentPack[index];
+
+            // Communes, Peu communes et Rares : pas d'aura, 1 seul clic retourne immédiatement la carte
+            if (!requiresTwoStepAura(card.rarity)) {
+                flipCardFaceUp(index);
+                return;
+            }
+
+            // Épiques, Légendaires, Mythiques et Secret : Clic 1 allume l'aura, Clic 2 retourne la carte
+            if (!auraRevealedIndices.has(index)) {
+                triggerCardAura(index);
+            } else {
+                flipCardFaceUp(index);
+            }
+        }
+
+        function flipCardFaceUp(index) {
             if (revealedIndices.has(index)) return;
             revealedIndices.add(index);
 
@@ -2152,7 +2456,12 @@
             const mult = card.variant === 'archive' ? 5 : card.variant === 'foil' ? 2 : 1;
             const ptsGained = basePts * mult;
 
-            if (card.rarity === 'mythic') {
+            if (card.rarity === 'secret') {
+                triggerScreenFlash();
+                spawnParticles(centerX, centerY, '#ec4899', 90);
+                spawnParticles(centerX, centerY, '#38bdf8', 90);
+                showToast(`🌈 INCROYABLE ! CARTE SECRET CAPEPS (1/20 000) ! Votre pseudo devient Chromatique !`, 'mythic');
+            } else if (card.rarity === 'mythic') {
                 triggerScreenFlash();
                 spawnParticles(centerX, centerY, '#f43f5e', 120);
                 showToast(`🔥 ARCHIVE MYTHIQUE ! ${card.name} (+${formatNumberFR(ptsGained)} pts) !`, 'mythic');
@@ -2172,19 +2481,33 @@
             }
 
             if (revealedIndices.size === currentPack.length) {
+                const gpBanner = document.getElementById('godpack-banner');
+                if (gpBanner && gpBanner.dataset.isGodPack === 'true') {
+                    gpBanner.classList.remove('hidden');
+                }
+                // Actualisation différée des points et synchronisation Supabase maintenant que les 5 cartes sont révélées
+                commitPendingPackToCollection();
+
                 document.getElementById('btn-reveal-all').classList.add('hidden');
                 document.getElementById('btn-next-booster').classList.remove('hidden');
-                document.getElementById('reveal-instruction').textContent = "Booster révélé ! Toutes les archives ont rejoint votre Panthéon.";
+                document.getElementById('reveal-instruction').textContent = "Booster révélé ! Vos points et vos archives ont été mis à jour.";
             }
         }
 
         function revealAllCards() {
-            currentPack.forEach((_, idx) => {
-                if (!revealedIndices.has(idx)) setTimeout(() => revealCard(idx), idx * 120);
+            currentPack.forEach((card, idx) => {
+                if (revealedIndices.has(idx)) return;
+                if (requiresTwoStepAura(card.rarity) && !auraRevealedIndices.has(idx)) {
+                    setTimeout(() => triggerCardAura(idx), idx * 100);
+                    setTimeout(() => flipCardFaceUp(idx), idx * 100 + 480);
+                } else {
+                    setTimeout(() => flipCardFaceUp(idx), idx * 110);
+                }
             });
         }
 
         function resetToBooster() {
+            if (isPackRevealPending) commitPendingPackToCollection();
             document.getElementById('opened-cards-state').classList.add('hidden');
             document.getElementById('opened-cards-state').classList.remove('flex');
             document.getElementById('closed-booster-state').classList.remove('hidden');
@@ -2194,15 +2517,30 @@
         function openPackPreviewModal(extKey) {
             const meta = EXTENSIONS_META[extKey];
             const cards = CARDS_DB.filter(c => c.ext === extKey);
-            const order = { mythic: 1, legendary: 2, epic: 3, rare: 4, uncommon: 5, common: 6 };
+            const order = { secret: 0, mythic: 1, legendary: 2, epic: 3, rare: 4, uncommon: 5, common: 6 };
             cards.sort((a, b) => order[a.rarity] - order[b.rarity] || a.sortYear - b.sortYear);
 
             document.getElementById('preview-ext-badge').textContent = `${meta.icon} ${meta.fullName}`;
-            document.getElementById('preview-ext-title').textContent = `Aperçu du Booster « ${meta.shortName} » (60 Cartes)`;
+            document.getElementById('preview-ext-title').textContent = `Aperçu du Booster « ${meta.shortName} » (60 Cartes + Secret CAPEPS)`;
             document.getElementById('preview-ext-desc').textContent = meta.desc;
 
             const list = document.getElementById('preview-cards-list');
-            list.innerHTML = cards.map(c => {
+            const secretOwned = Boolean(gameState.hasSecretCapeps);
+            const secretRowHTML = `
+                <div onclick="closePackPreviewModal(); openCardModal(SECRET_CAPEPS_CARD)" class="cursor-pointer p-2.5 rounded-xl border ${secretOwned ? 'border-pink-400 bg-gradient-to-r from-pink-950/60 via-amber-950/50 to-sky-950/60' : 'border-pink-500/40 bg-slate-950/90'} flex items-center justify-between gap-2 transition sm:col-span-2 lg:col-span-3">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-extrabold chromatic-name">🌈 Secret CAPEPS (0 pt • Pseudo Chromatique)</span>
+                            <span class="text-[10px] text-pink-300 font-bold">• 1 / 20 000</span>
+                        </div>
+                        <div class="text-xs font-bold text-white truncate mt-0.5">${SECRET_CAPEPS_CARD.name}</div>
+                        <div class="text-[10px] text-slate-300 truncate">${SECRET_CAPEPS_CARD.courant}</div>
+                    </div>
+                    <span class="text-xs shrink-0">${secretOwned ? '🌈' : '🔒'}</span>
+                </div>
+            `;
+
+            list.innerHTML = secretRowHTML + cards.map(c => {
                 const rInfo = RARITIES[c.rarity];
                 const owned = (gameState.collection[c.id] || 0) > 0;
                 return `
@@ -2234,10 +2572,12 @@
            ========================================================================== */
         function buildCardHTML(card, isNewBadge = false, ownedCount = null, variant = 'normal') {
             const rarityInfo = RARITIES[card.rarity];
-            const isHolo = ['rare', 'epic', 'legendary', 'mythic'].includes(card.rarity) || variant !== 'normal';
-            const isSweep = ['legendary', 'mythic'].includes(card.rarity) || variant !== 'normal';
+            const isHolo = ['rare', 'epic', 'legendary', 'mythic', 'secret'].includes(card.rarity) || variant !== 'normal';
+            const isSweep = ['legendary', 'mythic', 'secret'].includes(card.rarity) || variant !== 'normal';
             const stars = '★'.repeat(rarityInfo.stars);
-            const extMeta = EXTENSIONS_META[card.ext];
+            const extMeta = card.ext === 'ALL'
+                ? { icon: '🌈', id: 'SECRET' }
+                : EXTENSIONS_META[card.ext];
             const variantClass = variant === 'archive' ? 'variant-archive' : variant === 'foil' ? 'variant-foil' : '';
 
             return `
@@ -2249,7 +2589,7 @@
                             <span class="text-[10px] font-bold text-slate-400">${extMeta.icon} ${extMeta.id} #${String(card.id).padStart(3, '0')}</span>
                             <span class="text-[10px] font-semibold text-amber-300/90">${card.years}</span>
                         </div>
-                        <h4 class="text-xs sm:text-[13px] font-bold text-white leading-tight truncate mt-0.5" title="${card.name}">
+                        <h4 class="text-xs sm:text-[13px] font-bold ${card.rarity === 'secret' ? 'chromatic-name' : 'text-white'} leading-tight truncate mt-0.5" title="${card.name}">
                             ${card.name}
                         </h4>
                     </div>
@@ -2488,12 +2828,15 @@
            ========================================================================== */
         function openCardModal(card) {
             currentModalCardId = card.id;
-            const count = gameState.collection[card.id] || 0;
-            const hasArchive = (gameState.archiveCollection[card.id] || 0) > 0;
-            const hasFoil = (gameState.foilCollection[card.id] || 0) > 0;
+            const isSecret = card.rarity === 'secret';
+            const count = isSecret ? (gameState.hasSecretCapeps ? Math.max(1, gameState.secretCount || 1) : 0) : (gameState.collection[card.id] || 0);
+            const hasArchive = !isSecret && (gameState.archiveCollection[card.id] || 0) > 0;
+            const hasFoil = !isSecret && (gameState.foilCollection[card.id] || 0) > 0;
             const bestVariant = hasArchive ? 'archive' : hasFoil ? 'foil' : 'normal';
             const rarityInfo = RARITIES[card.rarity];
-            const extMeta = EXTENSIONS_META[card.ext];
+            const extMeta = isSecret
+                ? { icon: '🌈', fullName: 'Hors-Série • Toutes Extensions (T1, T2, T3)' }
+                : EXTENSIONS_META[card.ext];
 
             document.getElementById('modal-card-preview').innerHTML = buildCardHTML(card, false, count > 0 ? count : null, bestVariant);
             const cardEl = document.querySelector('#modal-card-preview .card-container');
@@ -2514,7 +2857,12 @@
             const ownedBadge = document.getElementById('modal-owned-badge');
             const sellBtn = document.getElementById('modal-sell-btn');
 
-            if (count > 0) {
+            if (isSecret) {
+                ownedBadge.textContent = count > 0
+                    ? `🌈 Débloquée (${count} ex.) • 0 pt • Pseudo Chromatique actif dans le classement !`
+                    : `🔒 Non débloquée (1 / 20 000 par carte) • 0 pt • Débloque le Pseudo Chromatique`;
+                sellBtn.classList.add('hidden');
+            } else if (count > 0) {
                 let cardPts = rarityInfo.points;
                 let extraTags = ['Normale ×1'];
                 if (hasFoil) { cardPts += rarityInfo.points * 2; extraTags.push('✨ Foil ×2'); }
@@ -3159,15 +3507,17 @@
             const deckCountEl = document.getElementById('titular-deck-count');
             if (deckCountEl) deckCountEl.textContent = (gameState.titularDeck || []).length;
 
-            const uniqueOwned = Object.keys(gameState.collection).filter(id => gameState.collection[id] > 0).length;
-            const foilOwned = Object.keys(gameState.foilCollection).filter(id => gameState.foilCollection[id] > 0).length;
-            const archiveOwned = Object.keys(gameState.archiveCollection).filter(id => gameState.archiveCollection[id] > 0).length;
+            const uniqueOwned = Object.keys(gameState.collection).filter(id => Number(id) > 0 && gameState.collection[id] > 0).length;
+            const foilOwned = Object.keys(gameState.foilCollection).filter(id => Number(id) > 0 && gameState.foilCollection[id] > 0).length;
+            const archiveOwned = Object.keys(gameState.archiveCollection).filter(id => Number(id) > 0 && gameState.archiveCollection[id] > 0).length;
             const totalScore = computeCollectionScoreFromSave(gameState);
             const packsCount = resolvePacksOpened(gameState);
 
-            // Mise à jour de l'en-tête permanent
-            document.getElementById('nav-collection-count').textContent = uniqueOwned;
-            document.getElementById('header-collection-score').textContent = `${formatNumberFR(totalScore)} pts`;
+            // Mise à jour de l'en-tête permanent (gelée tant que le pack en cours n'est pas terminé)
+            if (!isPackRevealPending) {
+                document.getElementById('nav-collection-count').textContent = uniqueOwned;
+                document.getElementById('header-collection-score').textContent = `${formatNumberFR(totalScore)} pts`;
+            }
             document.getElementById('header-packs-opened').textContent = formatNumberFR(packsCount);
 
             // Mise à jour des KPI du Panthéon
@@ -3177,6 +3527,24 @@
             document.getElementById('kpi-unique-cards').textContent = `${uniqueOwned} / 180`;
             document.getElementById('kpi-foil-cards').textContent = `${foilOwned} / 180`;
             document.getElementById('kpi-archive-cards').textContent = `${archiveOwned} / 180`;
+
+            // Encart Secret CAPEPS dans le Panthéon
+            const secretStatusEl = document.getElementById('secret-capeps-status');
+            if (secretStatusEl) {
+                if (gameState.hasSecretCapeps) {
+                    secretStatusEl.innerHTML = `
+                        <button onclick="openCardModal(SECRET_CAPEPS_CARD)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-600 via-amber-500 to-sky-500 text-slate-950 font-extrabold text-xs shadow-lg hover:scale-105 transition">
+                            🌈 Voir ma Secret CAPEPS
+                        </button>
+                    `;
+                } else {
+                    secretStatusEl.innerHTML = `
+                        <button onclick="openCardModal(SECRET_CAPEPS_CARD)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-xs transition">
+                            🔒 Non débloquée (1/20 000)
+                        </button>
+                    `;
+                }
+            }
 
             // Progression par extension (T1, T2, T3)
             ['T1', 'T2', 'T3'].forEach(extKey => {
