@@ -249,6 +249,9 @@
                         <h1 class="font-display text-base sm:text-xl font-extrabold tracking-wider bg-gradient-to-r from-amber-200 via-white to-amber-300 bg-clip-text text-transparent">
                             CHRONO-EPS ÉCRIT 1
                         </h1>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                            Saison 2
+                        </span>
                         <span id="cloud-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Invité
                         </span>
@@ -304,9 +307,15 @@
                 <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-rose-950/90 border border-rose-500/45 px-2.5 py-1 rounded-xl text-rose-200" title="Coffret Élite : +1 coffret toutes les 12h (max 2 accumulables, Rare+ garantie)">
                     <span class="text-sm">✨</span>
                     <div class="leading-tight">
-                        <div class="text-xs font-extrabold tabular-nums"><span id="elite-packs-count">1</span>/2</div>
-                        <div id="elite-timer-label" class="text-[9px] text-rose-300/90 font-mono">PRÊT</div>
+                        <div class="text-xs font-extrabold tabular-nums"><span id="elite-packs-count">2</span>/2</div>
+                        <div id="elite-timer-label" class="text-[9px] text-rose-300/90 font-mono">MAX</div>
                     </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-slate-950 border border-amber-500/30 px-2.5 py-1.5 rounded-xl" title="Crédits Académiques">
+                    <span class="text-amber-400 text-sm">🎓</span>
+                    <span id="credits-display" class="font-bold text-amber-300 text-xs sm:text-sm tabular-nums">0</span>
+                </div>
                 </div>
 
                 <div class="flex items-center gap-1.5 bg-slate-950 border border-amber-500/30 px-2.5 py-1.5 rounded-xl" title="Crédits Académiques">
@@ -364,15 +373,15 @@
             <!-- ÉTAT 1 : SÉLECTEUR DES 3 BOOSTERS -->
             <div id="closed-booster-state" class="w-full max-w-6xl flex flex-col items-center gap-5 my-auto">
                 <div class="text-center max-w-3xl">
-                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">Boutique & Boosters — Écrit 1 CAPEPS</h2>
+                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">Boutique & Boosters — Écrit 1 CAPEPS (Saison 2)</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                        Choisissez une extension thématique (<strong>60 cartes</strong> + la <strong>Secret CAPEPS</strong> à 1/20 000).
+                        Les 5 cartes sont classées automatiquement de la <strong>moins rare à gauche</strong> vers la <strong>plus rare à droite</strong>.
                         Les <strong>Coffrets Élite</strong> (Rare+ garantie) se rechargent gratuitement toutes les <strong>12 heures</strong> (max <strong>2/2</strong>).
                     </p>
                     <div class="mt-2.5 inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200">
-                        <span>✨ Stock Coffret Élite : <strong id="shop-elite-count" class="text-white">1/2</strong></span>
+                        <span>✨ Stock Coffret Élite : <strong id="shop-elite-count" class="text-white">2/2</strong></span>
                         <span class="text-rose-400">•</span>
-                        <span id="shop-elite-timer" class="font-mono text-rose-300">PRÊT</span>
+                        <span id="shop-elite-timer" class="font-mono text-rose-300">Stock maximum atteint (2/2)</span>
                     </div>
                 </div>
 
@@ -397,7 +406,7 @@
                         </div>
                         <div class="flex items-center gap-2 w-full">
                             <button onclick="openPackPreviewModal('T1')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300 text-xs font-bold transition">👁️ Aperçu (60)</button>
-                            <button onclick="openExtensionBooster('T1', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (1/2)</button>
+                            <button onclick="openExtensionBooster('T1', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (2/2)</button>
                         </div>
                     </div>
 
@@ -421,7 +430,7 @@
                         </div>
                         <div class="flex items-center gap-2 w-full">
                             <button onclick="openPackPreviewModal('T2')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 text-xs font-bold transition">👁️ Aperçu (60)</button>
-                            <button onclick="openExtensionBooster('T2', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (1/2)</button>
+                            <button onclick="openExtensionBooster('T2', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (2/2)</button>
                         </div>
                     </div>
 
@@ -445,7 +454,7 @@
                         </div>
                         <div class="flex items-center gap-2 w-full">
                             <button onclick="openPackPreviewModal('T3')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-rose-300 text-xs font-bold transition">👁️ Aperçu (60)</button>
-                            <button onclick="openExtensionBooster('T3', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (1/2)</button>
+                            <button onclick="openExtensionBooster('T3', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (2/2)</button>
                         </div>
                     </div>
                 </div>
@@ -459,7 +468,7 @@
                     </div>
                     <span id="opened-ext-label" class="text-xs font-bold uppercase tracking-widest text-amber-400"></span>
                     <h3 id="reveal-instruction" class="text-lg sm:text-xl font-bold text-white font-display mt-0.5">
-                        Dos neutres : cliquez sur les cartes (1 clic = Commune à Rare • 2 clics avec aura = Épique à Secret)
+                        Classées de gauche (moins rare) à droite (plus rare) — Cliquez pour révéler !
                     </h3>
                 </div>
 
@@ -1065,29 +1074,32 @@
                 const { data, error } = await supabaseClient.from('profiles').select('*').eq('id', userId).single();
                 if (data) {
                     currentUsername = data.username;
-                    if (data.save_data && data.save_data.edition === 'ecrit1_180') {
+                    // Vérification stricte de la Saison 2 : si le profil distant date d'une ancienne saison, remise à zéro intégrale
+                    if (data.save_data && data.save_data.season === 2 && data.save_data.edition === 'ecrit1_180') {
                         const resolvedPacks = resolvePacksOpened(data.save_data);
                         gameState = {
-                            ...gameState,
+                            ...createFreshSeason2State(),
                             ...data.save_data,
+                            season: 2,
                             packsOpened: resolvedPacks,
                             hasSecretCapeps: Boolean(data.save_data.hasSecretCapeps || (data.save_data.secretCount || 0) > 0),
                             stats: {
-                                ...gameState.stats,
+                                ...createFreshSeason2State().stats,
                                 ...(data.save_data.stats || {}),
                                 boostersOpened: resolvedPacks
                             }
                         };
                         recalculateEnergyPacks();
                         recalculateElitePacks();
-                        try { localStorage.setItem('chrono_eps_ecrit1_180_v2', JSON.stringify(gameState)); } catch (e) {}
-                    } else if (data.save_data) {
-                        const resolvedPacks = resolvePacksOpened(data.save_data);
-                        gameState.credits = Math.max(gameState.credits, data.save_data.credits || 500);
-                        gameState.elo = data.save_data.elo || 1000;
-                        gameState.packsOpened = resolvedPacks;
-                        gameState.stats.boostersOpened = resolvedPacks;
+                        try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
+                    } else {
+                        // Migration Saison 2 : remise à zéro complète des compteurs et cartes, jauges pleines (10/10 et 2/2)
+                        const keepSound = gameState.soundEnabled;
+                        gameState = createFreshSeason2State();
+                        gameState.soundEnabled = keepSound;
+                        try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
                         await syncToCloudImmediate();
+                        showToast("🆕 Saison 2 : votre classement et vos compteurs ont été remis à zéro (10/10 packs & 2/2 Élite prêts) !", "info");
                     }
                     setCloudStatus('synced');
                     updateUI();
@@ -1412,8 +1424,10 @@
         }));
 
         /* ==========================================================================
-           3. BARÈME EXPONENTIEL & ÉTAT DU JEU
+           3. BARÈME EXPONENTIEL & ÉTAT DU JEU (SAISON 2 — REMISE À ZÉRO)
            ========================================================================== */
+        const STORAGE_KEY_S2 = 'chrono_eps_tcg_s2_v1';
+
         const RARITY_POINTS = {
             common: 1,
             uncommon: 10,
@@ -1424,36 +1438,58 @@
             secret: 0
         };
 
+        const RARITY_SORT_RANK = {
+            common: 1,
+            uncommon: 2,
+            rare: 3,
+            epic: 4,
+            legendary: 5,
+            mythic: 6,
+            secret: 7
+        };
+
+        const VARIANT_SORT_RANK = {
+            normal: 0,
+            foil: 1,
+            archive: 2
+        };
+
         const MAX_ENERGY_PACKS = 10;
         const RECHARGE_INTERVAL_MS = 10 * 60 * 1000;
         const MAX_ELITE_PACKS = 2;
         const ELITE_RECHARGE_INTERVAL_MS = 12 * 60 * 60 * 1000;
 
-        let gameState = {
-            edition: 'ecrit1_180',
-            credits: 500,
-            packsOpened: 0,
-            energyPacks: 10,
-            lastEnergyUpdate: Date.now(),
-            elitePacks: 1,
-            lastEliteUpdate: Date.now(),
-            hasSecretCapeps: false,
-            secretCount: 0,
-            elo: 1000,
-            titularDeck: [],
-            collection: {},
-            foilCollection: {},
-            archiveCollection: {},
-            stats: {
-                boostersOpened: 0,
-                totalCards: 0,
-                duelsWon: 0,
-                quizBest: 0,
-                suddenDeathBest: 0,
-                byRarity: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, mythic: 0, secret: 0 }
-            },
-            soundEnabled: true
-        };
+        function createFreshSeason2State() {
+            const now = Date.now();
+            return {
+                season: 2,
+                edition: 'ecrit1_180',
+                credits: 0,
+                packsOpened: 0,
+                energyPacks: 10,
+                lastEnergyUpdate: now,
+                elitePacks: 2,
+                lastEliteUpdate: now,
+                hasSecretCapeps: false,
+                secretCount: 0,
+                elo: 1000,
+                titularDeck: [],
+                collection: {},
+                foilCollection: {},
+                archiveCollection: {},
+                stats: {
+                    boostersOpened: 0,
+                    totalCards: 0,
+                    duelsWon: 0,
+                    quizBest: 0,
+                    suddenDeathBest: 0,
+                    byRarity: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, mythic: 0, secret: 0 }
+                },
+                soundEnabled: true
+            };
+        }
+
+        let gameState = createFreshSeason2State();
 
         let currentPack = [];
         let auraRevealedIndices = new Set();
@@ -1524,7 +1560,7 @@
         }
 
         function recalculateElitePacks() {
-            if (typeof gameState.elitePacks !== 'number') gameState.elitePacks = 1;
+            if (typeof gameState.elitePacks !== 'number') gameState.elitePacks = 2;
             if (!gameState.lastEliteUpdate) gameState.lastEliteUpdate = Date.now();
             if (gameState.elitePacks >= MAX_ELITE_PACKS) {
                 gameState.elitePacks = MAX_ELITE_PACKS;
@@ -1599,23 +1635,38 @@
 
         function loadGame() {
             try {
-                const saved = localStorage.getItem('chrono_eps_ecrit1_180_v2');
+                // Suppression des anciennes clés de sauvegarde de la Saison 1 pour garantir un départ vierge
+                localStorage.removeItem('chrono_eps_ecrit1_180_v2');
+                localStorage.removeItem('chrono_eps_ecrit1_180_v1');
+
+                const saved = localStorage.getItem(STORAGE_KEY_S2);
                 if (saved) {
                     const parsed = JSON.parse(saved);
-                    const resolvedPacks = resolvePacksOpened(parsed);
-                    gameState = {
-                        ...gameState,
-                        ...parsed,
-                        packsOpened: resolvedPacks,
-                        hasSecretCapeps: Boolean(parsed.hasSecretCapeps || (parsed.secretCount || 0) > 0),
-                        stats: {
-                            ...gameState.stats,
-                            ...(parsed.stats || {}),
-                            boostersOpened: resolvedPacks
-                        }
-                    };
+                    if (parsed && parsed.season === 2) {
+                        const resolvedPacks = resolvePacksOpened(parsed);
+                        gameState = {
+                            ...createFreshSeason2State(),
+                            ...parsed,
+                            season: 2,
+                            packsOpened: resolvedPacks,
+                            hasSecretCapeps: Boolean(parsed.hasSecretCapeps || (parsed.secretCount || 0) > 0),
+                            stats: {
+                                ...createFreshSeason2State().stats,
+                                ...(parsed.stats || {}),
+                                boostersOpened: resolvedPacks
+                            }
+                        };
+                    } else {
+                        gameState = createFreshSeason2State();
+                        localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState));
+                    }
+                } else {
+                    gameState = createFreshSeason2State();
+                    localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState));
                 }
-            } catch (e) {}
+            } catch (e) {
+                gameState = createFreshSeason2State();
+            }
             recalculateEnergyPacks();
             recalculateElitePacks();
             updateUI();
@@ -1623,9 +1674,10 @@
 
         function saveGame() {
             try {
+                gameState.season = 2;
                 gameState.packsOpened = resolvePacksOpened(gameState);
                 gameState.stats.boostersOpened = gameState.packsOpened;
-                localStorage.setItem('chrono_eps_ecrit1_180_v2', JSON.stringify(gameState));
+                localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState));
             } catch (e) {}
             scheduleCloudSync();
         }
@@ -1763,13 +1815,12 @@
 
                 if (error) throw error;
                 leaderboardCache = (data || []).map(row => {
-                    const score = row.save_data?.edition === 'ecrit1_180'
-                        ? computeCollectionScoreFromSave(row.save_data)
-                        : (row.prestige_count || 0);
-                    const packs = resolvePacksOpened(row.save_data);
-                    const elo = row.save_data?.elo || 1000;
-                    const cards = row.cards_count || 0;
-                    const hasSecret = Boolean(row.save_data?.hasSecretCapeps || (row.save_data?.secretCount || 0) > 0);
+                    const isSeason2 = row.save_data && row.save_data.season === 2;
+                    const score = isSeason2 ? computeCollectionScoreFromSave(row.save_data) : 0;
+                    const packs = isSeason2 ? resolvePacksOpened(row.save_data) : 0;
+                    const elo = isSeason2 ? (row.save_data?.elo || 1000) : 1000;
+                    const cards = isSeason2 ? (row.cards_count || 0) : 0;
+                    const hasSecret = isSeason2 ? Boolean(row.save_data?.hasSecretCapeps || (row.save_data?.secretCount || 0) > 0) : false;
                     return { ...row, computedScore: score, computedPacks: packs, computedElo: elo, computedCards: cards, hasSecret };
                 });
 
@@ -2082,6 +2133,15 @@
                 currentPack.push(drawOneCardFromExtension(extId, isElite, isGodPack));
             }
 
+            // Tri obligatoire de gauche (index 0, moins rare) à droite (index 4, plus rare), puis par finition croissante
+            currentPack.sort((a, b) => {
+                const rDiff = (RARITY_SORT_RANK[a.rarity] || 0) - (RARITY_SORT_RANK[b.rarity] || 0);
+                if (rDiff !== 0) return rDiff;
+                const vDiff = (VARIANT_SORT_RANK[a.variant] || 0) - (VARIANT_SORT_RANK[b.variant] || 0);
+                if (vDiff !== 0) return vDiff;
+                return (a.id || 0) - (b.id || 0);
+            });
+
             gameState.packsOpened = resolvePacksOpened(gameState) + 1;
             gameState.stats.boostersOpened = gameState.packsOpened;
             gameState.stats.totalCards += 5;
@@ -2107,7 +2167,7 @@
             });
 
             // Sauvegarde locale immédiate pour éviter toute perte, mais score UI, packsOpened affiché et synchro Cloud gelés jusqu'à révélation complète
-            try { localStorage.setItem('chrono_eps_ecrit1_180_v2', JSON.stringify(gameState)); } catch (e) {}
+            try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
             updateUI();
 
             const extMeta = EXTENSIONS_META[extId];
@@ -2310,7 +2370,7 @@
             document.getElementById('opened-cards-state').classList.add('hidden');
             document.getElementById('opened-cards-state').classList.remove('flex');
             document.getElementById('closed-booster-state').classList.remove('hidden');
-            document.getElementById('reveal-instruction').textContent = "Dos neutres : cliquez sur les cartes (1 clic = Commune à Rare • 2 clics avec aura = Épique à Secret)";
+            document.getElementById('reveal-instruction').textContent = "Classées de gauche (moins rare) à droite (plus rare) — Cliquez pour révéler !";
         }
 
         /* ==========================================================================
@@ -3152,7 +3212,7 @@
                 setTimeout(() => { delete btn.dataset.confirming; btn.textContent = 'Réinitialiser'; }, 3500);
                 return;
             }
-            try { localStorage.removeItem('chrono_eps_ecrit1_180_v2'); } catch (e) {}
+            try { localStorage.removeItem(STORAGE_KEY_S2); } catch (e) {}
             location.reload();
         }
 
