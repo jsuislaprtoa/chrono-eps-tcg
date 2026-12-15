@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chrono-EPS TCG : Édition Intégrale (1880 – Aujourd'hui)</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -203,6 +204,71 @@
     <!-- Canvas Particules -->
     <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
+    <!-- ======================================================================
+         MODALE D'AUTHENTIFICATION SUPABASE (CONNEXION / INSCRIPTION / INVITÉ)
+         ====================================================================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#111623] border border-slate-700/90 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+            <!-- Bouton fermer si déjà en jeu -->
+            <button id="auth-close-btn" onclick="closeAuthModal()" class="hidden absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold text-sm transition">✕</button>
+
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-700 via-amber-500 to-red-700 p-[2px] shadow-lg mb-3">
+                    <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-2xl">
+                        🏛️
+                    </div>
+                </div>
+                <h2 class="font-display text-2xl font-extrabold text-white tracking-wide">CHRONO-EPS TCG</h2>
+                <p class="text-xs text-slate-400 mt-1">Sauvegardez votre Panthéon dans le Cloud et rejoignez le Classement National</p>
+            </div>
+
+            <!-- Sélecteur Onglet Connexion / Inscription -->
+            <div class="grid grid-cols-2 bg-slate-950 p-1 rounded-xl border border-slate-800 mb-5">
+                <button id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
+                    Se connecter
+                </button>
+                <button id="auth-tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                    Créer un compte
+                </button>
+            </div>
+
+            <!-- Message d'erreur / succès Auth -->
+            <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold border"></div>
+
+            <!-- Formulaire -->
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+                <div id="auth-username-group" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Pseudo de collectionneur (affiché au classement)</label>
+                    <input type="text" id="auth-username" minlength="3" maxlength="24" placeholder="Ex: ProfEPS_75, CoubertinJunior..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Adresse e-mail</label>
+                    <input type="email" id="auth-email" required placeholder="exemple@academie.fr" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Mot de passe (6 caractères min.)</label>
+                    <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition mt-2">
+                    Accéder à mon Panthéon
+                </button>
+            </form>
+
+            <!-- Séparateur & Mode Invité -->
+            <div class="mt-5 pt-4 border-t border-slate-800 text-center">
+                <button onclick="continueAsGuest()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold transition">
+                    👤 Continuer en Mode Invité (sauvegarde locale uniquement)
+                </button>
+                <p class="text-[11px] text-slate-500 mt-2">
+                    Vous pourrez créer un compte à tout moment pour synchroniser vos cartes débloquées.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- EN-TÊTE PRINCIPAL -->
     <header class="sticky top-0 z-40 bg-[#0d111a]/95 backdrop-blur-md border-b border-slate-800/90 px-3 sm:px-5 py-2.5">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
@@ -220,15 +286,16 @@
                         <h1 class="font-display text-base sm:text-xl font-extrabold tracking-wider bg-gradient-to-r from-amber-200 via-white to-amber-300 bg-clip-text text-transparent">
                             CHRONO-EPS TCG
                         </h1>
-                        <span class="hidden md:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                            Édition Intégrale
+                        <!-- Badge Statut Cloud -->
+                        <span id="cloud-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Local
                         </span>
                     </div>
                     <p class="text-[10px] sm:text-[11px] text-slate-400">Archives Nationales de l'EPS • 1880 – Aujourd'hui</p>
                 </div>
             </div>
 
-            <!-- Navigation 6 Onglets -->
+            <!-- Navigation 7 Onglets -->
             <nav class="flex items-center overflow-x-auto max-w-full bg-slate-950/90 p-1 rounded-xl border border-slate-800 gap-1">
                 <button onclick="switchTab('booster')" id="tab-booster" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-amber-500 text-slate-950 shadow-md">
                     📦 Boosters
@@ -243,14 +310,17 @@
                     ⚔️ Duel d'Idées
                 </button>
                 <button onclick="switchTab('timeline')" id="tab-timeline" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
-                    ⏳ Frise 1880–2026
+                    ⏳ Frise
+                </button>
+                <button onclick="switchTab('leaderboard')" id="tab-leaderboard" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
+                    🌍 Classement
                 </button>
                 <button onclick="switchTab('stats')" id="tab-stats" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white">
                     🏆 Quêtes & Stats
                 </button>
             </nav>
 
-            <!-- Ressources (Crédits, Boosters Gratuits, Son) -->
+            <!-- Ressources & Profil Utilisateur -->
             <div class="flex items-center gap-2">
                 <div id="free-packs-badge" onclick="switchTab('booster')" class="hidden cursor-pointer items-center gap-1 bg-emerald-950/90 border border-emerald-500/50 px-2.5 py-1.5 rounded-xl text-emerald-300 text-xs font-bold animate-pulse" title="Boosters offerts disponibles !">
                     🎁 <span id="free-packs-count">0</span>
@@ -262,6 +332,19 @@
                     <button onclick="claimFreeCredits()" title="Recevoir une dotation (+400 Crédits Académiques)" class="ml-1 text-[11px] bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/40 transition font-bold">
                         +400
                     </button>
+                </div>
+
+                <!-- Bouton Profil / Connexion -->
+                <div id="user-profile-controls" class="flex items-center gap-1.5">
+                    <button onclick="openAuthModal('login')" id="btn-header-login" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow">
+                        👤 Connexion
+                    </button>
+                    <div id="logged-user-pill" class="hidden items-center gap-2 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-xl">
+                        <span class="text-xs font-bold text-amber-300 truncate max-w-[100px]" id="header-username-label">Joueur</span>
+                        <button onclick="handleLogout()" title="Se déconnecter" class="text-[11px] text-rose-400 hover:text-rose-300 font-bold px-1.5 py-0.5 rounded bg-rose-950/50 border border-rose-800/50">
+                            Déco
+                        </button>
+                    </div>
                 </div>
 
                 <button id="sound-toggle" onclick="toggleSound()" class="p-1.5 sm:p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition text-sm" title="Activer/Désactiver le son">
@@ -355,20 +438,17 @@
                 <div id="closed-booster-state" class="flex flex-col items-center gap-5">
                     <div id="booster-pack" onclick="openSelectedBooster()" class="booster-pack cursor-pointer relative w-64 sm:w-72 h-96 sm:h-[410px] rounded-2xl bg-gradient-to-b from-[#172033] via-[#0f172a] to-[#1e1b2e] border-2 border-amber-500/70 flex flex-col justify-between overflow-hidden select-none group shadow-[0_22px_50px_-12px_rgba(0,0,0,0.9),0_0_30px_rgba(245,158,11,0.3)]">
                         
-                        <!-- Liseré tricolore -->
                         <div class="absolute left-0 top-0 bottom-0 w-1.5 flex flex-col z-20 opacity-85">
                             <div class="flex-1 bg-blue-600"></div>
                             <div class="flex-1 bg-white"></div>
                             <div class="flex-1 bg-red-600"></div>
                         </div>
 
-                        <!-- Haut du Booster -->
                         <div class="relative z-10 pt-3.5 pb-2.5 px-4 bg-gradient-to-r from-slate-900 via-amber-950/50 to-slate-900 border-b border-dashed border-amber-400/60 text-center">
                             <span id="pack-badge-top" class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-bold">Archives Nationales • 5 Cartes</span>
                             <div class="tear-perforation h-1 w-full mt-2 opacity-75 group-hover:opacity-100 transition-opacity"></div>
                         </div>
 
-                        <!-- Emblème Central -->
                         <div class="relative z-10 flex flex-col items-center justify-center px-6 text-center my-auto">
                             <div id="pack-emblem-ring" class="w-28 h-28 rounded-full bg-gradient-to-tr from-blue-900/40 via-amber-500/20 to-red-900/40 border border-amber-400/50 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(245,158,11,0.2)] group-hover:scale-105 transition-transform duration-500">
                                 <svg class="w-16 h-16 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.7)]" viewBox="0 0 64 64" fill="none">
@@ -383,7 +463,6 @@
                             <p id="pack-subtitle-label" class="text-xs text-slate-300 mt-1.5 font-serif-quote italic">Édition Intégrale (48 Archives)</p>
                         </div>
 
-                        <!-- Pied du Booster -->
                         <div class="relative z-10 py-3 px-4 bg-slate-950/90 border-t border-amber-500/30 text-center">
                             <span id="pack-cta-label" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-semibold animate-pulse">
                                 👆 Cliquer pour déchirer (100 🎓)
@@ -391,7 +470,6 @@
                         </div>
                     </div>
 
-                    <!-- Boutons d'action -->
                     <div class="flex flex-wrap items-center justify-center gap-3">
                         <button onclick="openSelectedBooster()" id="btn-open-main" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
                             <span>📦 Ouvrir ce Booster</span>
@@ -412,11 +490,9 @@
                         <p class="text-xs text-slate-400 mt-1">Survolez les cartes rares ou Édition Critique pour admirer leur reflet holographique</p>
                     </div>
 
-                    <!-- Grille des 5 cartes -->
                     <div id="cards-reveal-grid" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-4 w-full max-w-7xl justify-items-center">
                     </div>
 
-                    <!-- Contrôles Post-Ouverture -->
                     <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
                         <button id="btn-reveal-all" onclick="revealAllCards()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg shadow-amber-500/20 transition">
                             ⚡ Tout révéler
@@ -435,7 +511,6 @@
              ====================================================================== -->
         <section id="view-collection" class="hidden flex-col gap-5">
             
-            <!-- En-tête & Actions -->
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex flex-wrap items-center gap-2">
@@ -460,16 +535,14 @@
                 </div>
             </div>
 
-            <!-- Barre de Recherche & Filtres Multiples -->
+            <!-- Barre de Recherche & Filtres -->
             <div class="flex flex-col gap-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80">
                 <div class="flex flex-col md:flex-row gap-2.5 justify-between">
-                    <!-- Recherche -->
                     <div class="relative flex-grow max-w-md">
                         <input type="text" id="collection-search" oninput="renderCollection()" placeholder="Rechercher un auteur, un texte, un courant, une œuvre..." class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs sm:text-sm rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-amber-500">
                         <span class="absolute left-3 top-2.5 text-slate-500 text-xs">🔍</span>
                     </div>
 
-                    <!-- Filtres Catégorie, Période & Statut -->
                     <div class="flex flex-wrap items-center gap-2">
                         <select id="category-filter" onchange="renderCollection()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
                             <option value="all">Type : Tous (48)</option>
@@ -494,7 +567,6 @@
                     </div>
                 </div>
 
-                <!-- Filtres par Rareté -->
                 <div class="flex flex-wrap items-center gap-1.5" id="rarity-filters">
                     <button onclick="filterCollection('all')" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 transition">
                         Toutes
@@ -517,7 +589,6 @@
                 </div>
             </div>
 
-            <!-- Grille du Panthéon -->
             <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
             </div>
         </section>
@@ -527,7 +598,6 @@
              ====================================================================== -->
         <section id="view-quiz" class="hidden flex-col gap-6 max-w-4xl mx-auto w-full">
             
-            <!-- Sélecteur Sous-Mode : Quiz Flash ou Flashcards -->
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display text-xl sm:text-2xl font-bold text-white">🧠 Centre d'Entraînement & Révision EPS</h2>
@@ -545,7 +615,6 @@
 
             <!-- SOUS-MODE A : QUIZ FLASH -->
             <div id="quiz-flash-panel" class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-7">
-                <!-- Écran d'accueil Quiz -->
                 <div id="quiz-start-screen" class="text-center py-6 space-y-5">
                     <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-3xl">
                         🎓
@@ -565,7 +634,6 @@
                     </button>
                 </div>
 
-                <!-- Écran Question Active -->
                 <div id="quiz-question-screen" class="hidden space-y-6">
                     <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                         <span id="quiz-progress-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
@@ -591,7 +659,6 @@
                     </div>
                 </div>
 
-                <!-- Écran Résultat Quiz -->
                 <div id="quiz-result-screen" class="hidden text-center py-6 space-y-5">
                     <div id="quiz-result-icon" class="text-5xl">🏆</div>
                     <h3 id="quiz-result-title" class="font-display text-2xl font-bold text-white"></h3>
@@ -631,7 +698,6 @@
              ====================================================================== -->
         <section id="view-duel" class="hidden flex-col gap-5 max-w-6xl mx-auto w-full">
             
-            <!-- Bandeau Règles & Score -->
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
@@ -659,20 +725,16 @@
                 </div>
             </div>
 
-            <!-- Indicateur des 4 Manches Chronologiques -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="duel-rounds-bar">
             </div>
 
-            <!-- Arène Centrale d'Affrontement -->
             <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 sm:p-6 flex flex-col items-center gap-5">
                 <div id="duel-round-header" class="text-center">
                     <span id="duel-era-target" class="text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40"></span>
                     <h3 id="duel-criterion-label" class="font-display text-lg sm:text-xl font-bold text-white mt-2"></h3>
                 </div>
 
-                <!-- Zone de confrontation face à face -->
                 <div class="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 items-center justify-items-center gap-4">
-                    <!-- Carte Joueur -->
                     <div class="flex flex-col items-center gap-2">
                         <span class="text-xs font-bold text-amber-300">Votre Argument</span>
                         <div id="duel-player-slot" class="w-48 h-64 rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/60 flex items-center justify-center text-center p-4 text-xs text-slate-500">
@@ -681,7 +743,6 @@
                         <div id="duel-player-calc" class="text-xs font-bold text-amber-300 h-5"></div>
                     </div>
 
-                    <!-- Résultat de la manche -->
                     <div class="flex flex-col items-center text-center gap-2 px-2">
                         <div id="duel-vs-badge" class="w-12 h-12 rounded-full bg-slate-950 border border-slate-700 flex items-center justify-center font-display font-bold text-amber-400">
                             VS
@@ -692,7 +753,6 @@
                         </button>
                     </div>
 
-                    <!-- Carte IA -->
                     <div class="flex flex-col items-center gap-2">
                         <span class="text-xs font-bold text-rose-400">Réplique de l'Académie</span>
                         <div id="duel-ai-slot" class="w-48 h-64 rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/60 flex items-center justify-center text-center p-4 text-xs text-slate-500">
@@ -702,7 +762,6 @@
                     </div>
                 </div>
 
-                <!-- Main du Joueur (5 cartes tirées de sa collection) -->
                 <div class="w-full pt-4 border-t border-slate-800">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Votre Main Stratégique (Cliquez pour jouer)</span>
@@ -730,11 +789,62 @@
         </section>
 
         <!-- ======================================================================
-             ONGLET 6 : STATISTIQUES, QUÊTES DU PANTHÉON & SAUVEGARDE JSON
+             ONGLET 6 : CLASSEMENT EN DIRECT (LEADERBOARD SUPABASE)
+             ====================================================================== -->
+        <section id="view-leaderboard" class="hidden flex-col gap-5 max-w-5xl mx-auto w-full">
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                        <span>🌍 Classement National des Collectionneurs EPS</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Comparez l'avancée de votre Panthéon, vos Éditions Critique (Foil) et vos victoires en Duel d'Idées avec les autres joueurs.
+                    </p>
+                </div>
+                <button onclick="fetchLeaderboard()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition shrink-0">
+                    🔄 Actualiser le classement
+                </button>
+            </div>
+
+            <!-- Bannière Incitation Connexion si Invité -->
+            <div id="leaderboard-guest-banner" class="hidden bg-indigo-950/60 border border-indigo-500/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-indigo-200">
+                    👤 Vous jouez actuellement en <strong>Mode Invité</strong>. Créez un compte gratuit pour enregistrer votre score et apparaître dans ce classement !
+                </p>
+                <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shrink-0 transition">
+                    Créer mon compte
+                </button>
+            </div>
+
+            <!-- Tableau Classement -->
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                                <th class="py-3.5 px-4">Rang</th>
+                                <th class="py-3.5 px-4">Collectionneur</th>
+                                <th class="py-3.5 px-4 text-center">🏛️ Panthéon (/48)</th>
+                                <th class="py-3.5 px-4 text-center">✨ Foil</th>
+                                <th class="py-3.5 px-4 text-center">⚔️ Duels</th>
+                                <th class="py-3.5 px-4 text-center">🧠 Record Quiz</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm">
+                            <tr>
+                                <td colspan="6" class="py-8 text-center text-slate-400">Chargement du classement en direct...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             ONGLET 7 : STATISTIQUES, QUÊTES DU PANTHÉON & SAUVEGARDE JSON
              ====================================================================== -->
         <section id="view-stats" class="hidden flex-col gap-6 max-w-5xl mx-auto w-full">
             
-            <!-- Quêtes & Succès du Panthéon -->
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
@@ -746,7 +856,6 @@
                 </div>
             </div>
 
-            <!-- Registre des Tirages & Probabilités -->
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6">
                 <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">📊 Registre des Tirages & Probabilités</h2>
                 <p class="text-xs sm:text-sm text-slate-400 mb-5">Comparaison en temps réel entre vos tirages cumulés et les taux officiels.</p>
@@ -772,7 +881,6 @@
 
                 <div class="space-y-3" id="stats-bars-container"></div>
 
-                <!-- Gestion Sauvegarde Export / Import / Reset -->
                 <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="exportSaveJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">
@@ -797,10 +905,8 @@
         <div onclick="event.stopPropagation()" class="bg-[#121724] border border-slate-700 rounded-3xl max-w-2xl w-full p-5 sm:p-7 flex flex-col md:flex-row items-center gap-6 shadow-2xl relative my-auto">
             <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold transition">✕</button>
             
-            <!-- Aperçu Carte Agrandie -->
             <div id="modal-card-preview" class="w-64 sm:w-72 h-[420px] shrink-0"></div>
 
-            <!-- Fiche Détaillée -->
             <div class="flex flex-col justify-between text-left w-full space-y-3.5">
                 <div>
                     <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -813,16 +919,13 @@
                     <p id="modal-card-work" class="text-xs text-slate-400 italic mt-0.5"></p>
                 </div>
 
-                <!-- Citation -->
                 <blockquote id="modal-card-quote" class="font-serif-quote italic text-xs sm:text-sm text-slate-200 bg-slate-950/80 border-l-4 border-amber-500 p-3 rounded-r-xl"></blockquote>
 
-                <!-- Apport historique -->
                 <div>
                     <h4 class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1">Portée historique & institutionnelle</h4>
                     <p id="modal-card-contribution" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
                 </div>
 
-                <!-- 3 Statistiques Pédagogiques -->
                 <div class="grid grid-cols-3 gap-2 pt-1">
                     <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
                         <div class="text-[10px] text-slate-400">🏛️ Institution</div>
@@ -838,7 +941,6 @@
                     </div>
                 </div>
 
-                <!-- Actions : Possession, Recyclage ou Forge (Craft) -->
                 <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
                     <span id="modal-owned-badge" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300"></span>
                     <div class="flex items-center gap-2">
@@ -855,6 +957,343 @@
     </div>
 
     <script>
+        /* ==========================================================================
+           0. CONFIGURATION SUPABASE (AUTHENTIFICATION + CLOUD SAVE + LEADERBOARD)
+           ========================================================================== */
+        const SUPABASE_URL = 'https://qghduzetstzkcttzyzqo.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_DaeHwqXTM30rOiDOc1O6nQ_76QvGsG9';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let currentUser = null;
+        let currentUsername = null;
+        let authMode = 'login';
+        let cloudSyncTimeout = null;
+
+        function setCloudStatus(status) {
+            const badge = document.getElementById('cloud-status-badge');
+            if (!badge) return;
+            if (status === 'synced') {
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 flex items-center gap-1';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Cloud OK';
+            } else if (status === 'syncing') {
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-950/90 text-amber-300 border border-amber-500/40 flex items-center gap-1';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> Synchro...';
+            } else if (status === 'error') {
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-950/90 text-rose-300 border border-rose-500/40 flex items-center gap-1';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Hors-ligne';
+            } else {
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1';
+                badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Invité';
+            }
+        }
+
+        function openAuthModal(mode = 'login') {
+            switchAuthTab(mode);
+            document.getElementById('auth-alert').classList.add('hidden');
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function continueAsGuest() {
+            localStorage.setItem('chrono_eps_guest_dismissed', 'true');
+            closeAuthModal();
+            showToast("👤 Mode Invité activé. Votre partie est sauvegardée sur cet appareil.", "info");
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const loginTab = document.getElementById('auth-tab-login');
+            const signupTab = document.getElementById('auth-tab-signup');
+            const userGroup = document.getElementById('auth-username-group');
+            const userInput = document.getElementById('auth-username');
+            const submitBtn = document.getElementById('auth-submit-btn');
+
+            if (mode === 'signup') {
+                signupTab.classList.add('bg-amber-500', 'text-slate-950');
+                signupTab.classList.remove('text-slate-400');
+                loginTab.classList.remove('bg-amber-500', 'text-slate-950');
+                loginTab.classList.add('text-slate-400');
+                userGroup.classList.remove('hidden');
+                userInput.required = true;
+                submitBtn.textContent = "Créer mon compte & Sauvegarder";
+            } else {
+                loginTab.classList.add('bg-amber-500', 'text-slate-950');
+                loginTab.classList.remove('text-slate-400');
+                signupTab.classList.remove('bg-amber-500', 'text-slate-950');
+                signupTab.classList.add('text-slate-400');
+                userGroup.classList.add('hidden');
+                userInput.required = false;
+                submitBtn.textContent = "Se connecter à mon Panthéon";
+            }
+        }
+
+        function showAuthAlert(msg, isError = true) {
+            const box = document.getElementById('auth-alert');
+            box.classList.remove('hidden', 'bg-rose-950/80', 'border-rose-500/50', 'text-rose-200', 'bg-emerald-950/80', 'border-emerald-500/50', 'text-emerald-200');
+            if (isError) {
+                box.classList.add('bg-rose-950/80', 'border-rose-500/50', 'text-rose-200');
+            } else {
+                box.classList.add('bg-emerald-950/80', 'border-emerald-500/50', 'text-emerald-200');
+            }
+            box.textContent = msg;
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            const username = document.getElementById('auth-username').value.trim();
+            const submitBtn = document.getElementById('auth-submit-btn');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Connexion en cours...";
+            document.getElementById('auth-alert').classList.add('hidden');
+
+            try {
+                if (authMode === 'signup') {
+                    if (!username || username.length < 3) {
+                        throw new Error("Veuillez choisir un pseudo d'au moins 3 caractères.");
+                    }
+
+                    const { data, error } = await supabaseClient.auth.signUp({
+                        email,
+                        password,
+                        options: { data: { username } }
+                    });
+
+                    if (error) throw error;
+
+                    if (data.user) {
+                        currentUser = data.user;
+                        currentUsername = username;
+
+                        // Synchroniser la progression locale existante vers le nouveau profil cloud
+                        const metrics = computeProfileMetrics();
+                        const { error: profileError } = await supabaseClient.from('profiles').upsert({
+                            id: currentUser.id,
+                            username: currentUsername,
+                            save_data: gameState,
+                            cards_count: metrics.cardsCount,
+                            prestige_count: metrics.prestigeCount,
+                            duel_wins: metrics.duelWins,
+                            quiz_best: metrics.quizBest,
+                            updated_at: new Date().toISOString()
+                        });
+
+                        if (profileError) {
+                            if (profileError.message.includes('duplicate') || profileError.code === '23505') {
+                                throw new Error("Ce pseudo est déjà utilisé par un autre joueur. Choisissez-en un autre.");
+                            }
+                            throw profileError;
+                        }
+
+                        updateAuthHeaderUI();
+                        closeAuthModal();
+                        showToast(`🎉 Bienvenue ${currentUsername} ! Votre Panthéon est synchronisé dans le Cloud.`, "success");
+                    }
+                } else {
+                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+
+                    if (data.user) {
+                        currentUser = data.user;
+                        await loadCloudProfile(currentUser.id);
+                        updateAuthHeaderUI();
+                        closeAuthModal();
+                        showToast(`👋 Bon retour, ${currentUsername || 'Collectionneur'} !`, "success");
+                    }
+                }
+            } catch (err) {
+                showAuthAlert(err.message || "Erreur d'authentification.", true);
+            } finally {
+                submitBtn.disabled = false;
+                switchAuthTab(authMode);
+            }
+        }
+
+        async function loadCloudProfile(userId) {
+            setCloudStatus('syncing');
+            try {
+                const { data, error } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', userId)
+                    .single();
+
+                if (data) {
+                    currentUsername = data.username;
+                    if (data.save_data && typeof data.save_data.credits === 'number') {
+                        gameState = {
+                            ...gameState,
+                            ...data.save_data,
+                            stats: { ...gameState.stats, ...(data.save_data.stats || {}) }
+                        };
+                        localStorage.setItem('chrono_eps_tcg_integrale_v2', JSON.stringify(gameState));
+                    }
+                    setCloudStatus('synced');
+                    updateUI();
+                } else if (error && error.code === 'PGRST116') {
+                    // Profil pas encore créé (cas rare)
+                    currentUsername = currentUser.user_metadata?.username || currentUser.email.split('@')[0];
+                    await syncToCloudImmediate();
+                }
+            } catch (e) {
+                console.warn("Erreur chargement profil cloud :", e);
+                setCloudStatus('error');
+            }
+        }
+
+        function computeProfileMetrics() {
+            const cardsCount = Object.keys(gameState.collection).filter(id => gameState.collection[id] > 0).length;
+            const prestigeCount = Object.keys(gameState.foilCollection).filter(id => gameState.foilCollection[id] > 0).length;
+            const duelWins = gameState.stats.duelsWon || 0;
+            const quizBest = gameState.stats.quizBest || 0;
+            return { cardsCount, prestigeCount, duelWins, quizBest };
+        }
+
+        function scheduleCloudSync() {
+            if (!currentUser) return;
+            setCloudStatus('syncing');
+            clearTimeout(cloudSyncTimeout);
+            cloudSyncTimeout = setTimeout(() => {
+                syncToCloudImmediate();
+            }, 900);
+        }
+
+        async function syncToCloudImmediate() {
+            if (!currentUser) return;
+            try {
+                const metrics = computeProfileMetrics();
+                const { error } = await supabaseClient.from('profiles').upsert({
+                    id: currentUser.id,
+                    username: currentUsername || currentUser.email.split('@')[0],
+                    save_data: gameState,
+                    cards_count: metrics.cardsCount,
+                    prestige_count: metrics.prestigeCount,
+                    duel_wins: metrics.duelWins,
+                    quiz_best: metrics.quizBest,
+                    updated_at: new Date().toISOString()
+                });
+                if (error) throw error;
+                setCloudStatus('synced');
+            } catch (e) {
+                console.warn("Erreur synchro cloud :", e);
+                setCloudStatus('error');
+            }
+        }
+
+        async function handleLogout() {
+            await supabaseClient.auth.signOut();
+            currentUser = null;
+            currentUsername = null;
+            setCloudStatus('local');
+            updateAuthHeaderUI();
+            showToast("Vous êtes déconnecté.", "info");
+        }
+
+        function updateAuthHeaderUI() {
+            const loginBtn = document.getElementById('btn-header-login');
+            const userPill = document.getElementById('logged-user-pill');
+            const nameLabel = document.getElementById('header-username-label');
+            const closeBtn = document.getElementById('auth-close-btn');
+            const guestBanner = document.getElementById('leaderboard-guest-banner');
+
+            if (currentUser) {
+                loginBtn.classList.add('hidden');
+                userPill.classList.remove('hidden');
+                userPill.classList.add('flex');
+                nameLabel.textContent = currentUsername || 'Joueur';
+                closeBtn.classList.remove('hidden');
+                if (guestBanner) guestBanner.classList.add('hidden');
+                setCloudStatus('synced');
+            } else {
+                loginBtn.classList.remove('hidden');
+                userPill.classList.add('hidden');
+                userPill.classList.remove('flex');
+                closeBtn.classList.remove('hidden');
+                if (guestBanner) guestBanner.classList.remove('hidden');
+                setCloudStatus('local');
+            }
+        }
+
+        async function initAuthSession() {
+            try {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                if (session && session.user) {
+                    currentUser = session.user;
+                    await loadCloudProfile(currentUser.id);
+                    updateAuthHeaderUI();
+                } else {
+                    updateAuthHeaderUI();
+                    // Afficher l'écran de connexion au premier lancement si non ignoré
+                    if (!localStorage.getItem('chrono_eps_guest_dismissed')) {
+                        openAuthModal('login');
+                    }
+                }
+            } catch (e) {
+                console.warn("Erreur vérification session Supabase :", e);
+                updateAuthHeaderUI();
+            }
+        }
+
+        async function fetchLeaderboard() {
+            const tbody = document.getElementById('leaderboard-tbody');
+            tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">⏳ Chargement du classement national...</td></tr>`;
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('profiles')
+                    .select('id, username, cards_count, prestige_count, duel_wins, quiz_best, updated_at')
+                    .order('cards_count', { ascending: false })
+                    .order('prestige_count', { ascending: false })
+                    .order('duel_wins', { ascending: false })
+                    .limit(50);
+
+                if (error) throw error;
+
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Aucun collectionneur inscrit pour le moment. Soyez le premier !</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = data.map((row, idx) => {
+                    const rank = idx + 1;
+                    const isMe = currentUser && row.id === currentUser.id;
+                    let rankBadge = `<span class="font-bold text-slate-400">#${rank}</span>`;
+                    if (rank === 1) rankBadge = `<span class="text-base" title="1er">🥇</span>`;
+                    else if (rank === 2) rankBadge = `<span class="text-base" title="2e">🥈</span>`;
+                    else if (rank === 3) rankBadge = `<span class="text-base" title="3e">🥉</span>`;
+
+                    const pct = Math.round((row.cards_count / CARDS_DB.length) * 100);
+
+                    return `
+                        <tr class="${isMe ? 'bg-amber-500/10' : 'hover:bg-slate-800/40'} transition">
+                            <td class="py-3 px-4">${rankBadge}</td>
+                            <td class="py-3 px-4 font-bold ${isMe ? 'text-amber-300' : 'text-white'}">
+                                ${escapeHTML(row.username)} ${isMe ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Vous</span>' : ''}
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                <span class="font-extrabold text-amber-300">${row.cards_count}</span><span class="text-slate-500">/48</span>
+                                <span class="text-[10px] text-slate-400 ml-1">(${pct}%)</span>
+                            </td>
+                            <td class="py-3 px-4 text-center font-semibold text-yellow-300">${row.prestige_count}</td>
+                            <td class="py-3 px-4 text-center font-semibold text-purple-300">${row.duel_wins}</td>
+                            <td class="py-3 px-4 text-center font-semibold text-emerald-300">${row.quiz_best || 0} / 3</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-rose-400">Impossible de charger le classement : ${escapeHTML(err.message)}</td></tr>`;
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
         /* ==========================================================================
            1. CONFIGURATION DES RARETÉS, BOOSTERS & ILLUSTRATIONS SVG
            ========================================================================== */
@@ -1016,423 +1455,93 @@
            2. BASE DE DONNÉES : 48 CARTES HISTORIQUES (36 BÂTISSEURS + 12 TEXTES)
            ========================================================================== */
         const CARDS_DB = [
-            // ================= 36 BÂTISSEURS DE L'EPS =================
             // COMMUNES (13)
-            {
-                id: 1, type: "person", sortYear: 1880, name: "Colonel Amoros", years: "1770 – 1848", era: "1880-1918", rarity: "common",
-                courant: "Gymnastique Amorosienne", work: "Manuel d'Éducation Physique (1830)", motif: "gym", c1: "#64748b", c2: "#cbd5e1",
-                inst: 72, ped: 55, sci: 48,
-                quote: "La gymnastique est la science raisonnée de nos mouvements et de leurs rapports avec nos sens.",
-                contribution: "Son héritage militaire et moral structure les bataillons scolaires et la gymnastique aux agrès au début de la IIIe République (1880)."
-            },
-            {
-                id: 2, type: "person", sortYear: 1881, name: "Eugène Paz", years: "1837 – 1901", era: "1880-1918", rarity: "common",
-                courant: "Gymnastique Conscriptive & Scolaire", work: "La Gymnastique raisonnée (1868)", motif: "gym", c1: "#475569", c2: "#e2e8f0",
-                inst: 68, ped: 58, sci: 50,
-                quote: "Régénérer l'homme physique pour fortifier le citoyen.",
-                contribution: "Fondateur de l'Union des Sociétés de Gymnastique de France (1873), il milite dès 1880 pour rendre la gymnastique obligatoire à l'école."
-            },
-            {
-                id: 3, type: "person", sortYear: 1882, name: "Aristide Rey", years: "1834 – 1901", era: "1880-1918", rarity: "common",
-                courant: "Républicanisme Scolaire", work: "Rapports parlementaires sur l'EP (1880)", motif: "law", c1: "#64748b", c2: "#94a3b8",
-                inst: 74, ped: 50, sci: 45,
-                quote: "L'éducation physique est le complément indispensable de l'instruction civique.",
-                contribution: "Député et rapporteur des commissions scolaires au début de la IIIe République, ardent défenseur de l'intégration de la gymnastique dans les programmes."
-            },
-            {
-                id: 4, type: "person", sortYear: 1882, name: "Jules Ferry", years: "1832 – 1893", era: "1880-1918", rarity: "common",
-                courant: "École Républicaine Obligatoire", work: "Lois Scolaires de 1881–1882", motif: "law", c1: "#334155", c2: "#cbd5e1",
-                inst: 86, ped: 52, sci: 42,
-                quote: "La gymnastique et les exercices militaires figurent au premier rang de l'éducation morale et civique.",
-                contribution: "Inscrit la gymnastique dans les matières obligatoires de l'enseignement primaire public par la loi du 28 mars 1882."
-            },
-            {
-                id: 5, type: "person", sortYear: 1923, name: "Édouard Herriot", years: "1872 – 1957", era: "1918-1945", rarity: "common",
-                courant: "Humanisme Républicain & Éclectisme", work: "Instruction Officielle de 1923", motif: "law", c1: "#475569", c2: "#cbd5e1",
-                inst: 76, ped: 60, sci: 52,
-                quote: "L'école doit former des esprits libres dans des corps robustes.",
-                contribution: "Sous son impulsion politique dans l'entre-deux-guerres, l'EP s'ancre dans l'Instruction Publique et voit naître les premiers IREP."
-            },
-            {
-                id: 6, type: "person", sortYear: 1940, name: "Jean Borotra", years: "1898 – 1994", era: "1918-1945", rarity: "common",
-                courant: "Éducation Générale et Sportive (EGS)", work: "Charte des Sports & IO de 1941", motif: "nature", c1: "#52525b", c2: "#d4d4d8",
-                inst: 79, ped: 56, sci: 46,
-                quote: "Forger la jeunesse par l'effort en plein air et la discipline collective.",
-                contribution: "Commissaire Général à l'EGS (1940–1942), il impose le sport et la méthode naturelle à l'école dans le cadre idéologique de Vichy."
-            },
-            {
-                id: 7, type: "person", sortYear: 1955, name: "Pierre Seurin", years: "1913 – 1983", era: "1945-1981", rarity: "common",
-                courant: "Gymnastique Construite & Rationnelle", work: "Vers une Éducation Physique Méthodique (1949)", motif: "gym", c1: "#64748b", c2: "#e2e8f0",
-                inst: 70, ped: 78, sci: 72,
-                quote: "L'éducation physique doit rester une éducation par des exercices méthodiques et dosés.",
-                contribution: "Secrétaire général de la FFGE et directeur du CREPS de Talence, défenseur d'une EP rationnelle face à la sportivisation intégrale."
-            },
-            {
-                id: 8, type: "person", sortYear: 1968, name: "René Deleplace", years: "1922 – 2010", era: "1945-1981", rarity: "common",
-                courant: "Didactique des Sports Collectifs", work: "Rugby de mouvement – Rugby total (1979)", motif: "tactics", c1: "#475569", c2: "#cbd5e1",
-                inst: 62, ped: 86, sci: 76,
-                quote: "Le joueur doit percevoir, décider et agir en fonction du rapport d'opposition.",
-                contribution: "Révolutionne l'enseignement des sports collectifs en plaçant la tactique et l'adaptabilité perceptive avant la répétition technique isolée."
-            },
-            {
-                id: 9, type: "person", sortYear: 1979, name: "Claude Bayer", years: "1936 – 2018", era: "1945-1981", rarity: "common",
-                courant: "Modélisation des Sports Collectifs", work: "L'Enseignement des jeux sportifs collectifs (1979)", motif: "tactics", c1: "#52525b", c2: "#e4e4e7",
-                inst: 64, ped: 84, sci: 74,
-                quote: "Tous les sports collectifs de démarquage partagent les mêmes principes opérationnels.",
-                contribution: "Formalise les invariants et principes d'action communs en attaque (conserver, progresser, marquer) et en défense."
-            },
-            {
-                id: 10, type: "person", sortYear: 1975, name: "Raymond Thomas", years: "1931 – 2002", era: "1945-1981", rarity: "common",
-                courant: "Psychologie & Histoire du Sport", work: "Histoire de l'Éducation Physique (1985)", motif: "book", c1: "#64748b", c2: "#cbd5e1",
-                inst: 66, ped: 74, sci: 80,
-                quote: "Comprendre les conduites sportives exige d'éclairer leurs ressorts psychologiques.",
-                contribution: "Universitaire prolifique, auteur de nombreux ouvrages de référence en histoire de l'éducation physique et psychologie du sport."
-            },
-            {
-                id: 11, type: "person", sortYear: 1988, name: "Michel Delaunay", years: "1938 – 2020", era: "1981-2026", rarity: "common",
-                courant: "Didactique Scolaire & Groupe de Nantes", work: "Les Activités Physiques et Sportives à l'École", motif: "book", c1: "#475569", c2: "#cbd5e1",
-                inst: 74, ped: 82, sci: 75,
-                quote: "Construire des contenus d'enseignement authentiquement scolaires en EPS.",
-                contribution: "Inspecteur pédagogique et animateur du Groupe de Nantes, figure majeure de l'écriture des programmes et de la didactique de l'EPS."
-            },
-            {
-                id: 12, type: "person", sortYear: 1983, name: "André Rauch", years: "Né en 1942", era: "1981-2026", rarity: "common",
-                courant: "Histoire Culturelle du Corps", work: "Le Souci du corps (1983)", motif: "book", c1: "#52525b", c2: "#d4d4d8",
-                inst: 65, ped: 78, sci: 84,
-                quote: "Chaque époque invente les exercices physiques conformes à sa vision du corps.",
-                contribution: "Historien de l'éducation physique, il éclaire les mutations des normes hygiéniques, esthétiques et pédagogiques."
-            },
-            {
-                id: 13, type: "person", sortYear: 2004, name: "Jean-Luc Ubaldi", years: "Né en 1955", era: "1981-2026", rarity: "common",
-                courant: "Didactique Professionnelle (AE-EPS)", work: "Les Formes de Pratique Scolaire (2004)", motif: "tactics", c1: "#64748b", c2: "#f1f5f9",
-                inst: 68, ped: 88, sci: 78,
-                quote: "Transformer la pratique sociale pour qu'elle devienne un véritable objet d'apprentissage.",
-                contribution: "Figure contemporaine de l'AE-EPS, promoteur des formes de pratique scolaire signifiantes centrées sur ce qu'il y a à apprendre."
-            },
+            { id: 1, type: "person", sortYear: 1880, name: "Colonel Amoros", years: "1770 – 1848", era: "1880-1918", rarity: "common", courant: "Gymnastique Amorosienne", work: "Manuel d'Éducation Physique (1830)", motif: "gym", c1: "#64748b", c2: "#cbd5e1", inst: 72, ped: 55, sci: 48, quote: "La gymnastique est la science raisonnée de nos mouvements et de leurs rapports avec nos sens.", contribution: "Son héritage militaire et moral structure les bataillons scolaires et la gymnastique aux agrès au début de la IIIe République (1880)." },
+            { id: 2, type: "person", sortYear: 1881, name: "Eugène Paz", years: "1837 – 1901", era: "1880-1918", rarity: "common", courant: "Gymnastique Conscriptive & Scolaire", work: "La Gymnastique raisonnée (1868)", motif: "gym", c1: "#475569", c2: "#e2e8f0", inst: 68, ped: 58, sci: 50, quote: "Régénérer l'homme physique pour fortifier le citoyen.", contribution: "Fondateur de l'Union des Sociétés de Gymnastique de France (1873), il milite dès 1880 pour rendre la gymnastique obligatoire à l'école." },
+            { id: 3, type: "person", sortYear: 1882, name: "Aristide Rey", years: "1834 – 1901", era: "1880-1918", rarity: "common", courant: "Républicanisme Scolaire", work: "Rapports parlementaires sur l'EP (1880)", motif: "law", c1: "#64748b", c2: "#94a3b8", inst: 74, ped: 50, sci: 45, quote: "L'éducation physique est le complément indispensable de l'instruction civique.", contribution: "Député et rapporteur des commissions scolaires au début de la IIIe République, ardent défenseur de l'intégration de la gymnastique dans les programmes." },
+            { id: 4, type: "person", sortYear: 1882, name: "Jules Ferry", years: "1832 – 1893", era: "1880-1918", rarity: "common", courant: "École Républicaine Obligatoire", work: "Lois Scolaires de 1881–1882", motif: "law", c1: "#334155", c2: "#cbd5e1", inst: 86, ped: 52, sci: 42, quote: "La gymnastique et les exercices militaires figurent au premier rang de l'éducation morale et civique.", contribution: "Inscrit la gymnastique dans les matières obligatoires de l'enseignement primaire public par la loi du 28 mars 1882." },
+            { id: 5, type: "person", sortYear: 1923, name: "Édouard Herriot", years: "1872 – 1957", era: "1918-1945", rarity: "common", courant: "Humanisme Républicain & Éclectisme", work: "Instruction Officielle de 1923", motif: "law", c1: "#475569", c2: "#cbd5e1", inst: 76, ped: 60, sci: 52, quote: "L'école doit former des esprits libres dans des corps robustes.", contribution: "Sous son impulsion politique dans l'entre-deux-guerres, l'EP s'ancre dans l'Instruction Publique et voit naître les premiers IREP." },
+            { id: 6, type: "person", sortYear: 1940, name: "Jean Borotra", years: "1898 – 1994", era: "1918-1945", rarity: "common", courant: "Éducation Générale et Sportive (EGS)", work: "Charte des Sports & IO de 1941", motif: "nature", c1: "#52525b", c2: "#d4d4d8", inst: 79, ped: 56, sci: 46, quote: "Forger la jeunesse par l'effort en plein air et la discipline collective.", contribution: "Commissaire Général à l'EGS (1940–1942), il impose le sport et la méthode naturelle à l'école dans le cadre idéologique de Vichy." },
+            { id: 7, type: "person", sortYear: 1955, name: "Pierre Seurin", years: "1913 – 1983", era: "1945-1981", rarity: "common", courant: "Gymnastique Construite & Rationnelle", work: "Vers une Éducation Physique Méthodique (1949)", motif: "gym", c1: "#64748b", c2: "#e2e8f0", inst: 70, ped: 78, sci: 72, quote: "L'éducation physique doit rester une éducation par des exercices méthodiques et dosés.", contribution: "Secrétaire général de la FFGE et directeur du CREPS de Talence, défenseur d'une EP rationnelle face à la sportivisation intégrale." },
+            { id: 8, type: "person", sortYear: 1968, name: "René Deleplace", years: "1922 – 2010", era: "1945-1981", rarity: "common", courant: "Didactique des Sports Collectifs", work: "Rugby de mouvement – Rugby total (1979)", motif: "tactics", c1: "#475569", c2: "#cbd5e1", inst: 62, ped: 86, sci: 76, quote: "Le joueur doit percevoir, décider et agir en fonction du rapport d'opposition.", contribution: "Révolutionne l'enseignement des sports collectifs en plaçant la tactique et l'adaptabilité perceptive avant la répétition technique isolée." },
+            { id: 9, type: "person", sortYear: 1979, name: "Claude Bayer", years: "1936 – 2018", era: "1945-1981", rarity: "common", courant: "Modélisation des Sports Collectifs", work: "L'Enseignement des jeux sportifs collectifs (1979)", motif: "tactics", c1: "#52525b", c2: "#e4e4e7", inst: 64, ped: 84, sci: 74, quote: "Tous les sports collectifs de démarquage partagent les mêmes principes opérationnels.", contribution: "Formalise les invariants et principes d'action communs en attaque (conserver, progresser, marquer) et en défense." },
+            { id: 10, type: "person", sortYear: 1975, name: "Raymond Thomas", years: "1931 – 2002", era: "1945-1981", rarity: "common", courant: "Psychologie & Histoire du Sport", work: "Histoire de l'Éducation Physique (1985)", motif: "book", c1: "#64748b", c2: "#cbd5e1", inst: 66, ped: 74, sci: 80, quote: "Comprendre les conduites sportives exige d'éclairer leurs ressorts psychologiques.", contribution: "Universitaire prolifique, auteur de nombreux ouvrages de référence en histoire de l'éducation physique et psychologie du sport." },
+            { id: 11, type: "person", sortYear: 1988, name: "Michel Delaunay", years: "1938 – 2020", era: "1981-2026", rarity: "common", courant: "Didactique Scolaire & Groupe de Nantes", work: "Les Activités Physiques et Sportives à l'École", motif: "book", c1: "#475569", c2: "#cbd5e1", inst: 74, ped: 82, sci: 75, quote: "Construire des contenus d'enseignement authentiquement scolaires en EPS.", contribution: "Inspecteur pédagogique et animateur du Groupe de Nantes, figure majeure de l'écriture des programmes et de la didactique de l'EPS." },
+            { id: 12, type: "person", sortYear: 1983, name: "André Rauch", years: "Né en 1942", era: "1981-2026", rarity: "common", courant: "Histoire Culturelle du Corps", work: "Le Souci du corps (1983)", motif: "book", c1: "#52525b", c2: "#d4d4d8", inst: 65, ped: 78, sci: 84, quote: "Chaque époque invente les exercices physiques conformes à sa vision du corps.", contribution: "Historien de l'éducation physique, il éclaire les mutations des normes hygiéniques, esthétiques et pédagogiques." },
+            { id: 13, type: "person", sortYear: 2004, name: "Jean-Luc Ubaldi", years: "Né en 1955", era: "1981-2026", rarity: "common", courant: "Didactique Professionnelle (AE-EPS)", work: "Les Formes de Pratique Scolaire (2004)", motif: "tactics", c1: "#64748b", c2: "#f1f5f9", inst: 68, ped: 88, sci: 78, quote: "Transformer la pratique sociale pour qu'elle devienne un véritable objet d'apprentissage.", contribution: "Figure contemporaine de l'AE-EPS, promoteur des formes de pratique scolaire signifiantes centrées sur ce qu'il y a à apprendre." },
 
             // PEU COMMUNES (9)
-            {
-                id: 14, type: "person", sortYear: 1888, name: "Fernand Lagrange", years: "1845 – 1909", era: "1880-1918", rarity: "uncommon",
-                courant: "Hygiénisme & Physiologie de l'Exercice", work: "Physiologie des exercices du corps (1888)", motif: "science", c1: "#059669", c2: "#a7f3d0",
-                inst: 75, ped: 78, sci: 88,
-                quote: "L'exercice doit être adapté aux besoins physiologiques et à l'âge de l'enfant.",
-                contribution: "Médecin hygiéniste, il critique l'acrobatie aux agrès et défend les jeux naturels en plein air et la fatigue saine."
-            },
-            {
-                id: 15, type: "person", sortYear: 1922, name: "Irène Popard", years: "1894 – 1950", era: "1918-1945", rarity: "uncommon",
-                courant: "Gymnastique Harmonique & Rythmique", work: "Gymnastique Harmonique (1925)", motif: "harmony", c1: "#10b981", c2: "#d1fae5",
-                inst: 72, ped: 84, sci: 68,
-                quote: "Le mouvement féminin doit allier grâce, rythme naturel et souplesse respiratoire.",
-                contribution: "Première femme diplômée du Cours Supérieur d'EP, créatrice de la gymnastique harmonique qui rénove l'EP féminine."
-            },
-            {
-                id: 16, type: "person", sortYear: 1935, name: "Ernest Loisel", years: "1888 – 1943", era: "1918-1945", rarity: "uncommon",
-                courant: "Pédagogie Nouvelle & Jeu", work: "Les Bases psychologiques de l'EP (1935)", motif: "book", c1: "#047857", c2: "#6ee7b7",
-                inst: 78, ped: 86, sci: 76,
-                quote: "On ne dresse pas un corps, on éduque une personne tout entière par le jeu.",
-                contribution: "Directeur de l'ENSEP, il réhabilite le jeu, le plaisir et l'intérêt psychologique de l'enfant face au formalisme militaire."
-            },
-            {
-                id: 17, type: "person", sortYear: 1937, name: "Jean Zay", years: "1904 – 1944", era: "1918-1945", rarity: "uncommon",
-                courant: "Démocratisation Scolaire (Front Populaire)", work: "Arrêté de la Demi-journée de Plein Air (1937)", motif: "law", c1: "#059669", c2: "#a7f3d0",
-                inst: 88, ped: 76, sci: 62,
-                quote: "Ouvrir l'école sur la vie, la nature et l'épanouissement physique de tous.",
-                contribution: "Ministre de l'Éducation Nationale en 1936–1939, il instaure la demi-journée de plein air et le Brevet Sportif Populaire à l'école."
-            },
-            {
-                id: 18, type: "person", sortYear: 1952, name: "Marie-Thérèse Eyquem", years: "1913 – 1978", era: "1945-1981", rarity: "uncommon",
-                courant: "Sport Féminin & Émancipation", work: "La Femme et le Sport (1944)", motif: "harmony", c1: "#10b981", c2: "#d1fae5",
-                inst: 82, ped: 82, sci: 66,
-                quote: "L'émancipation des femmes passe aussi par la pleine conquête des terrains de sport.",
-                contribution: "Inspectrice de la Jeunesse et des Sports, présidente de la FSFI, pionnière de l'accès des filles à toutes les pratiques sportives."
-            },
-            {
-                id: 19, type: "person", sortYear: 1965, name: "Jacques Ulmann", years: "1913 – 2005", era: "1945-1981", rarity: "uncommon",
-                courant: "Épistémologie & Philosophie de l'EP", work: "De la gymnastique aux sports modernes (1965)", motif: "book", c1: "#047857", c2: "#a7f3d0",
-                inst: 74, ped: 88, sci: 90,
-                quote: "L'éducation physique oscille historiquement entre conformer le corps à la nature ou à la culture.",
-                contribution: "Philosophe, auteur de la thèse monumentale sur l'histoire des doctrines de l'EP, référence absolue de la discipline."
-            },
-            {
-                id: 20, type: "person", sortYear: 1977, name: "Bernard Jeu", years: "1929 – 1991", era: "1945-1981", rarity: "uncommon",
-                courant: "Philosophie & Symbolique Sportive", work: "Le Sport, l'émotion, l'espace (1977)", motif: "olympic", c1: "#059669", c2: "#6ee7b7",
-                inst: 72, ped: 87, sci: 86,
-                quote: "Le sport est une tragédie vécue dans la joie, un espace symbolique d'émotion.",
-                contribution: "Philosophe du sport, il légitime la valeur culturelle, esthétique et émotionnelle du fait sportif dans l'éducation."
-            },
-            {
-                id: 21, type: "person", sortYear: 1990, name: "Jean-Paul Famose", years: "Né en 1941", era: "1981-2026", rarity: "uncommon",
-                courant: "Approche Cognitive & Apprentissage Moteur", work: "Apprentissage moteur et difficulté de la tâche (1990)", motif: "science", c1: "#10b981", c2: "#a7f3d0",
-                inst: 75, ped: 90, sci: 92,
-                quote: "L'aménagement du milieu et de la tâche guide l'apprentissage moteur de l'élève.",
-                contribution: "Introduit les sciences cognitives et le traitement de l'information en EPS pour concevoir les situations d'apprentissage."
-            },
-            {
-                id: 22, type: "person", sortYear: 1991, name: "Annick Davisse", years: "Née en 1942", era: "1981-2026", rarity: "uncommon",
-                courant: "Sociologie Critique & Égalité Filles-Garçons", work: "Sport, école, société : la différence des sexes (1991)", motif: "harmony", c1: "#047857", c2: "#d1fae5",
-                inst: 84, ped: 89, sci: 86,
-                quote: "Pour que l'EPS profite à toutes et tous, il faut interroger nos choix d'activités et d'évaluation.",
-                contribution: "Inspectrice pédagogique régionale, spécialiste de la démocratisation et de la réduction des inégalités sexuées et sociales en EPS."
-            },
+            { id: 14, type: "person", sortYear: 1888, name: "Fernand Lagrange", years: "1845 – 1909", era: "1880-1918", rarity: "uncommon", courant: "Hygiénisme & Physiologie de l'Exercice", work: "Physiologie des exercices du corps (1888)", motif: "science", c1: "#059669", c2: "#a7f3d0", inst: 75, ped: 78, sci: 88, quote: "L'exercice doit être adapté aux besoins physiologiques et à l'âge de l'enfant.", contribution: "Médecin hygiéniste, il critique l'acrobatie aux agrès et défend les jeux naturels en plein air et la fatigue saine." },
+            { id: 15, type: "person", sortYear: 1922, name: "Irène Popard", years: "1894 – 1950", era: "1918-1945", rarity: "uncommon", courant: "Gymnastique Harmonique & Rythmique", work: "Gymnastique Harmonique (1925)", motif: "harmony", c1: "#10b981", c2: "#d1fae5", inst: 72, ped: 84, sci: 68, quote: "Le mouvement féminin doit allier grâce, rythme naturel et souplesse respiratoire.", contribution: "Première femme diplômée du Cours Supérieur d'EP, créatrice de la gymnastique harmonique qui rénove l'EP féminine." },
+            { id: 16, type: "person", sortYear: 1935, name: "Ernest Loisel", years: "1888 – 1943", era: "1918-1945", rarity: "uncommon", courant: "Pédagogie Nouvelle & Jeu", work: "Les Bases psychologiques de l'EP (1935)", motif: "book", c1: "#047857", c2: "#6ee7b7", inst: 78, ped: 86, sci: 76, quote: "On ne dresse pas un corps, on éduque une personne tout entière par le jeu.", contribution: "Directeur de l'ENSEP, il réhabilite le jeu, le plaisir et l'intérêt psychologique de l'enfant face au formalisme militaire." },
+            { id: 17, type: "person", sortYear: 1937, name: "Jean Zay", years: "1904 – 1944", era: "1918-1945", rarity: "uncommon", courant: "Démocratisation Scolaire (Front Populaire)", work: "Arrêté de la Demi-journée de Plein Air (1937)", motif: "law", c1: "#059669", c2: "#a7f3d0", inst: 88, ped: 76, sci: 62, quote: "Ouvrir l'école sur la vie, la nature et l'épanouissement physique de tous.", contribution: "Ministre de l'Éducation Nationale en 1936–1939, il instaure la demi-journée de plein air et le Brevet Sportif Populaire à l'école." },
+            { id: 18, type: "person", sortYear: 1952, name: "Marie-Thérèse Eyquem", years: "1913 – 1978", era: "1945-1981", rarity: "uncommon", courant: "Sport Féminin & Émancipation", work: "La Femme et le Sport (1944)", motif: "harmony", c1: "#10b981", c2: "#d1fae5", inst: 82, ped: 82, sci: 66, quote: "L'émancipation des femmes passe aussi par la pleine conquête des terrains de sport.", contribution: "Inspectrice de la Jeunesse et des Sports, présidente de la FSFI, pionnière de l'accès des filles à toutes les pratiques sportives." },
+            { id: 19, type: "person", sortYear: 1965, name: "Jacques Ulmann", years: "1913 – 2005", era: "1945-1981", rarity: "uncommon", courant: "Épistémologie & Philosophie de l'EP", work: "De la gymnastique aux sports modernes (1965)", motif: "book", c1: "#047857", c2: "#a7f3d0", inst: 74, ped: 88, sci: 90, quote: "L'éducation physique oscille historiquement entre conformer le corps à la nature ou à la culture.", contribution: "Philosophe, auteur de la thèse monumentale sur l'histoire des doctrines de l'EP, référence absolue de la discipline." },
+            { id: 20, type: "person", sortYear: 1977, name: "Bernard Jeu", years: "1929 – 1991", era: "1945-1981", rarity: "uncommon", courant: "Philosophie & Symbolique Sportive", work: "Le Sport, l'émotion, l'espace (1977)", motif: "olympic", c1: "#059669", c2: "#6ee7b7", inst: 72, ped: 87, sci: 86, quote: "Le sport est une tragédie vécue dans la joie, un espace symbolique d'émotion.", contribution: "Philosophe du sport, il légitime la valeur culturelle, esthétique et émotionnelle du fait sportif dans l'éducation." },
+            { id: 21, type: "person", sortYear: 1990, name: "Jean-Paul Famose", years: "Né en 1941", era: "1981-2026", rarity: "uncommon", courant: "Approche Cognitive & Apprentissage Moteur", work: "Apprentissage moteur et difficulté de la tâche (1990)", motif: "science", c1: "#10b981", c2: "#a7f3d0", inst: 75, ped: 90, sci: 92, quote: "L'aménagement du milieu et de la tâche guide l'apprentissage moteur de l'élève.", contribution: "Introduit les sciences cognitives et le traitement de l'information en EPS pour concevoir les situations d'apprentissage." },
+            { id: 22, type: "person", sortYear: 1991, name: "Annick Davisse", years: "Née en 1942", era: "1981-2026", rarity: "uncommon", courant: "Sociologie Critique & Égalité Filles-Garçons", work: "Sport, école, société : la différence des sexes (1991)", motif: "harmony", c1: "#047857", c2: "#d1fae5", inst: 84, ped: 89, sci: 86, quote: "Pour que l'EPS profite à toutes et tous, il faut interroger nos choix d'activités et d'évaluation.", contribution: "Inspectrice pédagogique régionale, spécialiste de la démocratisation et de la réduction des inégalités sexuées et sociales en EPS." },
 
             // RARES (7)
-            {
-                id: 23, type: "person", sortYear: 1888, name: "Philippe Tissié", years: "1852 – 1935", era: "1880-1918", rarity: "rare",
-                courant: "Méthode Suédoise & Ligue Girondine", work: "L'Éducation physique et la race (1919)", motif: "science", c1: "#2563eb", c2: "#93c5fd",
-                inst: 86, ped: 84, sci: 88,
-                quote: "L'enfant n'est pas un adulte en miniature ; sa gymnastique doit être hygiénique et corrective.",
-                contribution: "Fondateur de la Ligue Girondine d'Éducation Physique (1888) et des lendits scolaires, ardent promoteur de la gymnastique suédoise de Ling."
-            },
-            {
-                id: 24, type: "person", sortYear: 1888, name: "Paschal Grousset", years: "1844 – 1909", era: "1880-1918", rarity: "rare",
-                courant: "Jeux Scolaires & Ligue Nationale", work: "La Renaissance physique (1888)", motif: "nature", c1: "#3b82f6", c2: "#dbeafe",
-                inst: 85, ped: 86, sci: 70,
-                quote: "Rendez aux écoliers français les jeux de plein air de nos traditions nationales !",
-                contribution: "Fondateur de la Ligue Nationale d'Éducation Physique (1888), opposant à Coubertin, il défend les jeux traditionnels français accessibles à tous."
-            },
-            {
-                id: 25, type: "person", sortYear: 1936, name: "Léo Lagrange", years: "1900 – 1940", era: "1918-1945", rarity: "rare",
-                courant: "Sport Populaire & Loisirs (1936)", work: "Création du Brevet Sportif Populaire (1937)", motif: "olympic", c1: "#1d4ed8", c2: "#93c5fd",
-                inst: 92, ped: 82, sci: 64,
-                quote: "Il ne s'agit pas de fabriquer des champions, mais de donner à toute la jeunesse le goût de l'effort.",
-                contribution: "Sous-secrétaire d'État aux Sports et aux Loisirs en 1936, il démocratise l'accès au sport, crée le BSP et les auberges de jeunesse."
-            },
-            {
-                id: 26, type: "person", sortYear: 1942, name: "Maurice Baquet", years: "1897 – 1965", era: "1945-1981", rarity: "rare",
-                courant: "Sport Éducatif & Méthode INS", work: "Éducation sportive (1942)", motif: "tactics", c1: "#2563eb", c2: "#bfdbfe",
-                inst: 88, ped: 92, sci: 78,
-                quote: "Le sport n'est éducatif que s'il est pensé et adapté pour l'enfant.",
-                contribution: "Directeur technique de l'INS, il pose les fondations pédagogiques de l'initiation sportive éducative en France."
-            },
-            {
-                id: 27, type: "person", sortYear: 1965, name: "Robert Mérand", years: "1921 – 2005", era: "1945-1981", rarity: "rare",
-                courant: "Rénovation Pédagogique & Sport de l'Enfant", work: "Stages de Sète & Revue Éducation Physique et Sport", motif: "tactics", c1: "#3b82f6", c2: "#dbeafe",
-                inst: 84, ped: 94, sci: 84,
-                quote: "Partir de l'activité réelle de l'enfant confronté aux problèmes du jeu sportif.",
-                contribution: "Figure majeure de la FSGT et de l'ENSEP, il impulse le renouveau pédagogique du sport éducatif dès les stages de Sète (1965)."
-            },
-            {
-                id: 28, type: "person", sortYear: 1989, name: "Jacqueline Marsenach", years: "Née en 1932", era: "1981-2026", rarity: "rare",
-                courant: "Didactique de l'EPS & Recherches INRP", work: "EPS : Quel enseignement ? (1991)", motif: "book", c1: "#1d4ed8", c2: "#93c5fd",
-                inst: 86, ped: 95, sci: 92,
-                quote: "Qu'est-ce qui s'enseigne et s'apprend réellement dans les gymnases scolaires ?",
-                contribution: "Chercheuse à l'INRP, pionnière des recherches en didactique de l'EPS et de la transposition didactique des pratiques sociales."
-            },
-            {
-                id: 29, type: "person", sortYear: 1986, name: "Alain Hébrard", years: "Né en 1945", era: "1981-2026", rarity: "rare",
-                courant: "Didactique & Architecture des Programmes", work: "L'EPS : réflexions et perspectives (1986)", motif: "law", c1: "#2563eb", c2: "#dbeafe",
-                inst: 93, ped: 90, sci: 86,
-                quote: "L'EPS vise le développement des conduites motrices et l'accès au patrimoine culturel sportif.",
-                contribution: "Président du Groupe Technique Disciplinaire, il synthétise les apports de la recherche et structure les programmes des années 1990."
-            },
+            { id: 23, type: "person", sortYear: 1888, name: "Philippe Tissié", years: "1852 – 1935", era: "1880-1918", rarity: "rare", courant: "Méthode Suédoise & Ligue Girondine", work: "L'Éducation physique et la race (1919)", motif: "science", c1: "#2563eb", c2: "#93c5fd", inst: 86, ped: 84, sci: 88, quote: "L'enfant n'est pas un adulte en miniature ; sa gymnastique doit être hygiénique et corrective.", contribution: "Fondateur de la Ligue Girondine d'Éducation Physique (1888) et des lendits scolaires, ardent promoteur de la gymnastique suédoise de Ling." },
+            { id: 24, type: "person", sortYear: 1888, name: "Paschal Grousset", years: "1844 – 1909", era: "1880-1918", rarity: "rare", courant: "Jeux Scolaires & Ligue Nationale", work: "La Renaissance physique (1888)", motif: "nature", c1: "#3b82f6", c2: "#dbeafe", inst: 85, ped: 86, sci: 70, quote: "Rendez aux écoliers français les jeux de plein air de nos traditions nationales !", contribution: "Fondateur de la Ligue Nationale d'Éducation Physique (1888), opposant à Coubertin, il défend les jeux traditionnels français accessibles à tous." },
+            { id: 25, type: "person", sortYear: 1936, name: "Léo Lagrange", years: "1900 – 1940", era: "1918-1945", rarity: "rare", courant: "Sport Populaire & Loisirs (1936)", work: "Création du Brevet Sportif Populaire (1937)", motif: "olympic", c1: "#1d4ed8", c2: "#93c5fd", inst: 92, ped: 82, sci: 64, quote: "Il ne s'agit pas de fabriquer des champions, mais de donner à toute la jeunesse le goût de l'effort.", contribution: "Sous-secrétaire d'État aux Sports et aux Loisirs en 1936, il démocratise l'accès au sport, crée le BSP et les auberges de jeunesse." },
+            { id: 26, type: "person", sortYear: 1942, name: "Maurice Baquet", years: "1897 – 1965", era: "1945-1981", rarity: "rare", courant: "Sport Éducatif & Méthode INS", work: "Éducation sportive (1942)", motif: "tactics", c1: "#2563eb", c2: "#bfdbfe", inst: 88, ped: 92, sci: 78, quote: "Le sport n'est éducatif que s'il est pensé et adapté pour l'enfant.", contribution: "Directeur technique de l'INS, il pose les fondations pédagogiques de l'initiation sportive éducative en France." },
+            { id: 27, type: "person", sortYear: 1965, name: "Robert Mérand", years: "1921 – 2005", era: "1945-1981", rarity: "rare", courant: "Rénovation Pédagogique & Sport de l'Enfant", work: "Stages de Sète & Revue Éducation Physique et Sport", motif: "tactics", c1: "#3b82f6", c2: "#dbeafe", inst: 84, ped: 94, sci: 84, quote: "Partir de l'activité réelle de l'enfant confronté aux problèmes du jeu sportif.", contribution: "Figure majeure de la FSGT et de l'ENSEP, il impulse le renouveau pédagogique du sport éducatif dès les stages de Sète (1965)." },
+            { id: 28, type: "person", sortYear: 1989, name: "Jacqueline Marsenach", years: "Née en 1932", era: "1981-2026", rarity: "rare", courant: "Didactique de l'EPS & Recherches INRP", work: "EPS : Quel enseignement ? (1991)", motif: "book", c1: "#1d4ed8", c2: "#93c5fd", inst: 86, ped: 95, sci: 92, quote: "Qu'est-ce qui s'enseigne et s'apprend réellement dans les gymnases scolaires ?", contribution: "Chercheuse à l'INRP, pionnière des recherches en didactique de l'EPS et de la transposition didactique des pratiques sociales." },
+            { id: 29, type: "person", sortYear: 1986, name: "Alain Hébrard", years: "Né en 1945", era: "1981-2026", rarity: "rare", courant: "Didactique & Architecture des Programmes", work: "L'EPS : réflexions et perspectives (1986)", motif: "law", c1: "#2563eb", c2: "#dbeafe", inst: 93, ped: 90, sci: 86, quote: "L'EPS vise le développement des conduites motrices et l'accès au patrimoine culturel sportif.", contribution: "Président du Groupe Technique Disciplinaire, il synthétise les apports de la recherche et structure les programmes des années 1990." },
 
             // ÉPIQUES (4)
-            {
-                id: 30, type: "person", sortYear: 1891, name: "Georges Demenÿ", years: "1850 – 1917", era: "1880-1918", rarity: "epic",
-                courant: "Éducation Physique Scientifique", work: "Les Bases scientifiques de l'EP (1902)", motif: "motion", c1: "#9333ea", c2: "#f3e8ff",
-                inst: 90, ped: 93, sci: 98,
-                quote: "Le mouvement complet, continu et arrondi est la loi de l'économie musculaire.",
-                contribution: "Collaborateur d'Étienne-Jules Marey, inventeur de la chronophotographie du mouvement humain et fondateur du Cours Supérieur d'EP."
-            },
-            {
-                id: 31, type: "person", sortYear: 1962, name: "Maurice Herzog", years: "1919 – 2012", era: "1945-1981", rarity: "epic",
-                courant: "Sportivisation de l'EPS (Gaullisme)", work: "Instructions Officielles de 1962 et 1967", motif: "olympic", c1: "#a855f7", c2: "#fae8ff",
-                inst: 96, ped: 88, sci: 74,
-                quote: "Faire du sport le levier central de l'éducation de la jeunesse française.",
-                contribution: "Vainqueur de l'Annapurna et Haut-Commissaire à la Jeunesse et aux Sports, il orchestre le virage sportif majeur de l'EPS."
-            },
-            {
-                id: 32, type: "person", sortYear: 1971, name: "Jean Le Boulch", years: "1924 – 2001", era: "1945-1981", rarity: "epic",
-                courant: "Psychocinétique & Éducation par le Mouvement", work: "Vers une science du mouvement humain (1971)", motif: "motion", c1: "#7e22ce", c2: "#e9d5ff",
-                inst: 86, ped: 96, sci: 95,
-                quote: "L'éducation par le mouvement vise l'épanouissement psychomoteur global de la personne.",
-                contribution: "Professeur d'EPS et médecin, créateur de la psychocinétique, critique majeur de la sportivisation précoce."
-            },
-            {
-                id: 33, type: "person", sortYear: 1981, name: "Alain Savary", years: "1918 – 1988", era: "1981-2026", rarity: "epic",
-                courant: "Intégration à l'Éducation Nationale", work: "Décret du 28 mai 1981 & Agrégation d'EPS", motif: "law", c1: "#9333ea", c2: "#f3e8ff",
-                inst: 98, ped: 89, sci: 76,
-                quote: "L'éducation physique et sportive est une discipline d'enseignement à part entière.",
-                contribution: "Ministre de l'Éducation Nationale en 1981, il concrétise le rattachement historique de l'EPS au MEN et crée l'agrégation d'EPS (1982)."
-            },
+            { id: 30, type: "person", sortYear: 1891, name: "Georges Demenÿ", years: "1850 – 1917", era: "1880-1918", rarity: "epic", courant: "Éducation Physique Scientifique", work: "Les Bases scientifiques de l'EP (1902)", motif: "motion", c1: "#9333ea", c2: "#f3e8ff", inst: 90, ped: 93, sci: 98, quote: "Le mouvement complet, continu et arrondi est la loi de l'économie musculaire.", contribution: "Collaborateur d'Étienne-Jules Marey, inventeur de la chronophotographie du mouvement humain et fondateur du Cours Supérieur d'EP." },
+            { id: 31, type: "person", sortYear: 1962, name: "Maurice Herzog", years: "1919 – 2012", era: "1945-1981", rarity: "epic", courant: "Sportivisation de l'EPS (Gaullisme)", work: "Instructions Officielles de 1962 et 1967", motif: "olympic", c1: "#a855f7", c2: "#fae8ff", inst: 96, ped: 88, sci: 74, quote: "Faire du sport le levier central de l'éducation de la jeunesse française.", contribution: "Vainqueur de l'Annapurna et Haut-Commissaire à la Jeunesse et aux Sports, il orchestre le virage sportif majeur de l'EPS." },
+            { id: 32, type: "person", sortYear: 1971, name: "Jean Le Boulch", years: "1924 – 2001", era: "1945-1981", rarity: "epic", courant: "Psychocinétique & Éducation par le Mouvement", work: "Vers une science du mouvement humain (1971)", motif: "motion", c1: "#7e22ce", c2: "#e9d5ff", inst: 86, ped: 96, sci: 95, quote: "L'éducation par le mouvement vise l'épanouissement psychomoteur global de la personne.", contribution: "Professeur d'EPS et médecin, créateur de la psychocinétique, critique majeur de la sportivisation précoce." },
+            { id: 33, type: "person", sortYear: 1981, name: "Alain Savary", years: "1918 – 1988", era: "1981-2026", rarity: "epic", courant: "Intégration à l'Éducation Nationale", work: "Décret du 28 mai 1981 & Agrégation d'EPS", motif: "law", c1: "#9333ea", c2: "#f3e8ff", inst: 98, ped: 89, sci: 76, quote: "L'éducation physique et sportive est une discipline d'enseignement à part entière.", contribution: "Ministre de l'Éducation Nationale en 1981, il concrétise le rattachement historique de l'EPS au MEN et crée l'agrégation d'EPS (1982)." },
 
             // LÉGENDAIRES (3)
-            {
-                id: 34, type: "person", sortYear: 1894, name: "Pierre de Coubertin", years: "1863 – 1937", era: "1880-1918", rarity: "legendary",
-                courant: "Rénovation Olympique & Pédagogie Sportive", work: "Pédagogie sportive (1922)", motif: "olympic", c1: "#f59e0b", c2: "#fef08a",
-                inst: 99, ped: 92, sci: 82,
-                quote: "Le sport va chercher la peur pour la dominer, la fatigue pour en triompher, la difficulté pour la vaincre.",
-                contribution: "Rénovateur des Jeux Olympiques modernes (1894) et théoricien de la pédagogie sportive, il a façonné la culture sportive mondiale et scolaire."
-            },
-            {
-                id: 35, type: "person", sortYear: 1912, name: "Georges Hébert", years: "1875 – 1957", era: "1918-1945", rarity: "legendary",
-                courant: "Méthode Naturelle (Hébertisme)", work: "L'Éducation physique par la méthode naturelle (1912)", motif: "nature", c1: "#d97706", c2: "#fef9c3",
-                inst: 95, ped: 98, sci: 90,
-                quote: "Être fort pour être utile.",
-                contribution: "Créateur de la Méthode Naturelle fondée sur 10 familles d'exercices utilitaires en plein air (marcher, courir, sauter, grimper, nager...)."
-            },
-            {
-                id: 36, type: "person", sortYear: 1967, name: "Pierre Parlebas", years: "Né en 1934", era: "1981-2026", rarity: "legendary",
-                courant: "Praxéologie Motrice & Conduites Motrices", work: "Contribution à un lexique commenté (1981)", motif: "network", c1: "#f59e0b", c2: "#ffffff",
-                inst: 94, ped: 99, sci: 99,
-                quote: "L'éducation physique est une pédagogie des conduites motrices.",
-                contribution: "Fondateur de la science de l'action motrice (praxéologie motrice), auteur de 'L'éducation physique en miettes' (1967)."
-            },
+            { id: 34, type: "person", sortYear: 1894, name: "Pierre de Coubertin", years: "1863 – 1937", era: "1880-1918", rarity: "legendary", courant: "Rénovation Olympique & Pédagogie Sportive", work: "Pédagogie sportive (1922)", motif: "olympic", c1: "#f59e0b", c2: "#fef08a", inst: 99, ped: 92, sci: 82, quote: "Le sport va chercher la peur pour la dominer, la fatigue pour en triompher, la difficulté pour la vaincre.", contribution: "Rénovateur des Jeux Olympiques modernes (1894) et théoricien de la pédagogie sportive, il a façonné la culture sportive mondiale et scolaire." },
+            { id: 35, type: "person", sortYear: 1912, name: "Georges Hébert", years: "1875 – 1957", era: "1918-1945", rarity: "legendary", courant: "Méthode Naturelle (Hébertisme)", work: "L'Éducation physique par la méthode naturelle (1912)", motif: "nature", c1: "#d97706", c2: "#fef9c3", inst: 95, ped: 98, sci: 90, quote: "Être fort pour être utile.", contribution: "Créateur de la Méthode Naturelle fondée sur 10 familles d'exercices utilitaires en plein air (marcher, courir, sauter, grimper, nager...)." },
+            { id: 36, type: "person", sortYear: 1967, name: "Pierre Parlebas", years: "Né en 1934", era: "1981-2026", rarity: "legendary", courant: "Praxéologie Motrice & Conduites Motrices", work: "Contribution à un lexique commenté (1981)", motif: "network", c1: "#f59e0b", c2: "#ffffff", inst: 94, ped: 99, sci: 99, quote: "L'éducation physique est une pédagogie des conduites motrices.", contribution: "Fondateur de la science de l'action motrice (praxéologie motrice), auteur de 'L'éducation physique en miettes' (1967)." },
 
             // ================= 12 TEXTES OFFICIELS & RÉFORMES CLÉS =================
-            {
-                id: 37, type: "text", sortYear: 1880, name: "Loi George (1880)", years: "27 janvier 1880", era: "1880-1918", rarity: "uncommon",
-                courant: "Obligation Légale de la Gymnastique", work: "Loi relative à l'enseignement de la gymnastique", motif: "decree", c1: "#059669", c2: "#a7f3d0",
-                inst: 90, ped: 62, sci: 50,
-                quote: "L'enseignement de la gymnastique est obligatoire dans tous les établissements d'instruction publique de garçons.",
-                contribution: "Acte fondateur de l'EPS moderne en France : la gymnastique entre officiellement dans l'école publique sous la IIIe République."
-            },
-            {
-                id: 38, type: "text", sortYear: 1891, name: "Manuel de Gymnastique (1891)", years: "1891", era: "1880-1918", rarity: "common",
-                courant: "Synthèse Hygiénique & Scientifique", work: "Manuel d'exercices gymnastiques et de jeux scolaires", motif: "decree", c1: "#64748b", c2: "#cbd5e1",
-                inst: 78, ped: 72, sci: 76,
-                quote: "Introduire les jeux scolaires et les mouvements rationnels aux côtés de la gymnastique.",
-                contribution: "Rédigé avec le concours de Georges Demenÿ et Fernand Lagrange, il marque le recul de la gymnastique militaire au profit de l'hygiène."
-            },
-            {
-                id: 39, type: "text", sortYear: 1910, name: "Règlement de Joinville (1910)", years: "1910", era: "1880-1918", rarity: "common",
-                courant: "Éclectisme Scientifique", work: "Règlement général d'éducation physique (École de Joinville)", motif: "decree", c1: "#475569", c2: "#e2e8f0",
-                inst: 80, ped: 75, sci: 82,
-                quote: "Fonder les exercices physiques sur les données de la physiologie et de l'anatomie.",
-                contribution: "Consacre l'influence scientifique de Georges Demenÿ et de la gymnastique suédoise au sein de l'École normale de Joinville."
-            },
-            {
-                id: 40, type: "text", sortYear: 1925, name: "Méthode Française (1925)", years: "1925", era: "1918-1945", rarity: "rare",
-                courant: "Doctrine Officielle Éclectique", work: "Règlement général d'éducation physique — Méthode Française", motif: "decree", c1: "#2563eb", c2: "#93c5fd",
-                inst: 91, ped: 80, sci: 82,
-                quote: "Une synthèse raisonnée adaptée aux âges, aux sexes et aux tempéraments.",
-                contribution: "Doctrine officielle de l'entre-deux-guerres unifiant gymnastique suédoise, méthode naturelle et initiation sportive."
-            },
-            {
-                id: 41, type: "text", sortYear: 1940, name: "Charte des Sports (1940)", years: "20 décembre 1940", era: "1918-1945", rarity: "common",
-                courant: "Encadrement Étatique & EGS", work: "Loi relative à l'organisation sportive et à l'EGS", motif: "decree", c1: "#52525b", c2: "#d4d4d8",
-                inst: 84, ped: 58, sci: 50,
-                quote: "Réorganiser le mouvement sportif et placer l'éducation générale au cœur de la jeunesse.",
-                contribution: "Texte majeur de l'État français (Vichy) structurant les fédérations sportives et l'Éducation Générale et Sportive."
-            },
-            {
-                id: 42, type: "text", sortYear: 1959, name: "Circulaire du 20 juin 1959", years: "20 juin 1959", era: "1945-1981", rarity: "uncommon",
-                courant: "Compromis Éclectique & Plein Air", work: "Instructions Officielles de 1959", motif: "decree", c1: "#10b981", c2: "#d1fae5",
-                inst: 86, ped: 82, sci: 76,
-                quote: "Classer les élèves selon leurs aptitudes physiologiques en groupes homogènes.",
-                contribution: "Dernier grand texte d'inspiration médicale et éclectique (leçons en 3 parties et groupes physiologiques) avant le virage sportif."
-            },
-            {
-                id: 43, type: "text", sortYear: 1967, name: "Instructions Officielles de 1967", years: "19 octobre 1967", era: "1945-1981", rarity: "epic",
-                courant: "Sportivisation Officielle de l'EPS", work: "Circulaire du 19 octobre 1967", motif: "decree", c1: "#9333ea", c2: "#f3e8ff",
-                inst: 96, ped: 90, sci: 80,
-                quote: "Les activités physiques et sportives constituent le support privilégié de l'éducation physique.",
-                contribution: "Rupture historique : le sport devient le moyen central de l'EPS scolaire, structuré autour de la maîtrise du milieu, de soi et d'autrui."
-            },
-            {
-                id: 44, type: "text", sortYear: 1975, name: "Loi Mazeaud (1975)", years: "29 octobre 1975", era: "1945-1981", rarity: "rare",
-                courant: "Service Public du Sport & EPS", work: "Loi relative au développement de l'EP et du sport", motif: "decree", c1: "#3b82f6", c2: "#dbeafe",
-                inst: 92, ped: 78, sci: 72,
-                quote: "Le développement de la pratique des activités physiques et sportives est d'intérêt général.",
-                contribution: "Réaffirme le rôle de l'EPS dans l'enseignement (bien que encore rattachée au secrétariat aux Sports) et crée l'INSEP."
-            },
-            {
-                id: 45, type: "text", sortYear: 1981, name: "Décret du 28 mai 1981", years: "28 mai 1981", era: "1981-2026", rarity: "epic",
-                courant: "Rattachement à l'Éducation Nationale", work: "Décret portant transfert des attributions de l'EPS au MEN", motif: "decree", c1: "#a855f7", c2: "#fae8ff",
-                inst: 99, ped: 88, sci: 80,
-                quote: "L'éducation physique et sportive relève désormais du ministère de l'Éducation Nationale.",
-                contribution: "Date charnière : l'EPS quitte Jeunesse et Sports pour rejoindre l'Éducation Nationale, acquérant une pleine légitimité scolaire."
-            },
-            {
-                id: 46, type: "text", sortYear: 1985, name: "Instructions Officielles de 1985", years: "14 novembre 1985", era: "1981-2026", rarity: "rare",
-                courant: "Reconnaissance Disciplinaire & Didactique", work: "Arrêté du 14 novembre 1985 (Collèges)", motif: "decree", c1: "#1d4ed8", c2: "#93c5fd",
-                inst: 94, ped: 92, sci: 88,
-                quote: "L'EPS vise le développement des capacités motrices, l'accès aux pratiques culturelles et la gestion de sa vie physique.",
-                contribution: "Premiers grands textes après le retour au MEN : l'EPS définit ses 3 finalités propres et son autonomie éducative."
-            },
-            {
-                id: 47, type: "text", sortYear: 2008, name: "Programmes Collège (2008)", years: "28 août 2008", era: "1981-2026", rarity: "uncommon",
-                courant: "Compétences Propres & Méthodologiques", work: "Programmes d'enseignement d'EPS pour le collège", motif: "decree", c1: "#047857", c2: "#6ee7b7",
-                inst: 88, ped: 90, sci: 84,
-                quote: "Former un citoyen cultivé, lucide, autonome, physiquement et socialement éduqué.",
-                contribution: "Structuration en 4 Compétences Propres (CP1 à CP4) et Compétences Méthodologiques et Sociales (CMS)."
-            },
-            {
-                id: 48, type: "text", sortYear: 2019, name: "Programmes Lycée (2019)", years: "22 janvier 2019", era: "1981-2026", rarity: "uncommon",
-                courant: "Champs d'Apprentissage (CA1 à CA5)", work: "Programme d'EPS du lycée général et technologique", motif: "decree", c1: "#059669", c2: "#a7f3d0",
-                inst: 90, ped: 92, sci: 86,
-                quote: "Développer sa motricité pour construire un citoyen épanoui et actif tout au long de sa vie.",
-                contribution: "Organisation contemporaine autour de 5 Champs d'Apprentissage et d'Attendus de Fin de Lycée (AFL)."
-            }
+            { id: 37, type: "text", sortYear: 1880, name: "Loi George (1880)", years: "27 janvier 1880", era: "1880-1918", rarity: "uncommon", courant: "Obligation Légale de la Gymnastique", work: "Loi relative à l'enseignement de la gymnastique", motif: "decree", c1: "#059669", c2: "#a7f3d0", inst: 90, ped: 62, sci: 50, quote: "L'enseignement de la gymnastique est obligatoire dans tous les établissements d'instruction publique de garçons.", contribution: "Acte fondateur de l'EPS moderne en France : la gymnastique entre officiellement dans l'école publique sous la IIIe République." },
+            { id: 38, type: "text", sortYear: 1891, name: "Manuel de Gymnastique (1891)", years: "1891", era: "1880-1918", rarity: "common", courant: "Synthèse Hygiénique & Scientifique", work: "Manuel d'exercices gymnastiques et de jeux scolaires", motif: "decree", c1: "#64748b", c2: "#cbd5e1", inst: 78, ped: 72, sci: 76, quote: "Introduire les jeux scolaires et les mouvements rationnels aux côtés de la gymnastique.", contribution: "Rédigé avec le concours de Georges Demenÿ et Fernand Lagrange, il marque le recul de la gymnastique militaire au profit de l'hygiène." },
+            { id: 39, type: "text", sortYear: 1910, name: "Règlement de Joinville (1910)", years: "1910", era: "1880-1918", rarity: "common", courant: "Éclectisme Scientifique", work: "Règlement général d'éducation physique (École de Joinville)", motif: "decree", c1: "#475569", c2: "#e2e8f0", inst: 80, ped: 75, sci: 82, quote: "Fonder les exercices physiques sur les données de la physiologie et de l'anatomie.", contribution: "Consacre l'influence scientifique de Georges Demenÿ et de la gymnastique suédoise au sein de l'École normale de Joinville." },
+            { id: 40, type: "text", sortYear: 1925, name: "Méthode Française (1925)", years: "1925", era: "1918-1945", rarity: "rare", courant: "Doctrine Officielle Éclectique", work: "Règlement général d'éducation physique — Méthode Française", motif: "decree", c1: "#2563eb", c2: "#93c5fd", inst: 91, ped: 80, sci: 82, quote: "Une synthèse raisonnée adaptée aux âges, aux sexes et aux tempéraments.", contribution: "Doctrine officielle de l'entre-deux-guerres unifiant gymnastique suédoise, méthode naturelle et initiation sportive." },
+            { id: 41, type: "text", sortYear: 1940, name: "Charte des Sports (1940)", years: "20 décembre 1940", era: "1918-1945", rarity: "common", courant: "Encadrement Étatique & EGS", work: "Loi relative à l'organisation sportive et à l'EGS", motif: "decree", c1: "#52525b", c2: "#d4d4d8", inst: 84, ped: 58, sci: 50, quote: "Réorganiser le mouvement sportif et placer l'éducation générale au cœur de la jeunesse.", contribution: "Texte majeur de l'État français (Vichy) structurant les fédérations sportives et l'Éducation Générale et Sportive." },
+            { id: 42, type: "text", sortYear: 1959, name: "Circulaire du 20 juin 1959", years: "20 juin 1959", era: "1945-1981", rarity: "uncommon", courant: "Compromis Éclectique & Plein Air", work: "Instructions Officielles de 1959", motif: "decree", c1: "#10b981", c2: "#d1fae5", inst: 86, ped: 82, sci: 76, quote: "Classer les élèves selon leurs aptitudes physiologiques en groupes homogènes.", contribution: "Dernier grand texte d'inspiration médicale et éclectique (leçons en 3 parties et groupes physiologiques) avant le virage sportif." },
+            { id: 43, type: "text", sortYear: 1967, name: "Instructions Officielles de 1967", years: "19 octobre 1967", era: "1945-1981", rarity: "epic", courant: "Sportivisation Officielle de l'EPS", work: "Circulaire du 19 octobre 1967", motif: "decree", c1: "#9333ea", c2: "#f3e8ff", inst: 96, ped: 90, sci: 80, quote: "Les activités physiques et sportives constituent le support privilégié de l'éducation physique.", contribution: "Rupture historique : le sport devient le moyen central de l'EPS scolaire, structuré autour de la maîtrise du milieu, de soi et d'autrui." },
+            { id: 44, type: "text", sortYear: 1975, name: "Loi Mazeaud (1975)", years: "29 octobre 1975", era: "1945-1981", rarity: "rare", courant: "Service Public du Sport & EPS", work: "Loi relative au développement de l'EP et du sport", motif: "decree", c1: "#3b82f6", c2: "#dbeafe", inst: 92, ped: 78, sci: 72, quote: "Le développement de la pratique des activités physiques et sportives est d'intérêt général.", contribution: "Réaffirme le rôle de l'EPS dans l'enseignement (bien que encore rattachée au secrétariat aux Sports) et crée l'INSEP." },
+            { id: 45, type: "text", sortYear: 1981, name: "Décret du 28 mai 1981", years: "28 mai 1981", era: "1981-2026", rarity: "epic", courant: "Rattachement à l'Éducation Nationale", work: "Décret portant transfert des attributions de l'EPS au MEN", motif: "decree", c1: "#a855f7", c2: "#fae8ff", inst: 99, ped: 88, sci: 80, quote: "L'éducation physique et sportive relève désormais du ministère de l'Éducation Nationale.", contribution: "Date charnière : l'EPS quitte Jeunesse et Sports pour rejoindre l'Éducation Nationale, acquérant une pleine légitimité scolaire." },
+            { id: 46, type: "text", sortYear: 1985, name: "Instructions Officielles de 1985", years: "14 novembre 1985", era: "1981-2026", rarity: "rare", courant: "Reconnaissance Disciplinaire & Didactique", work: "Arrêté du 14 novembre 1985 (Collèges)", motif: "decree", c1: "#1d4ed8", c2: "#93c5fd", inst: 94, ped: 92, sci: 88, quote: "L'EPS vise le développement des capacités motrices, l'accès aux pratiques culturelles et la gestion de sa vie physique.", contribution: "Premiers grands textes après le retour au MEN : l'EPS définit ses 3 finalités propres et son autonomie éducative." },
+            { id: 47, type: "text", sortYear: 2008, name: "Programmes Collège (2008)", years: "28 août 2008", era: "1981-2026", rarity: "uncommon", courant: "Compétences Propres & Méthodologiques", work: "Programmes d'enseignement d'EPS pour le collège", motif: "decree", c1: "#047857", c2: "#6ee7b7", inst: 88, ped: 90, sci: 84, quote: "Former un citoyen cultivé, lucide, autonome, physiquement et socialement éduqué.", contribution: "Structuration en 4 Compétences Propres (CP1 à CP4) et Compétences Méthodologiques et Sociales (CMS)." },
+            { id: 48, type: "text", sortYear: 2015, name: "Programmes & Socle (2015–2019)", years: "2015 – 2019", era: "1981-2026", rarity: "uncommon", courant: "Champs d'Apprentissage (CA1 à CA5)", work: "Programmes d'EPS du Collège (2015) et du Lycée (2019)", motif: "decree", c1: "#059669", c2: "#a7f3d0", inst: 90, ped: 92, sci: 86, quote: "Développer sa motricité pour construire un citoyen épanoui et actif tout au long de sa vie.", contribution: "Organisation contemporaine autour de 5 Champs d'Apprentissage et d'Attendus de Fin de Cycle / Lycée." }
         ];
 
         /* ==========================================================================
            3. QUÊTES & SUCCÈS DU PANTHÉON
            ========================================================================== */
         const QUESTS_DB = [
-            {
-                id: "medecins_1880",
-                title: "Les 3 Médicaux de 1880",
-                desc: "Débloquez Fernand Lagrange, Philippe Tissié et Georges Demenÿ.",
-                cardIds: [14, 23, 30],
-                rewardCredits: 300,
-                rewardPacks: 1
-            },
-            {
-                id: "virage_1981",
-                title: "Le Virage de 1981",
-                desc: "Débloquez Alain Savary, le Décret du 28 mai 1981 et Alain Hébrard.",
-                cardIds: [33, 45, 29],
-                rewardCredits: 350,
-                rewardPacks: 1
-            },
-            {
-                id: "pionnieres_eps",
-                title: "Les Pionnières de l'EPS",
-                desc: "Débloquez Irène Popard, Marie-Thérèse Eyquem, Jacqueline Marsenach et Annick Davisse.",
-                cardIds: [15, 18, 28, 22],
-                rewardCredits: 400,
-                rewardPacks: 1
-            },
-            {
-                id: "sports_co",
-                title: "Révolution des Sports Collectifs",
-                desc: "Débloquez Maurice Baquet, Robert Mérand, René Deleplace et Claude Bayer.",
-                cardIds: [26, 27, 8, 9],
-                rewardCredits: 300,
-                rewardPacks: 1
-            },
-            {
-                id: "textes_fondateurs",
-                title: "Législateurs de la République",
-                desc: "Débloquez la Loi George (1880), la Méthode Française (1925), les IO de 1967 et les IO de 1985.",
-                cardIds: [37, 40, 43, 46],
-                rewardCredits: 400,
-                rewardPacks: 1
-            },
-            {
-                id: "trinite_legendaire",
-                title: "La Trinité Légendaire",
-                desc: "Réunissez les 3 figures légendaires : Pierre de Coubertin, Georges Hébert et Pierre Parlebas.",
-                cardIds: [34, 35, 36],
-                rewardCredits: 1000,
-                rewardPacks: 2
-            }
+            { id: "medecins_1880", title: "Les 3 Médicaux de 1880", desc: "Débloquez Fernand Lagrange, Philippe Tissié et Georges Demenÿ.", cardIds: [14, 23, 30], rewardCredits: 300, rewardPacks: 1 },
+            { id: "virage_1981", title: "Le Virage de 1981", desc: "Débloquez Alain Savary, le Décret du 28 mai 1981 et Alain Hébrard.", cardIds: [33, 45, 29], rewardCredits: 350, rewardPacks: 1 },
+            { id: "pionnieres_eps", title: "Les Pionnières de l'EPS", desc: "Débloquez Irène Popard, Marie-Thérèse Eyquem, Jacqueline Marsenach et Annick Davisse.", cardIds: [15, 18, 28, 22], rewardCredits: 400, rewardPacks: 1 },
+            { id: "sports_co", title: "Révolution des Sports Collectifs", desc: "Débloquez Maurice Baquet, Robert Mérand, René Deleplace et Claude Bayer.", cardIds: [26, 27, 8, 9], rewardCredits: 300, rewardPacks: 1 },
+            { id: "textes_fondateurs", title: "Législateurs de la République", desc: "Débloquez la Loi George (1880), la Méthode Française (1925), les IO de 1967 et les IO de 1985.", cardIds: [37, 40, 43, 46], rewardCredits: 400, rewardPacks: 1 },
+            { id: "trinite_legendaire", title: "La Trinité Légendaire", desc: "Réunissez les 3 figures légendaires : Pierre de Coubertin, Georges Hébert et Pierre Parlebas.", cardIds: [34, 35, 36], rewardCredits: 1000, rewardPacks: 2 }
         ];
 
         /* ==========================================================================
-           4. ÉTAT DU JEU & SAUVEGARDE LOCALE / EXPORT JSON
+           4. ÉTAT DU JEU & SAUVEGARDE LOCALE + CLOUD
            ========================================================================== */
         let gameState = {
             credits: 600,
             freePacks: 1,
-            collection: {},      // { cardId: count }
-            foilCollection: {},  // { cardId: count }
-            claimedQuests: [],   // [ questId ]
+            collection: {},
+            foilCollection: {},
+            claimedQuests: [],
             stats: {
                 boostersOpened: 0,
                 totalCards: 0,
                 duelsWon: 0,
+                quizBest: 0,
                 byRarity: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0 }
             },
             soundEnabled: true
@@ -1456,7 +1565,7 @@
                     };
                 }
             } catch (e) {
-                console.warn("Erreur lecture sauvegarde :", e);
+                console.warn("Erreur lecture sauvegarde locale :", e);
             }
             updateUI();
         }
@@ -1464,9 +1573,8 @@
         function saveGame() {
             try {
                 localStorage.setItem('chrono_eps_tcg_integrale_v2', JSON.stringify(gameState));
-            } catch (e) {
-                console.warn("Erreur sauvegarde :", e);
-            }
+            } catch (e) {}
+            scheduleCloudSync();
         }
 
         function exportSaveJSON() {
@@ -1703,12 +1811,11 @@
             for (let i = 0; i < 5; i++) {
                 const rarity = rollRarity();
                 let pool = eligibleCards.filter(c => c.rarity === rarity);
-                // Fallback si une époque spécifique n'a pas de carte d'une rareté précise
                 if (pool.length === 0) {
                     pool = CARDS_DB.filter(c => c.rarity === rarity);
                 }
                 const chosenCard = pool[Math.floor(Math.random() * pool.length)];
-                const isFoil = Math.random() < 0.05; // 5% de chance Édition Critique (Foil)
+                const isFoil = Math.random() < 0.05;
                 const isNew = !gameState.collection[chosenCard.id];
 
                 gameState.collection[chosenCard.id] = (gameState.collection[chosenCard.id] || 0) + 1;
@@ -1875,7 +1982,6 @@
                 <div class="card-container relative w-full h-full bg-[#111622] rounded-xl rarity-${card.rarity} ${isFoil ? 'foil-edition' : ''} ${isLegendary ? 'legendary-sweep' : ''} flex flex-col justify-between overflow-hidden text-left">
                     ${isHolo ? '<div class="holo-prism"></div><div class="holo-overlay"></div>' : ''}
                     
-                    <!-- En-tête -->
                     <div class="px-2.5 pt-2 pb-1.5 bg-slate-950/90 border-b border-white/10 z-10">
                         <div class="flex items-center justify-between gap-1">
                             <span class="text-[10px] font-bold text-slate-400">${typeIcon} #${String(card.id).padStart(2, '0')}</span>
@@ -1886,7 +1992,6 @@
                         </h4>
                     </div>
 
-                    <!-- Illustration SVG -->
                     <div class="relative h-28 sm:h-32 w-full overflow-hidden shrink-0 border-b border-white/10">
                         ${generateHistoricalSVG(card.id, card.motif, card.c1, card.c2)}
                         
@@ -1909,7 +2014,6 @@
                         ` : ''}
                     </div>
 
-                    <!-- Corps : Courant, Œuvre & Citation -->
                     <div class="px-2.5 py-2 flex-grow flex flex-col justify-between bg-gradient-to-b from-[#131927] to-[#0c1018] z-10">
                         <div>
                             <div class="text-[10px] font-bold uppercase tracking-wide ${rarityInfo.textClass} truncate" title="${card.courant}">
@@ -1923,7 +2027,6 @@
                             </p>
                         </div>
 
-                        <!-- Pied de carte : Rareté & 3 Stats -->
                         <div class="pt-1.5 mt-1 border-t border-slate-800/90 flex flex-col gap-1">
                             <div class="flex items-center justify-between">
                                 <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${rarityInfo.badgeBg}">
@@ -2223,7 +2326,6 @@
                     .slice(0, 3);
 
                 if (mode === 0) {
-                    // Identifier à partir de la citation
                     const options = [target, ...distractors].sort(() => Math.random() - 0.5);
                     return {
                         tag: "Identification par Citation",
@@ -2233,7 +2335,6 @@
                         explanation: `${target.name} (${target.years}) — ${target.courant}.`
                     };
                 } else if (mode === 1) {
-                    // Identifier à partir de l'œuvre ou du courant
                     const options = [target, ...distractors].sort(() => Math.random() - 0.5);
                     return {
                         tag: "Œuvre & Courant Historique",
@@ -2243,13 +2344,7 @@
                         explanation: `${target.name} (${target.years}) : ${target.contribution}`
                     };
                 } else {
-                    // Identifier la période historique
-                    const eras = [
-                        "1880-1918",
-                        "1918-1945",
-                        "1945-1981",
-                        "1981-2026"
-                    ];
+                    const eras = ["1880-1918", "1918-1945", "1945-1981", "1981-2026"];
                     const eraLabels = {
                         "1880-1918": "1880 – 1918 (Gymnastique & Hygiène)",
                         "1918-1945": "1918 – 1945 (Méthodes & Front Populaire)",
@@ -2350,6 +2445,10 @@
                 document.getElementById('quiz-question-screen').classList.add('hidden');
                 document.getElementById('quiz-result-screen').classList.remove('hidden');
 
+                if (quizScore > (gameState.stats.quizBest || 0)) {
+                    gameState.stats.quizBest = quizScore;
+                }
+
                 const titleEl = document.getElementById('quiz-result-title');
                 const sumEl = document.getElementById('quiz-result-summary');
                 const iconEl = document.getElementById('quiz-result-icon');
@@ -2370,7 +2469,6 @@
             }
         }
 
-        // Flashcards Actives
         function initFlashcards() {
             const ownedIds = Object.keys(gameState.collection).filter(id => gameState.collection[id] > 0).map(Number);
             flashcardList = ownedIds.length > 0
@@ -2445,7 +2543,6 @@
             { era: "1981-2026", label: "Manche 4 : 1981–Aujourd'hui", stat: "ped", statLabel: "Didactique & Conduites Motrices (📚)" }
         ];
 
-        // Rivalités historiques et synergies de courant
         const RIVALRIES = [
             { a: 35, b: 34, winner: 35, bonus: 18, msg: "⚡ Rivalité Historique : Georges Hébert critique le sport de compétition de Coubertin au nom de la Méthode Naturelle (+18) !" },
             { a: 24, b: 34, winner: 24, bonus: 16, msg: "⚡ Rivalité Historique : Paschal Grousset oppose les jeux scolaires français à l'élitisme olympique de Coubertin (+16) !" },
@@ -2454,11 +2551,7 @@
         ];
 
         const SYNERGY_PAIRS = [
-            [36, 27], // Parlebas + Mérand
-            [30, 23], // Demenÿ + Tissié
-            [33, 45], // Savary + Décret 1981
-            [29, 28], // Hébrard + Marsenach
-            [8, 9]    // Deleplace + Bayer
+            [36, 27], [30, 23], [33, 45], [29, 28], [8, 9]
         ];
 
         let duelState = {
@@ -2502,7 +2595,6 @@
             document.getElementById('duel-player-score').textContent = duelState.playerScore;
             document.getElementById('duel-ai-score').textContent = duelState.aiScore;
 
-            // Barre des 4 manches
             const roundsBar = document.getElementById('duel-rounds-bar');
             roundsBar.innerHTML = '';
             DUEL_ROUNDS.forEach((r, idx) => {
@@ -2537,7 +2629,6 @@
                 document.getElementById('duel-next-round-btn').classList.add('hidden');
             }
 
-            // Rendu de la main du joueur
             const handGrid = document.getElementById('duel-hand-grid');
             handGrid.innerHTML = '';
             duelState.playerHand.forEach((card, idx) => {
@@ -2557,12 +2648,10 @@
             const playerCard = duelState.playerHand.splice(handIndex, 1)[0];
             const aiCard = duelState.aiHand.splice(Math.floor(Math.random() * duelState.aiHand.length), 1)[0];
 
-            // Calcul des points
             let pPts = playerCard[curRound.stat];
             let aPts = aiCard[curRound.stat];
             let logs = [];
 
-            // Bonus d'époque (+15)
             if (playerCard.era === curRound.era) {
                 pPts += 15;
                 logs.push(`✅ Votre carte est ancrée dans l'époque ${curRound.era} (+15).`);
@@ -2572,7 +2661,6 @@
                 logs.push(`🏛️ L'Académie joue une archive de l'époque ${curRound.era} (+15).`);
             }
 
-            // Synergie avec une carte précédemment jouée (+12)
             const hasSynergy = duelState.playedPlayerHistory.some(prevId =>
                 SYNERGY_PAIRS.some(pair => (pair[0] === prevId && pair[1] === playerCard.id) || (pair[1] === prevId && pair[0] === playerCard.id))
             );
@@ -2581,7 +2669,6 @@
                 logs.push(`🔗 Synergie de courant activée avec votre manche précédente (+12) !`);
             }
 
-            // Rivalité historique directe
             const rivalry = RIVALRIES.find(r => (r.a === playerCard.id && r.b === aiCard.id) || (r.b === playerCard.id && r.a === aiCard.id));
             if (rivalry) {
                 if (rivalry.winner === playerCard.id) pPts += rivalry.bonus;
@@ -2593,7 +2680,6 @@
             duelState.playerScore += pPts;
             duelState.aiScore += aPts;
 
-            // Affichage des cartes confrontées
             const pSlot = document.getElementById('duel-player-slot');
             pSlot.className = "w-48 h-64";
             pSlot.innerHTML = buildCardHTML(playerCard);
@@ -2700,7 +2786,7 @@
         }
 
         /* ==========================================================================
-           14. ONGLET 6 : QUÊTES DU PANTHÉON & STATISTIQUES
+           14. ONGLET 7 : QUÊTES DU PANTHÉON & STATISTIQUES
            ========================================================================== */
         function checkQuestsProgress(notify = false) {
             QUESTS_DB.forEach(q => {
@@ -2731,7 +2817,6 @@
         }
 
         function renderStatsAndQuests() {
-            // Rendu des Quêtes
             const qGrid = document.getElementById('quests-grid');
             qGrid.innerHTML = '';
 
@@ -2763,7 +2848,6 @@
                 `;
             });
 
-            // Rendu des Statistiques
             document.getElementById('stat-boosters').textContent = gameState.stats.boostersOpened;
             document.getElementById('stat-total-cards').textContent = gameState.stats.totalCards;
             document.getElementById('stat-duels-won').textContent = gameState.stats.duelsWon || 0;
@@ -2798,9 +2882,10 @@
            15. NAVIGATION & UTILITAIRES GÉNÉRAUX
            ========================================================================== */
         function switchTab(tabName) {
-            ['booster', 'collection', 'quiz', 'duel', 'timeline', 'stats'].forEach(t => {
+            ['booster', 'collection', 'quiz', 'duel', 'timeline', 'leaderboard', 'stats'].forEach(t => {
                 const view = document.getElementById(`view-${t}`);
                 const btn = document.getElementById(`tab-${t}`);
+                if (!view || !btn) return;
                 if (t === tabName) {
                     view.classList.remove('hidden');
                     view.classList.add('flex');
@@ -2817,6 +2902,7 @@
             if (tabName === 'collection') renderCollection();
             if (tabName === 'duel' && duelState.playerHand.length === 0 && duelState.round === 0) startNewDuel();
             if (tabName === 'timeline') renderTimeline();
+            if (tabName === 'leaderboard') fetchLeaderboard();
             if (tabName === 'stats') renderStatsAndQuests();
         }
 
@@ -2898,8 +2984,9 @@
             }, 3500);
         }
 
-        window.onload = () => {
+        window.onload = async () => {
             loadGame();
+            await initAuthSession();
         };
     </script>
 </body>
