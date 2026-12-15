@@ -36,12 +36,13 @@
             position: relative;
             width: 100%;
             height: 100%;
-            transition: transform 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
             transform-style: preserve-3d;
         }
         .card-flipped .card-inner { transform: rotateY(180deg); }
         .card-front, .card-back {
             position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             -webkit-backface-visibility: hidden;
@@ -49,22 +50,20 @@
             border-radius: 0.85rem;
             overflow: hidden;
         }
-        /* Gestion stricte des pointer-events pour éviter tout blocage du clic 3D */
+        /* Gestion stricte des faces 3D sans zoom ni modale pendant l'ouverture */
         .card-back {
+            transform: rotateY(0deg);
             z-index: 2;
-            pointer-events: auto;
         }
         .card-front {
             transform: rotateY(180deg);
             z-index: 1;
-            pointer-events: none;
-        }
-        .card-flipped .card-back {
-            pointer-events: none;
         }
         .card-flipped .card-front {
             z-index: 3;
-            pointer-events: auto;
+        }
+        .card-flipped .card-back {
+            z-index: 1;
         }
 
         /* Bordures par rareté */
@@ -90,31 +89,33 @@
             box-shadow: 0 0 45px rgba(236,72,153,0.9), 0 0 25px rgba(56,189,248,0.8);
         }
 
-        /* Auras au 1er clic (Épique, Légendaire, Mythique, Secret) */
-        @keyframes auraPulse {
-            0%, 100% { transform: scale(1.02) rotate(0deg); }
-            25% { transform: scale(1.035) rotate(-0.8deg); }
-            75% { transform: scale(1.035) rotate(0.8deg); }
+        /* Auras et vibration sur place au 1er clic (Épique, Légendaire, Mythique, Secret) sans agrandissement */
+        @keyframes auraVibrate {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            20% { transform: translateX(-2px) rotate(-0.7deg); }
+            40% { transform: translateX(2px) rotate(0.7deg); }
+            60% { transform: translateX(-1.5px) rotate(-0.4deg); }
+            80% { transform: translateX(1.5px) rotate(0.4deg); }
         }
         .back-aura-epic {
             border: 3px solid #a855f7 !important;
             box-shadow: 0 0 32px rgba(168,85,247,0.95), inset 0 0 18px rgba(168,85,247,0.6) !important;
-            animation: auraPulse 1s ease-in-out infinite;
+            animation: auraVibrate 0.55s ease-in-out infinite;
         }
         .back-aura-legendary {
             border: 3px solid #fbbf24 !important;
             box-shadow: 0 0 38px rgba(245,158,11,0.98), inset 0 0 20px rgba(251,191,36,0.65) !important;
-            animation: auraPulse 0.9s ease-in-out infinite;
+            animation: auraVibrate 0.5s ease-in-out infinite;
         }
         .back-aura-mythic {
             border: 3px solid #f43f5e !important;
             box-shadow: 0 0 44px rgba(244,63,94,1), 0 0 22px rgba(251,191,36,0.9), inset 0 0 22px rgba(244,63,94,0.7) !important;
-            animation: auraPulse 0.8s ease-in-out infinite;
+            animation: auraVibrate 0.45s ease-in-out infinite;
         }
         .back-aura-secret {
             border: 3px solid #f472b6 !important;
             box-shadow: 0 0 48px rgba(236,72,153,1), 0 0 30px rgba(56,189,248,0.95), 0 0 18px rgba(250,204,21,0.95) !important;
-            animation: auraPulse 0.7s ease-in-out infinite;
+            animation: auraVibrate 0.4s ease-in-out infinite;
         }
 
         @keyframes chromaticShift {
@@ -2105,7 +2106,7 @@
                 item.isNewVariant = wasFoilUnowned || wasArchiveUnowned;
             });
 
-            // Sauvegarde locale immédiate pour éviter toute perte, mais score UI et synchro Cloud gelés jusqu'à révélation complète
+            // Sauvegarde locale immédiate pour éviter toute perte, mais score UI, packsOpened affiché et synchro Cloud gelés jusqu'à révélation complète
             try { localStorage.setItem('chrono_eps_ecrit1_180_v2', JSON.stringify(gameState)); } catch (e) {}
             updateUI();
 
@@ -2214,10 +2215,8 @@
         }
 
         function handlePackCardClick(index) {
+            // Une carte déjà retournée reste à sa taille normale dans la grille (aucun zoom ni modale)
             if (revealedIndices.has(index)) {
-                const c = currentPack[index];
-                if (c.id === 0) openSecretModal();
-                else openCardModal(c.id);
                 return;
             }
 
@@ -2236,10 +2235,10 @@
             const card = currentPack[index];
             const rarityInfo = RARITIES[card.rarity];
             const wrapperEl = document.getElementById(`pack-card-wrapper-${index}`);
-            const innerEl = document.getElementById(`pack-card-inner-${index}`);
 
-            if (innerEl) {
-                innerEl.classList.add('card-flipped');
+            if (wrapperEl) {
+                wrapperEl.classList.add('card-flipped');
+                wrapperEl.classList.remove('cursor-pointer');
             }
 
             const rect = wrapperEl ? wrapperEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
@@ -3080,18 +3079,13 @@
             const creditsEl = document.getElementById('credits-display');
             if (creditsEl) creditsEl.textContent = formatNumberFR(gameState.credits);
 
-            const totalPacks = resolvePacksOpened(gameState);
-            const headerPacks = document.getElementById('header-packs-opened');
-            const kpiPacks = document.getElementById('kpi-packs-opened');
-            if (headerPacks) headerPacks.textContent = formatNumberFR(totalPacks);
-            if (kpiPacks) kpiPacks.textContent = formatNumberFR(totalPacks);
-
-            const ownedIds = Object.keys(gameState.collection).filter(id => Number(id) > 0 && gameState.collection[id] > 0);
-            const uniqueCount = ownedIds.length;
-            const foilUnique = Object.keys(gameState.foilCollection || {}).filter(id => Number(id) > 0 && gameState.foilCollection[id] > 0).length;
-            const archiveUnique = Object.keys(gameState.archiveCollection || {}).filter(id => Number(id) > 0 && gameState.archiveCollection[id] > 0).length;
-
             if (!isPackRevealPending) {
+                const totalPacks = resolvePacksOpened(gameState);
+                const headerPacks = document.getElementById('header-packs-opened');
+                const kpiPacks = document.getElementById('kpi-packs-opened');
+                if (headerPacks) headerPacks.textContent = formatNumberFR(totalPacks);
+                if (kpiPacks) kpiPacks.textContent = formatNumberFR(totalPacks);
+
                 const score = computeCollectionScoreFromSave(gameState);
                 const formattedScore = `${formatNumberFR(score)} pts`;
                 const headerScore = document.getElementById('header-collection-score');
@@ -3099,6 +3093,11 @@
                 if (headerScore) headerScore.textContent = formattedScore;
                 if (kpiScore) kpiScore.textContent = formattedScore;
             }
+
+            const ownedIds = Object.keys(gameState.collection).filter(id => Number(id) > 0 && gameState.collection[id] > 0);
+            const uniqueCount = ownedIds.length;
+            const foilUnique = Object.keys(gameState.foilCollection || {}).filter(id => Number(id) > 0 && gameState.foilCollection[id] > 0).length;
+            const archiveUnique = Object.keys(gameState.archiveCollection || {}).filter(id => Number(id) > 0 && gameState.archiveCollection[id] > 0).length;
 
             const navCount = document.getElementById('nav-collection-count');
             const progText = document.getElementById('collection-progress-text');
