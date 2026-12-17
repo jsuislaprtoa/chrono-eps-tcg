@@ -1462,23 +1462,6 @@
             }
         };
 
-        const SECRET_CAPEPS_E2_CARD = {
-            id: 'e2_000',
-            ext: 'E2_ALL',
-            sortYear: 2026,
-            name: "CAPEPS Écrit 2 — Maître Didacticien",
-            years: "1 / 20 000 • Hors-Série E2",
-            rarity: "secret",
-            courant: "Excellence Didactique & Pédagogique",
-            work: "Épreuve d'Écrit 2 — Conception & Analyse de l'Intervention en EPS",
-            motif: "harmony",
-            c1: "#10b981",
-            c2: "#2563eb",
-            ped: 100, inst: 100, sci: 100,
-            quote: "Faire réussir tous les élèves en articulant épistémologie de l'APSA, psychologie de l'adolescent et intervention ajustée.",
-            contribution: "La carte la plus rare du Mode E2 (1 chance sur 20 000). Débloque définitivement l'aura chromatique dans le Classement Général."
-        };
-
         function generateHistoricalSVG(id, motif, c1, c2) {
             const motifs = {
                 gym: `<line x1="20" y1="26" x2="80" y2="26" stroke="${c2}" stroke-width="3" stroke-linecap="round"/><line x1="35" y1="26" x2="35" y2="48" stroke="${c1}" stroke-width="2.5"/><line x1="65" y1="26" x2="65" y2="48" stroke="${c1}" stroke-width="2.5"/><circle cx="35" cy="54" r="6" fill="none" stroke="${c2}" stroke-width="2.5"/><circle cx="65" cy="54" r="6" fill="none" stroke="${c2}" stroke-width="2.5"/><path d="M25 78 Q50 65 75 78" stroke="${c1}" stroke-width="2" fill="none"/>`,
@@ -1778,7 +1761,7 @@
                     toggleBtn.innerHTML = '☀️ E2';
                     toggleBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-all shadow-md bg-white border-emerald-500 text-emerald-700 hover:scale-105 whitespace-nowrap';
                 }
-                if (subtitle) subtitle.textContent = "Édition Écrit 2 • Didactique, Pédagogie & 9 APSA + Secret #e2_000 • Saison 2";
+                if (subtitle) subtitle.textContent = "Édition Écrit 2 • Didactique, Pédagogie & 9 APSA + Secret #000 • Saison 2";
                 if (shopTitle) shopTitle.textContent = "Boutique & Boosters — Écrit 2 (Didactique, Pédagogie & APSA)";
                 if (e1Grid) { e1Grid.classList.add('hidden'); e1Grid.classList.remove('grid'); }
                 if (e2Grid) { e2Grid.classList.remove('hidden'); e2Grid.classList.add('grid'); }
@@ -2535,11 +2518,8 @@
         }
 
         function drawOneCardFromExtension(extId, isElite = false, isGodPack = false) {
-            const isE2 = String(extId).startsWith('E2_');
             if (Math.random() < 0.00005) {
-                return isE2
-                    ? { ...SECRET_CAPEPS_E2_CARD, ext: extId, variant: 'normal' }
-                    : { ...SECRET_CAPEPS_CARD, ext: extId, variant: 'normal' };
+                return { ...SECRET_CAPEPS_CARD, ext: extId, variant: 'normal' };
             }
             const extPool = ALL_CARDS_DB.filter(c => c.ext === extId);
             const targetRarity = isGodPack
@@ -3239,7 +3219,7 @@
 
         function openCardModal(cardId, options = {}) {
             const { initialView = 'revision', variant = null } = options;
-            if (cardId === 0 || cardId === 'e2_000') { openSecretModal({ initialView }); return; }
+            if (cardId === 0) { openSecretModal({ initialView }); return; }
             currentModalCardId = cardId;
             const card = ALL_CARDS_DB.find(c => String(c.id) === String(cardId));
             if (!card) return;
