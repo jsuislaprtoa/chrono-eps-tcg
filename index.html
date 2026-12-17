@@ -473,6 +473,35 @@
             left: 160%;
             transition: left 0.85s ease-in-out, opacity 0.2s ease;
         }
+        /* 5. Correctifs de contraste Mode Jour (E2) dans le Panthéon */
+        body.mode-e2 #view-collection .pext-btn .bg-slate-950,
+        body.mode-e2 #view-collection .pext-btn .bg-slate-950 span {
+            background-color: #0f172a !important;
+            color: #f8fafc !important;
+        }
+        body.mode-e2 #btn-sell-dupes,
+        body.mode-e2 #btn-recycle-duplicates,
+        body.mode-e2 button[onclick*="recycleDuplicates"],
+        body.mode-e2 button[onclick*="sellAllDuplicates"] {
+            background-color: #d1fae5 !important;
+            border-color: #059669 !important;
+            color: #065f46 !important;
+        }
+        body.mode-e2 #btn-sell-dupes #dupes-value-badge,
+        body.mode-e2 #btn-recycle-duplicates span {
+            background-color: #a7f3d0 !important;
+            color: #064e3b !important;
+        }
+        body.mode-e2 #view-collection .text-emerald-300,
+        body.mode-e2 #view-collection .text-emerald-400 {
+            color: #047857 !important;
+        }
+        body.mode-e2 #view-collection .text-sky-300,
+        body.mode-e2 #view-collection .text-sky-400,
+        body.mode-e2 #view-collection .text-cyan-300,
+        body.mode-e2 #view-collection .text-cyan-400 {
+            color: #0369a1 !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
