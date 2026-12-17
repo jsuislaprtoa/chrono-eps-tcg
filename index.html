@@ -889,116 +889,116 @@
                         <span id="duel-deck-source" class="text-[11px] text-slate-500"></span>
                     </div>
                     <div id="duel-hand-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 justify-items-center"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ======================================================================
-             ONGLET 6 : CLASSEMENT GÉNÉRAL TEMPS RÉEL
-             ====================================================================== -->
-        <section id="view-leaderboard" class="hidden flex-col gap-5 max-w-6xl mx-auto w-full">
-            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">🌍 Classement Général & Podium</h2>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 animate-pulse">● Live</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Classement en temps réel : Score de Collection exponentiel, Packs ouverts, Cartes uniques (/180) et Cote ELO.</p>
-                    <div id="leaderboard-gap-badge" class="hidden mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border"></div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <select id="leaderboard-sort" onchange="renderLeaderboardFromCache()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-500">
-                        <option value="score">Trier par : 🏅 Score de Collection</option>
-                        <option value="packs">Trier par : 📦 Packs ouverts</option>
-                        <option value="cards">Trier par : 🏛️ Cartes (/180)</option>
-                        <option value="mythics">Trier par : 🔥 Mythiques</option>
-                        <option value="elo">Trier par : ⚔️ Cote ELO</option>
-                        <option value="sudden">Trier par : 💀 Mort Subite</option>
-                    </select>
-                    <button onclick="fetchLeaderboard()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">🔄 Actualiser</button>
-                </div>
-            </div>
-
-            <!-- [7] Fil d'actualité en direct : Live Pulls -->
-            <div id="live-pulls-banner" class="hidden bg-slate-950/90 border border-amber-500/35 rounded-2xl px-4 py-2.5 overflow-hidden flex items-center gap-3 shadow-lg">
-                <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span> Live Pulls
-                </span>
-                <div class="overflow-hidden flex-grow">
-                    <div id="live-pulls-track" class="live-pulls-track text-xs text-slate-200 gap-6 items-center"></div>
-                </div>
-            </div>
-
-            <div id="leaderboard-guest-banner" class="hidden bg-indigo-950/60 border border-indigo-500/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <p class="text-xs sm:text-sm text-indigo-200">👤 Vous êtes en <strong>Mode Invité</strong>. Créez un compte pour apparaître sur le podium et synchroniser vos packs ouverts !</p>
-                <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shrink-0 transition">Créer mon compte</button>
-            </div>
-
-            <div id="leaderboard-podium" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end"></div>
-
-            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-950 border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
-                                <th class="py-3.5 px-4">Rang</th>
-                                <th class="py-3.5 px-4">Collectionneur</th>
-                                <th class="py-3.5 px-4 text-center">🏅 Score Collection</th>
-                                <th class="py-3.5 px-4 text-center">📦 Packs ouverts</th>
-                                <th class="py-3.5 px-4 text-center">🏛️ Cartes (/180)</th>
-                                <th class="py-3.5 px-4 text-center">🔥 Mythiques</th>
-                                <th class="py-3.5 px-4 text-center">⚔️ Cote ELO</th>
-                                <th class="py-3.5 px-4 text-center">💀 Mort Subite</th>
-                                <th class="py-3.5 px-4 text-right">Défi PvP</th>
-                            </tr>
-                        </thead>
-                        <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm">
-                            <tr><td colspan="9" class="py-8 text-center text-slate-400">Chargement du classement...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- MODALE D'INSPECTION HISTORIQUE -->
+    <!-- MODALE D'INSPECTION HISTORIQUE & FICHE DE RÉVISION -->
     <div id="card-modal" onclick="closeModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div onclick="event.stopPropagation()" class="bg-[#121724] border border-slate-700 rounded-3xl max-w-2xl w-full p-5 sm:p-7 flex flex-col md:flex-row items-center gap-6 shadow-2xl relative my-auto">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold transition">✕</button>
-            <div id="modal-card-preview" class="w-64 sm:w-72 h-[420px] shrink-0"></div>
-            <div class="flex flex-col justify-between text-left w-full space-y-3.5">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span id="modal-ext-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"></span>
-                        <span id="modal-years-badge" class="text-xs text-slate-400 font-semibold"></span>
-                    </div>
-                    <h3 id="modal-card-title" class="font-display text-xl sm:text-2xl font-bold text-white"></h3>
-                    <p id="modal-card-courant" class="text-xs sm:text-sm font-semibold text-amber-400 mt-0.5"></p>
-                    <p id="modal-card-work" class="text-xs text-slate-400 italic mt-0.5"></p>
+        <div onclick="event.stopPropagation()" class="bg-[#121724] border border-slate-700 rounded-3xl max-w-3xl w-full p-5 sm:p-7 flex flex-col gap-5 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold transition z-10">✕</button>
+
+            <!-- Toggle / Onglets Vue Carte vs Fiche de Révision -->
+            <div class="flex items-center justify-center sm:justify-start pr-10">
+                <div class="inline-flex bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+                    <button id="modal-tab-card" onclick="switchModalView('card')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition">
+                        🃏 Vue Carte (Zoom)
+                    </button>
+                    <button id="modal-tab-revision" onclick="switchModalView('revision')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold text-slate-400 hover:text-white transition">
+                        📖 Fiche de Révision
+                    </button>
                 </div>
-                <blockquote id="modal-card-quote" class="font-serif-quote italic text-xs sm:text-sm text-slate-200 bg-slate-950/80 border-l-4 border-amber-500 p-3 rounded-r-xl"></blockquote>
-                <div>
-                    <h4 class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1">Explication Historique & Enjeu Écrit 1</h4>
-                    <p id="modal-card-contribution" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <!-- VUE 1 : CARTE (ZOOM & INFOS RAPIDES) -->
+            <div id="modal-view-card" class="flex flex-col md:flex-row items-center gap-6">
+                <div id="modal-card-preview" class="w-64 sm:w-72 h-[420px] shrink-0"></div>
+                <div class="flex flex-col justify-between text-left w-full space-y-3.5">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span id="modal-ext-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"></span>
+                            <span id="modal-years-badge" class="text-xs text-slate-400 font-semibold"></span>
+                        </div>
+                        <h3 id="modal-card-title" class="font-display text-xl sm:text-2xl font-bold text-white"></h3>
+                        <p id="modal-card-courant" class="text-xs sm:text-sm font-semibold text-amber-400 mt-0.5"></p>
+                        <p id="modal-card-work" class="text-xs text-slate-400 italic mt-0.5"></p>
+                    </div>
+                    <blockquote id="modal-card-quote" class="font-serif-quote italic text-xs sm:text-sm text-slate-200 bg-slate-950/80 border-l-4 border-amber-500 p-3 rounded-r-xl"></blockquote>
+                    <div>
+                        <h4 class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1">Explication Historique & Enjeu Écrit 1</h4>
+                        <p id="modal-card-contribution" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+                            <div class="text-[10px] text-slate-400">📚 Pédagogie</div>
+                            <div id="modal-stat-ped" class="text-sm font-extrabold text-emerald-400 mt-0.5"></div>
+                        </div>
+                        <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+                            <div class="text-[10px] text-slate-400">🏛️ Institution</div>
+                            <div id="modal-stat-inst" class="text-sm font-extrabold text-blue-400 mt-0.5"></div>
+                        </div>
+                        <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
+                            <div class="text-[10px] text-slate-400">🔬 Impact</div>
+                            <div id="modal-stat-sci" class="text-sm font-extrabold text-purple-400 mt-0.5"></div>
+                        </div>
+                    </div>
+                    <button onclick="switchModalView('revision')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-lg transition flex items-center justify-center gap-2">
+                        📖 Voir la fiche de révision complète
+                    </button>
+                    <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <span id="modal-owned-badge" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300"></span>
+                        <button id="modal-sell-btn" onclick="sellSingleDuplicate()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">♻️ Recycler 1 doublon</button>
+                    </div>
                 </div>
-                <div class="grid grid-cols-3 gap-2 pt-1">
-                    <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
-                        <div class="text-[10px] text-slate-400">📚 Pédagogie</div>
-                        <div id="modal-stat-ped" class="text-sm font-extrabold text-emerald-400 mt-0.5"></div>
+            </div>
+
+            <!-- VUE 2 : FICHE DE RÉVISION PÉDAGOGIQUE ÉCRIT 1 -->
+            <div id="modal-view-revision" class="hidden flex-col gap-4 text-left">
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="rev-ext-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40"></span>
+                        <span id="rev-rarity-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full"></span>
+                        <span id="rev-years-badge" class="text-[11px] font-bold text-amber-300 bg-amber-950/70 border border-amber-500/30 px-2.5 py-0.5 rounded-full"></span>
                     </div>
-                    <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
-                        <div class="text-[10px] text-slate-400">🏛️ Institution</div>
-                        <div id="modal-stat-inst" class="text-sm font-extrabold text-blue-400 mt-0.5"></div>
+                    <h3 id="rev-title" class="font-display text-xl sm:text-2xl font-extrabold text-white"></h3>
+                    <p id="rev-subtitle" class="text-xs sm:text-sm text-amber-400 font-semibold"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                            🏛️ Contexte historique & institutionnel
+                        </h4>
+                        <p id="rev-context" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
                     </div>
-                    <div class="bg-slate-950/80 p-2 rounded-xl border border-slate-800">
-                        <div class="text-[10px] text-slate-400">🔬 Impact</div>
-                        <div id="modal-stat-sci" class="text-sm font-extrabold text-purple-400 mt-0.5"></div>
+
+                    <div class="bg-slate-950/80 border border-amber-500/30 rounded-2xl p-4 space-y-1.5">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                            💡 Idée maîtresse / Définition clé (Écrit 1)
+                        </h4>
+                        <p id="rev-main-idea" class="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium"></p>
+                        <blockquote id="rev-quote" class="font-serif-quote italic text-xs text-amber-200/90 border-l-2 border-amber-500 pl-2.5 pt-1"></blockquote>
                     </div>
                 </div>
-                <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                    <span id="modal-owned-badge" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300"></span>
-                    <button id="modal-sell-btn" onclick="sellSingleDuplicate()" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">♻️ Recycler 1 doublon</button>
+
+                <div class="bg-slate-950/80 border border-emerald-500/30 rounded-2xl p-4 space-y-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                        ✅ 3 Points clés à retenir
+                    </h4>
+                    <ul id="rev-key-points" class="space-y-2 text-xs sm:text-sm text-slate-200 list-disc list-inside leading-relaxed"></ul>
+                </div>
+
+                <div class="bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 space-y-1.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
+                        ✍️ Exemple d'utilisation en dissertation / problématique CAPEPS
+                    </h4>
+                    <p id="rev-dissertation" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-xs text-slate-300">
+                        <span class="font-bold text-rose-300">🔗 Mot-clé / Auteur de référence associé :</span>
+                        <span id="rev-associated-ref" class="font-semibold text-white ml-1"></span>
+                    </div>
+                    <button onclick="switchModalView('card')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition">
+                        ← Revenir à la carte
+                    </button>
                 </div>
             </div>
         </div>
@@ -2523,12 +2523,20 @@
         }
 
         function handlePackCardClick(index) {
-            // Une carte déjà retournée reste à sa taille normale dans la grille (aucun zoom ni modale)
+            const card = currentPack[index];
+            // Une carte déjà retournée : aucun zoom pendant l'ouverture.
+            // Une fois les 5 cartes révélées, cliquer ouvre la modale d'inspection optionnelle.
             if (revealedIndices.has(index)) {
+                if (!isPackRevealPending && revealedIndices.size === currentPack.length) {
+                    if (card.rarity === 'secret' || card.id === 0) {
+                        openSecretModal({ initialView: 'card' });
+                    } else {
+                        openCardModal(card.id, { initialView: 'card', variant: card.variant });
+                    }
+                }
                 return;
             }
 
-            const card = currentPack[index];
             if (isTwoClickRarity(card.rarity) && !auraRevealedIndices.has(index)) {
                 activateCardAura(index);
                 return;
@@ -2552,7 +2560,6 @@
 
             if (wrapperEl) {
                 wrapperEl.classList.add('card-flipped');
-                wrapperEl.classList.remove('cursor-pointer');
             }
 
             const rect = wrapperEl ? wrapperEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
@@ -2621,7 +2628,7 @@
                 document.getElementById('btn-reopen-booster').classList.remove('hidden');
                 updateReopenBoosterButtonUI();
                 document.getElementById('btn-next-booster').classList.remove('hidden');
-                document.getElementById('reveal-instruction').textContent = "✨ Toutes les archives sont révélées ! Votre score est mis à jour.";
+                document.getElementById('reveal-instruction').textContent = "✨ Toutes les archives sont révélées ! Cliquez sur une carte pour l'inspecter ou ouvrir sa fiche de révision.";
             }
         }
 
@@ -2727,159 +2734,121 @@
         }
 
         function openPackPreviewModal(extId) {
-            const meta = EXTENSIONS_META[extId];
-            const rarityOrder = { mythic: 1, legendary: 2, epic: 3, rare: 4, uncommon: 5, common: 6 };
-            const cards = CARDS_DB.filter(c => c.ext === extId).sort((a, b) => rarityOrder[a.rarity] - rarityOrder[b.rarity] || a.id - b.id);
+        function switchModalView(view = 'card') {
+            const cardView = document.getElementById('modal-view-card');
+            const revView = document.getElementById('modal-view-revision');
+            const tabCard = document.getElementById('modal-tab-card');
+            const tabRev = document.getElementById('modal-tab-revision');
+            if (!cardView || !revView || !tabCard || !tabRev) return;
 
-            document.getElementById('preview-ext-badge').textContent = `${meta.icon} ${meta.shortName} • 60 Cartes`;
-            document.getElementById('preview-ext-title').textContent = meta.fullName;
-            document.getElementById('preview-ext-desc').textContent = meta.desc;
-
-            const listEl = document.getElementById('preview-cards-list');
-            listEl.innerHTML = cards.map(c => {
-                const r = RARITIES[c.rarity];
-                const owned = (gameState.collection[c.id] || 0) > 0;
-                return `
-                    <div onclick="closePackPreviewModal(); openCardModal(${c.id});" class="cursor-pointer p-3 rounded-xl bg-slate-950/90 hover:bg-slate-900 border ${owned ? 'border-amber-500/40' : 'border-slate-800'} flex items-start justify-between gap-2 transition">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${r.badgeBg}">${r.name}</span>
-                                <span class="text-[10px] text-amber-300 font-bold">${formatNumberFR(r.points)} pt${r.points > 1 ? 's' : ''}</span>
-                                ${owned ? '<span class="text-[10px] text-emerald-400 font-bold">✓ Possédée</span>' : ''}
-                            </div>
-                            <div class="font-display font-bold text-xs sm:text-sm text-white mt-1 truncate">${c.name}</div>
-                            <div class="text-[10px] text-slate-400 truncate">${c.years} • ${c.courant}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('pack-preview-modal').classList.remove('hidden');
-        }
-
-        function closePackPreviewModal(e) {
-            if (!e || e.target.id === 'pack-preview-modal') {
-                document.getElementById('pack-preview-modal').classList.add('hidden');
+            if (view === 'revision') {
+                cardView.classList.add('hidden');
+                revView.classList.remove('hidden');
+                revView.classList.add('flex');
+                tabRev.classList.add('bg-amber-500', 'text-slate-950');
+                tabRev.classList.remove('text-slate-400', 'hover:text-white');
+                tabCard.classList.remove('bg-amber-500', 'text-slate-950');
+                tabCard.classList.add('text-slate-400', 'hover:text-white');
+            } else {
+                revView.classList.add('hidden');
+                revView.classList.remove('flex');
+                cardView.classList.remove('hidden');
+                tabCard.classList.add('bg-amber-500', 'text-slate-950');
+                tabCard.classList.remove('text-slate-400', 'hover:text-white');
+                tabRev.classList.remove('bg-amber-500', 'text-slate-950');
+                tabRev.classList.add('text-slate-400', 'hover:text-white');
             }
         }
 
-        /* ==========================================================================
-           7. PANTHÉON & RECYCLAGE
-           ========================================================================== */
-        function selectPantheonExtension(extId) {
-            currentPantheonExt = extId;
-            ['T1', 'T2', 'T3'].forEach(id => {
-                const btn = document.getElementById(`pext-${id}`);
-                if (!btn) return;
-                if (id === extId) {
-                    const activeBorder = id === 'T1' ? 'border-sky-400 bg-sky-950/40' : id === 'T2' ? 'border-emerald-400 bg-emerald-950/40' : 'border-rose-400 bg-rose-950/40';
-                    btn.className = `pext-btn p-3.5 rounded-2xl border-2 ${activeBorder} text-left transition shadow-lg`;
-                } else {
-                    btn.className = 'pext-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition';
-                }
-            });
-            renderCollection();
-        }
-
-        function filterCollection(rarity) {
-            currentRarityFilter = rarity;
-            document.querySelectorAll('#rarity-filters .filter-btn').forEach(btn => {
-                if (btn.dataset.filter === rarity) {
-                    btn.classList.add('bg-amber-500', 'text-slate-950');
-                    btn.classList.remove('bg-slate-800');
-                } else {
-                    btn.classList.remove('bg-amber-500', 'text-slate-950');
-                    btn.classList.add('bg-slate-800');
-                }
-            });
-            renderCollection();
-        }
-
-        function renderCollection() {
-            const grid = document.getElementById('collection-grid');
-            if (!grid) return;
-            const search = (document.getElementById('collection-search')?.value || '').toLowerCase().trim();
-            const ownership = document.getElementById('ownership-filter')?.value || 'all';
-            grid.innerHTML = '';
-
-            let filtered = CARDS_DB.filter(c => c.ext === currentPantheonExt);
-            if (currentRarityFilter !== 'all') filtered = filtered.filter(c => c.rarity === currentRarityFilter);
-            if (ownership === 'owned') filtered = filtered.filter(c => (gameState.collection[c.id] || 0) > 0);
-            else if (ownership === 'missing') filtered = filtered.filter(c => !(gameState.collection[c.id] > 0));
-            else if (ownership === 'foil') filtered = filtered.filter(c => (gameState.foilCollection?.[c.id] || 0) > 0);
-            else if (ownership === 'archive') filtered = filtered.filter(c => (gameState.archiveCollection?.[c.id] || 0) > 0);
-
-            if (search) {
-                filtered = filtered.filter(c =>
-                    c.name.toLowerCase().includes(search) ||
-                    c.courant.toLowerCase().includes(search) ||
-                    c.years.toLowerCase().includes(search) ||
-                    c.contribution.toLowerCase().includes(search)
-                );
-            }
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400">Aucune archive trouvée pour ces critères dans l'extension ${currentPantheonExt}.</div>`;
-                return;
-            }
-
-            filtered.forEach(card => {
-                const count = gameState.collection[card.id] || 0;
-                const isOwned = count > 0;
-                const bestVariant = (gameState.archiveCollection?.[card.id] > 0) ? 'archive' : (gameState.foilCollection?.[card.id] > 0 ? 'foil' : 'normal');
-
-                const slot = document.createElement('div');
-                slot.className = 'h-[345px] cursor-pointer transform hover:-translate-y-1 transition-transform duration-200';
-                slot.onclick = () => {
-                    if (isOwned) openCardModal(card.id);
-                    else showToast(`🔒 Archive verrouillée (${EXTENSIONS_META[card.ext].shortName}).`, "info");
+        function buildRevisionSheetData(card) {
+            if (card.id === 0 || card.rarity === 'secret') {
+                return {
+                    extLabel: '🌈 Hors-Série • Secret CAPEPS',
+                    context: "Depuis la création du CAPEPS et son ancrage universitaire (STAPS) et ministériel (Éducation Nationale en 1981), le concours national sélectionne les futurs enseignants capables d'articuler culture scientifique, maîtrise didactique et engagement citoyen.",
+                    mainIdea: "Le professeur d'EPS est un concepteur qui transforme les pratiques sociales de référence (APSA) en objets d'enseignement adaptés à tous les élèves.",
+                    points: [
+                        "L'Écrit 1 évalue la capacité à problématiser l'histoire de l'EPS et ses mutations institutionnelles (1880 à nos jours).",
+                        "Les 3 grands thèmes (T1 Transmettre & Adapter, T2 Le Geste & l'Effort, T3 Débats & Controverses) s'articulent systématiquement dans une copie équilibrée.",
+                        "La maîtrise des textes officiels, des auteurs de référence et des enjeux contemporains (inclusion, santé, égalité) est décisive."
+                    ],
+                    dissertation: "Dans l'ensemble de vos copies d'Écrit 1, mobilisez toujours la tension entre finalités éducatives prescrites, évolutions scientifiques et réalités de terrain rencontrées par l'enseignant.",
+                    associatedRef: "Référentiel des compétences professionnelles des métiers du professorat (2013) • Décret du 28 mai 1981"
                 };
-                slot.innerHTML = buildCardHTML(card, { count: isOwned ? count : null, isLocked: !isOwned, compact: true, variant: bestVariant });
-                grid.appendChild(slot);
-            });
-        }
-
-        function getDuplicateStats() {
-            let totalDupes = 0, totalCredits = 0;
-            for (const [idStr, count] of Object.entries(gameState.collection)) {
-                const id = Number(idStr);
-                if (id > 0 && count > 1) {
-                    const card = CARDS_DB.find(c => c.id === id);
-                    if (card) {
-                        const dupes = count - 1;
-                        totalDupes += dupes;
-                        totalCredits += dupes * RARITIES[card.rarity].sellValue;
-                    }
-                }
             }
-            return { totalDupes, totalCredits };
-        }
 
-        function sellAllDuplicates() {
-            const { totalDupes, totalCredits } = getDuplicateStats();
-            if (totalDupes === 0) { showToast("Aucun doublon à recycler.", "info"); return; }
-            for (const [idStr, count] of Object.entries(gameState.collection)) {
-                if (Number(idStr) > 0 && count > 1) gameState.collection[idStr] = 1;
+            const y = card.sortYear || 1980;
+            let eraContext = "";
+            if (y < 1918) {
+                eraContext = "Sous la IIIe République (1880–1914), l'éducation physique émerge dans un contexte hygiéniste, patriotique et médical. L'école obligatoire cherche à régénérer la jeunesse et à trancher entre gymnastique suédoise, méthode naturelle et jeux sportifs.";
+            } else if (y < 1945) {
+                eraContext = "Entre-deux-guerres et Front Populaire (1918–1945) : l'EP oscille entre compromis éclectique (Méthode Française), affirmation du plein air et structuration progressive de la formation des enseignants et du sport scolaire.";
+            } else if (y < 1981) {
+                eraContext = "Des Trente Glorieuses à la veille de 1981 : rattachée à Jeunesse et Sports, l'EPS connaît une forte sportivisation (années 1960) tout en subissant la massification scolaire (Collège unique) et les premières revendications didactiques et scientifiques.";
+            } else if (y < 2005) {
+                eraContext = "À partir du retour à l'Éducation Nationale (1981), l'EPS se scolarise et se didactise pleinement : intégration au Baccalauréat, création des STAPS, programmes nationaux et prise en compte centrale de l'élève.";
+            } else {
+                eraContext = "Dans la période contemporaine (2005 à nos jours), l'EPS s'inscrit dans l'École inclusive, le Socle Commun (S4C), les 5 Champs d'Apprentissage et répond aux défis de sédentarité, d'égalité filles-garçons et de citoyenneté.";
             }
-            gameState.credits += totalCredits;
-            saveGame(); updateUI(); renderCollection();
-            playTone(659.25, 'sine', 0.25, 0.14);
-            showToast(`♻️ ${totalDupes} doublon(s) recyclé(s) : +${totalCredits} 🎓 !`, "success");
+
+            const extFocus = {
+                T1: "Ce repère s'inscrit dans l'axe T1 (Transmettre et Adapter) : il éclaire l'évolution de la leçon, des programmes, de l'évaluation et de la prise en compte de la diversité des élèves.",
+                T2: "Ce repère s'inscrit dans l'axe T2 (Le Geste et l'Effort) : il permet d'analyser la conception du corps, de la performance, de la santé et de l'engagement moteur.",
+                T3: "Ce repère s'inscrit dans l'axe T3 (Débats et Controverses) : il révèle les luttes d'acteurs, les oppositions doctrinales et la construction de l'identité disciplinaire."
+            }[card.ext] || "";
+
+            const sameExtOthers = CARDS_DB.filter(c => c.ext === card.ext && c.id !== card.id && Math.abs((c.sortYear || 0) - y) <= 25);
+            const peer = sameExtOthers[card.id % Math.max(1, sameExtOthers.length)] || CARDS_DB.find(c => c.ext === card.ext && c.id !== card.id);
+            const associatedRef = peer ? `${card.courant} • À croiser avec ${peer.name} (${peer.years})` : card.courant;
+
+            const dissertationMap = {
+                T1: `Problématique type : « Comment l'enseignant d'EPS adapte-t-il ses contenus et son évaluation pour faire réussir tous les élèves ? » — Citez ${card.name} (${card.years}) pour illustrer comment ${card.courant.toLowerCase()} transforme concrètement la leçon.`,
+                T2: `Problématique type : « Dans quelle mesure la conception du geste et de l'effort en EPS a-t-elle évolué vers une éducation à la santé autonome ? » — Mobilisez ${card.name} (${card.years}) afin de nuancer le rapport entre performance, fatigue et développement corporel.`,
+                T3: `Problématique type : « En quoi l'histoire de l'EPS est-elle traversée par des débats institutionnels et épistémologiques récurrents ? » — Appuyez-vous sur ${card.name} (${card.years}) pour montrer la tension autour de : ${card.courant.toLowerCase()}.`
+            };
+
+            return {
+                extLabel: EXTENSIONS_META[card.ext]?.shortName || card.ext,
+                context: `${eraContext} ${extFocus}`,
+                mainIdea: `${card.contribution}`,
+                points: [
+                    `Repère clé : « ${card.name} » (${card.years}) — référence centrale : ${card.work}.`,
+                    `Courant / Notion structurante : ${card.courant} (Pédagogie ${card.ped}/100, Institution ${card.inst}/100, Impact ${card.sci}/100).`,
+                    `Utilité concours : permet de situer l'évolution de l'EPS entre prescriptions officielles, connaissances scientifiques et pratiques réelles.`
+                ],
+                dissertation: dissertationMap[card.ext] || `Utilisez ${card.name} (${card.years}) pour argumenter autour de : ${card.courant}.`,
+                associatedRef
+            };
         }
 
-        function sellSingleDuplicate() {
-            if (!currentModalCardId) return;
-            const count = gameState.collection[currentModalCardId] || 0;
-            if (count <= 1) return;
-            const card = CARDS_DB.find(c => c.id === currentModalCardId);
-            const value = RARITIES[card.rarity].sellValue;
-            gameState.collection[currentModalCardId] = count - 1;
-            gameState.credits += value;
-            saveGame(); updateUI(); renderCollection(); openCardModal(currentModalCardId);
-            showToast(`♻️ 1 doublon recyclé (+${value} 🎓)`, "success");
+        function populateRevisionSheet(card) {
+            const r = RARITIES[card.rarity];
+            const data = buildRevisionSheetData(card);
+
+            const extBadge = document.getElementById('rev-ext-badge');
+            const rarityBadge = document.getElementById('rev-rarity-badge');
+            const yearsBadge = document.getElementById('rev-years-badge');
+            if (extBadge) extBadge.textContent = data.extLabel;
+            if (rarityBadge) {
+                rarityBadge.textContent = r.name;
+                rarityBadge.className = `text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${r.badgeBg}`;
+            }
+            if (yearsBadge) yearsBadge.textContent = card.years;
+
+            document.getElementById('rev-title').textContent = card.name;
+            document.getElementById('rev-subtitle').textContent = `${card.courant} • ${card.work}`;
+            document.getElementById('rev-context').textContent = data.context;
+            document.getElementById('rev-main-idea').textContent = data.mainIdea;
+            document.getElementById('rev-quote').textContent = `« ${card.quote} »`;
+
+            const kpList = document.getElementById('rev-key-points');
+            kpList.innerHTML = data.points.map(pt => `<li>${escapeHTML(pt)}</li>`).join('');
+
+            document.getElementById('rev-dissertation').textContent = data.dissertation;
+            document.getElementById('rev-associated-ref').textContent = data.associatedRef;
         }
 
-        function openSecretModal() {
+        function openSecretModal(options = {}) {
+            const { initialView = 'card' } = options;
             currentModalCardId = 0;
             const card = SECRET_CAPEPS_CARD;
             document.getElementById('modal-card-preview').innerHTML = buildCardHTML(card, { compact: false, variant: 'normal' });
@@ -2895,6 +2864,44 @@
             document.getElementById('modal-stat-sci').textContent = `${card.sci}/100`;
             document.getElementById('modal-owned-badge').textContent = `🌈 Exemplaires : ${gameState.secretCount || 1} • Pseudo Chromatique Actif`;
             document.getElementById('modal-sell-btn').classList.add('hidden');
+            populateRevisionSheet(card);
+            switchModalView(initialView);
+            document.getElementById('card-modal').classList.remove('hidden');
+        }
+
+        function openCardModal(cardId, options = {}) {
+            const { initialView = 'revision', variant = null } = options;
+            if (cardId === 0) { openSecretModal({ initialView }); return; }
+            currentModalCardId = cardId;
+            const card = CARDS_DB.find(c => c.id === cardId);
+            if (!card) return;
+            const count = gameState.collection[cardId] || 0;
+            const foilCount = gameState.foilCollection?.[cardId] || 0;
+            const archiveCount = gameState.archiveCollection?.[cardId] || 0;
+            const bestVariant = variant || (archiveCount > 0 ? 'archive' : (foilCount > 0 ? 'foil' : 'normal'));
+
+            document.getElementById('modal-card-preview').innerHTML = buildCardHTML(card, { compact: false, variant: bestVariant });
+            document.getElementById('modal-ext-badge').textContent = EXTENSIONS_META[card.ext].shortName;
+            document.getElementById('modal-years-badge').textContent = card.years;
+            document.getElementById('modal-card-title').textContent = card.name;
+            document.getElementById('modal-card-courant').textContent = card.courant;
+            document.getElementById('modal-card-work').textContent = `Référence : ${card.work}`;
+            document.getElementById('modal-card-quote').textContent = `« ${card.quote} »`;
+            document.getElementById('modal-card-contribution').textContent = card.contribution;
+            document.getElementById('modal-stat-ped').textContent = `${card.ped}/100`;
+            document.getElementById('modal-stat-inst').textContent = `${card.inst}/100`;
+            document.getElementById('modal-stat-sci').textContent = `${card.sci}/100`;
+
+            document.getElementById('modal-owned-badge').textContent = `Exemplaires : ${count} (✨ ${foilCount} • 📜 ${archiveCount})`;
+            const sellBtn = document.getElementById('modal-sell-btn');
+            if (count > 1) {
+                sellBtn.classList.remove('hidden');
+                sellBtn.textContent = `♻️ Recycler 1 doublon (+${RARITIES[card.rarity].sellValue} 🎓)`;
+            } else {
+                sellBtn.classList.add('hidden');
+            }
+            populateRevisionSheet(card);
+            switchModalView(initialView);
             document.getElementById('card-modal').classList.remove('hidden');
         }
 
