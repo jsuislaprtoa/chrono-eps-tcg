@@ -10,15 +10,76 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* =========================================================
+           THÈMES DYNAMIQUES : 🌙 E1 (NUIT) ↔ ☀️ E2 (JOUR / PAPIER)
+           ========================================================= */
         body {
             font-family: 'Inter', sans-serif;
             background-color: #0b0f19;
             color: #f1f5f9;
             overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
             background-image:
                 radial-gradient(circle at 12% 18%, rgba(30, 58, 138, 0.16), transparent 38%),
                 radial-gradient(circle at 88% 82%, rgba(153, 27, 27, 0.14), transparent 38%),
                 radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.06), transparent 55%);
+        }
+        body.mode-e2 {
+            background-color: #f4f1ea;
+            color: #0f172a;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12), transparent 40%),
+                radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.12), transparent 40%),
+                radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.06), transparent 55%);
+        }
+        body.mode-e2 header {
+            background-color: rgba(248, 250, 252, 0.94) !important;
+            border-bottom-color: #cbd5e1 !important;
+        }
+        body.mode-e2 .text-white {
+            color: #0f172a;
+        }
+        body.mode-e2 .bg-slate-900\/85,
+        body.mode-e2 .bg-slate-900\/70,
+        body.mode-e2 .bg-slate-900\/60,
+        body.mode-e2 .bg-slate-950\/90,
+        body.mode-e2 .bg-slate-950\/80,
+        body.mode-e2 .bg-\[\#111827\] {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+        body.mode-e2 nav {
+            background-color: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.mode-e2 .text-slate-400,
+        body.mode-e2 .text-slate-300 {
+            color: #475569;
+        }
+        /* Conserver le texte clair à l'intérieur des cartes et des boosters */
+        body.mode-e2 .card-container .text-white,
+        body.mode-e2 .booster-pack .text-white,
+        body.mode-e2 .card-back .text-white,
+        body.mode-e2 .bg-gradient-to-r .text-white,
+        body.mode-e2 button.bg-indigo-600,
+        body.mode-e2 button.bg-rose-600,
+        body.mode-e2 button.bg-emerald-600 {
+            color: #ffffff !important;
+        }
+        body.mode-e2 .card-container .text-slate-300,
+        body.mode-e2 .booster-pack .text-slate-300 {
+            color: #cbd5e1 !important;
+        }
+        body.mode-e2 .card-container .text-slate-400,
+        body.mode-e2 .booster-pack .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        body.mode-e2 input,
+        body.mode-e2 select {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
         }
         .font-display { font-family: 'Cinzel', serif; }
         .font-serif-quote { font-family: 'Playfair Display', serif; }
@@ -304,17 +365,16 @@
                         </h1>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
                             Saison 2
-                        </span>
-                        <span id="cloud-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Invité
-                        </span>
-                    </div>
-                    <p class="text-[10px] sm:text-[11px] text-slate-400">Édition Écrit 1 • 3 Extensions (T1, T2, T3) × 60 Cartes + Secret #000 • Saison 2</p>
+                    <p id="header-edition-subtitle" class="text-[10px] sm:text-[11px] text-slate-400">Édition Écrit 1 • 3 Extensions (T1, T2, T3) × 60 Cartes + Secret #000 • Saison 2</p>
                 </div>
             </div>
 
-            <!-- 6 Onglets -->
-            <nav class="flex items-center overflow-x-auto max-w-full bg-slate-950/90 p-1 rounded-xl border border-slate-800 gap-1">
+            <!-- 6 Onglets + Bouton Toggle Mode E1/E2 -->
+            <div class="flex items-center flex-wrap gap-2 max-w-full">
+                <button id="btn-mode-toggle" onclick="toggleModeE1E2()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-all shadow-md bg-slate-900 border-amber-400/70 text-amber-300 hover:scale-105 whitespace-nowrap" title="Basculer instantanément entre Écrit 1 (Nuit) et Écrit 2 (Jour)">
+                    🌙 E1
+                </button>
+                <nav class="flex items-center overflow-x-auto max-w-full bg-slate-950/90 p-1 rounded-xl border border-slate-800 gap-1">
                 <button onclick="switchTab('booster')" id="tab-booster" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-amber-500 text-slate-950 shadow-md">
                     📦 Boutique & Boosters
                 </button>
@@ -334,6 +394,7 @@
                     🌍 Classement Général
                 </button>
             </nav>
+            </div>
 
             <!-- Indicateurs Permanents -->
             <div class="flex items-center flex-wrap gap-2">
@@ -418,8 +479,8 @@
             <!-- ÉTAT 1 : SÉLECTEUR DES 3 BOOSTERS -->
             <div id="closed-booster-state" class="w-full max-w-6xl flex flex-col items-center gap-5 my-auto">
                 <div class="text-center max-w-3xl">
-                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white">Boutique & Boosters — CAPEPS TCG (Saison 2)</h2>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    <h2 id="shop-main-title" class="font-display text-xl sm:text-2xl font-extrabold text-white">Boutique & Boosters — CAPEPS TCG (Saison 2)</h2>
+                    <p id="shop-main-desc" class="text-xs sm:text-sm text-slate-400 mt-1">
                         Les 5 cartes sont classées automatiquement de la <strong>moins rare à gauche</strong> vers la <strong>plus rare à droite</strong>.
                         Les <strong>Coffrets Élite</strong> (Rare+ garantie) se rechargent gratuitement toutes les <strong>12 heures</strong> (max <strong>2/2</strong>).
                     </p>
@@ -430,7 +491,8 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full justify-items-center">
+                <!-- BOOSTERS ÉCRIT 1 (T1, T2, T3) -->
+                <div id="boosters-grid-e1" class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full justify-items-center">
                     <!-- BOOSTER T1 -->
                     <div class="flex flex-col items-center gap-3 w-full max-w-xs">
                         <div onclick="openExtensionBooster('T1', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#0f294a] via-[#0d1829] to-[#172554] border-2 border-sky-400/75 flex flex-col justify-between overflow-hidden select-none shadow-2xl">
@@ -503,6 +565,81 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- BOOSTERS ÉCRIT 2 (E2_P1, E2_P2, E2_P3) -->
+                <div id="boosters-grid-e2" class="hidden grid-cols-1 md:grid-cols-3 gap-6 w-full justify-items-center">
+                    <!-- BOOSTER E2_P1 -->
+                    <div class="flex flex-col items-center gap-3 w-full max-w-xs">
+                        <div onclick="openExtensionBooster('E2_P1', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#064e3b] via-[#062e26] to-[#0f3d3e] border-2 border-emerald-400/80 flex flex-col justify-between overflow-hidden select-none shadow-2xl">
+                            <div class="relative z-10 pt-3 pb-2 px-4 bg-slate-950/80 border-b border-dashed border-emerald-400/60 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-emerald-300 font-bold">Écrit 2 • Pack 1</span>
+                                <div class="tear-perforation h-1 w-full mt-2 opacity-75"></div>
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center justify-center px-5 text-center my-auto">
+                                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center mb-3 text-3xl">🏃</div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Pack E2_P1 • <span id="ext-count-E2_P1">0</span>/16</span>
+                                <h3 class="font-display text-lg font-extrabold text-white tracking-wide mt-1 leading-tight">ACTION, CORPS,<br>APPRENTISSAGE & EFFORT</h3>
+                                <p class="text-[11px] text-slate-300 mt-2 leading-snug">Activité, expérience, émotions, apprentissage moteur, Mauss, Delignières, Deci & Ryan, Famose, Ria.</p>
+                                <div class="mt-2.5 text-[10px] text-amber-300 font-semibold">🔥 Techniques corporelles • Goût de l'effort</div>
+                            </div>
+                            <div class="relative z-10 py-2.5 px-3 bg-slate-950/90 border-t border-emerald-500/30 text-center">
+                                <span class="pack-gauge-cta inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">📦 Ouvrir (+1 pack)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 w-full">
+                            <button onclick="openPackPreviewModal('E2_P1')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 text-xs font-bold transition">👁️ Aperçu</button>
+                            <button onclick="openExtensionBooster('E2_P1', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (2/2)</button>
+                        </div>
+                    </div>
+
+                    <!-- BOOSTER E2_P2 -->
+                    <div class="flex flex-col items-center gap-3 w-full max-w-xs">
+                        <div onclick="openExtensionBooster('E2_P2', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#1e3a8a] via-[#172554] to-[#0c4a6e] border-2 border-blue-400/80 flex flex-col justify-between overflow-hidden select-none shadow-2xl">
+                            <div class="relative z-10 pt-3 pb-2 px-4 bg-slate-950/80 border-b border-dashed border-blue-400/60 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-blue-300 font-bold">Écrit 2 • Pack 2</span>
+                                <div class="tear-perforation h-1 w-full mt-2 opacity-75"></div>
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center justify-center px-5 text-center my-auto">
+                                <div class="w-16 h-16 rounded-full bg-blue-500/20 border border-blue-400/60 flex items-center justify-center mb-3 text-3xl">🧠</div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-300">Pack E2_P2 • <span id="ext-count-E2_P2">0</span>/12</span>
+                                <h3 class="font-display text-lg font-extrabold text-white tracking-wide mt-1 leading-tight">BIEN-ÊTRE &<br>DÉVELOPPEMENT ADO</h3>
+                                <p class="text-[11px] text-slate-300 mt-2 leading-snug">Bien-être bio-psycho-social, image de soi, Wallon, Erikson, Bandura, rapports au corps, risque et règle.</p>
+                                <div class="mt-2.5 text-[10px] text-amber-300 font-semibold">🔥 Risque objectif vs subjectif • Autonomie</div>
+                            </div>
+                            <div class="relative z-10 py-2.5 px-3 bg-slate-950/90 border-t border-blue-500/30 text-center">
+                                <span class="pack-gauge-cta inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">📦 Ouvrir (+1 pack)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 w-full">
+                            <button onclick="openPackPreviewModal('E2_P2')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-blue-300 text-xs font-bold transition">👁️ Aperçu</button>
+                            <button onclick="openExtensionBooster('E2_P2', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (2/2)</button>
+                        </div>
+                    </div>
+
+                    <!-- BOOSTER E2_P3 -->
+                    <div class="flex flex-col items-center gap-3 w-full max-w-xs">
+                        <div onclick="openExtensionBooster('E2_P3', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#78350f] via-[#451a03] to-[#1e1b4b] border-2 border-amber-400/80 flex flex-col justify-between overflow-hidden select-none shadow-2xl">
+                            <div class="relative z-10 pt-3 pb-2 px-4 bg-slate-950/80 border-b border-dashed border-amber-400/60 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-bold">Écrit 2 • Pack 3</span>
+                                <div class="tear-perforation h-1 w-full mt-2 opacity-75"></div>
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center justify-center px-5 text-center my-auto">
+                                <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center mb-3 text-3xl">🏅</div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Pack E2_P3 • <span id="ext-count-E2_P3">0</span>/13</span>
+                                <h3 class="font-display text-lg font-extrabold text-white tracking-wide mt-1 leading-tight">DIDACTIQUE &<br>TECHNOLOGIE DES 9 APSA</h3>
+                                <p class="text-[11px] text-slate-300 mt-2 leading-snug">Relais, Sauvetage, Lutte, Tennis de table, Step, Acrosport, Cirque, Handball, Musculation & 5 CA.</p>
+                                <div class="mt-2.5 text-[10px] text-amber-300 font-semibold">🔥 Variables didactiques • Évaluation</div>
+                            </div>
+                            <div class="relative z-10 py-2.5 px-3 bg-slate-950/90 border-t border-amber-500/30 text-center">
+                                <span class="pack-gauge-cta inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">📦 Ouvrir (+1 pack)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 w-full">
+                            <button onclick="openPackPreviewModal('E2_P3')" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 text-xs font-bold transition">👁️ Aperçu</button>
+                            <button onclick="openExtensionBooster('E2_P3', true)" class="elite-pack-cta py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-200 text-xs font-extrabold transition">✨ Élite (2/2)</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- ÉTAT 2 : RÉVÉLATION DES 5 CARTES SANS SPOIL -->
@@ -571,39 +708,8 @@
                     <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
                         <div class="text-[11px] text-slate-400">🏛️ Cartes uniques</div>
                         <div id="kpi-unique-cards" class="text-lg sm:text-xl font-extrabold text-white mt-0.5 tabular-nums">0 / 180</div>
-                    </div>
-                    <div class="bg-slate-950/90 border border-yellow-500/30 rounded-xl p-3">
-                        <div class="text-[11px] text-yellow-300">✨ Variantes Foil (×2)</div>
-                        <div id="kpi-foil-cards" class="text-lg sm:text-xl font-extrabold text-yellow-300 mt-0.5 tabular-nums">0 / 180</div>
-                    </div>
-                    <div class="bg-slate-950/90 border border-amber-700/40 rounded-xl p-3 col-span-2 sm:col-span-1">
-                        <div class="text-[11px] text-amber-200">📜 Archives Originales (×5)</div>
-                        <div id="kpi-archive-cards" class="text-lg sm:text-xl font-extrabold text-amber-200 mt-0.5 tabular-nums">0 / 180</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Encart Secret CAPEPS -->
-            <div class="rounded-2xl border border-pink-500/40 bg-gradient-to-r from-slate-950 via-[#1b1026] to-slate-950 p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 via-amber-400 to-sky-400 p-[2px] shrink-0">
-                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-2xl">🌈</div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-200 border border-pink-400/50">Hors-Série • 1 / 20 000</span>
-                            <h3 class="font-display text-base sm:text-lg font-extrabold text-white">Carte Secret — CAPEPS (0 pt)</h3>
-                        </div>
-                        <p class="text-xs text-slate-300 mt-0.5">
-                            Droppable dans les 3 extensions. Ne rapporte aucun point, mais débloque définitivement le <strong class="chromatic-name">Pseudo Chromatique Animé</strong> dans le Classement Général !
-                        </p>
-                    </div>
-                </div>
-                <div id="secret-capeps-status" class="shrink-0"></div>
-            </div>
-
-            <!-- 3 Onglets Albums -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <!-- 3 Onglets Albums E1 -->
+            <div id="pantheon-tabs-e1" class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                 <button onclick="selectPantheonExtension('T1')" id="pext-T1" class="pext-btn p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-950/40 text-left transition shadow-lg">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold text-sky-300">🏫 T1 • TRANSMETTRE & ADAPTER</span>
@@ -629,6 +735,37 @@
                     </div>
                     <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
                         <div id="pext-bar-T3" class="h-full bg-rose-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- 3 Onglets Albums E2 -->
+            <div id="pantheon-tabs-e2" class="hidden grid-cols-1 md:grid-cols-3 gap-2.5">
+                <button onclick="selectPantheonExtension('E2_P1')" id="pext-E2_P1" class="pext-btn p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-950/40 text-left transition shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-emerald-300">🏃 E2_P1 • ACTION & EFFORT</span>
+                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-emerald-500/40"><span id="pext-prog-E2_P1">0</span>/16</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
+                        <div id="pext-bar-E2_P1" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </button>
+                <button onclick="selectPantheonExtension('E2_P2')" id="pext-E2_P2" class="pext-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-blue-300">🧠 E2_P2 • BIEN-ÊTRE & ADO</span>
+                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-blue-500/40"><span id="pext-prog-E2_P2">0</span>/12</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
+                        <div id="pext-bar-E2_P2" class="h-full bg-blue-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </button>
+                <button onclick="selectPantheonExtension('E2_P3')" id="pext-E2_P3" class="pext-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-amber-300">🏅 E2_P3 • DIDACTIQUE & 9 APSA</span>
+                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-amber-500/40"><span id="pext-prog-E2_P3">0</span>/13</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
+                        <div id="pext-bar-E2_P3" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </button>
             </div>
@@ -1301,7 +1438,45 @@
                 fullName: 'Extension T3 : Débats et Controverses',
                 icon: '⚖️',
                 desc: "Les luttes d'acteurs, l'identité disciplinaire de l'EPS et les mutations contemporaines."
+            },
+            E2_P1: {
+                id: 'E2_P1',
+                shortName: 'E2_P1 • Action, Corps & Effort',
+                fullName: "Écrit 2 — Pack 1 : Action, Corps, Apprentissage & Effort",
+                icon: '🏃',
+                desc: "Activité, performance, expérience, émotions, apprentissage moteur, techniques corporelles (Mauss), effort, Delignières, Deci & Ryan, Famose et Ria."
+            },
+            E2_P2: {
+                id: 'E2_P2',
+                shortName: 'E2_P2 • Bien-être & Ado',
+                fullName: "Écrit 2 — Pack 2 : Bien-être & Développement des adolescents",
+                icon: '🧠',
+                desc: "Bien-être bio-psycho-social, image de soi, relations sociales, environnement, Wallon, Erikson, Bandura, rapports au corps, au risque et à la règle."
+            },
+            E2_P3: {
+                id: 'E2_P3',
+                shortName: 'E2_P3 • Didactique & 9 APSA',
+                fullName: "Écrit 2 — Pack 3 : Didactique, Pédagogie & Technologie des 9 APSA",
+                icon: '🏅',
+                desc: "Relais vitesse, Sauvetage, Lutte, Tennis de table, Step, Acrosport, Arts du cirque, Handball, Musculation, 5 CA, variables didactiques et évaluation."
             }
+        };
+
+        const SECRET_CAPEPS_E2_CARD = {
+            id: 'e2_000',
+            ext: 'E2_ALL',
+            sortYear: 2026,
+            name: "CAPEPS Écrit 2 — Maître Didacticien",
+            years: "1 / 20 000 • Hors-Série E2",
+            rarity: "secret",
+            courant: "Excellence Didactique & Pédagogique",
+            work: "Épreuve d'Écrit 2 — Conception & Analyse de l'Intervention en EPS",
+            motif: "harmony",
+            c1: "#10b981",
+            c2: "#2563eb",
+            ped: 100, inst: 100, sci: 100,
+            quote: "Faire réussir tous les élèves en articulant épistémologie de l'APSA, psychologie de l'adolescent et intervention ajustée.",
+            contribution: "La carte la plus rare du Mode E2 (1 chance sur 20 000). Débloque définitivement l'aura chromatique dans le Classement Général."
         };
 
         function generateHistoricalSVG(id, motif, c1, c2) {
@@ -1530,53 +1705,105 @@
             ...card
         }));
 
-        /* ==========================================================================
-           3. BARÈME EXPONENTIEL & ÉTAT DU JEU (CLÉ LOCALE CONSERVÉE)
-           ========================================================================== */
-        const STORAGE_KEY_S2 = 'chrono_eps_tcg_s2_v1';
+        const E2_CARDS_DB = [
+            // PACK 1 (E2_P1) : Action, Corps, Apprentissage & Effort (16 cartes)
+            { id: 'e2_p1_001', ext: 'E2_P1', sortYear: 2026, name: "Activité (vs Tâche)", years: "Ergonomie / Cours d'action", rarity: "rare", courant: "Action Située", work: "Leplat & Hoc / Durand", motif: "motion", c1: "#059669", c2: "#a7f3d0", ped: 92, inst: 78, sci: 94, quote: "La tâche est ce qui est prescrit ; l'activité est ce que l'élève fait réellement pour y répondre.", contribution: "Distinguer tâche prescrite et activité réelle permet d'ajuster finement la leçon d'EPS." },
+            { id: 'e2_p1_002', ext: 'E2_P1', sortYear: 2026, name: "Performance & Maîtrise", years: "Évaluation EPS", rarity: "common", courant: "Résultat & Processus", work: "Programmes EPS", motif: "olympic", c1: "#64748b", c2: "#cbd5e1", ped: 84, inst: 80, sci: 76, quote: "Mesurer la performance chiffrée ne suffit pas sans analyser la maîtrise motrice qui la produit.", contribution: "En E2, articuler résultat quantitatif et efficacité qualitative du geste." },
+            { id: 'e2_p1_003', ext: 'E2_P1', sortYear: 2026, name: "Expérience Corporelle", years: "Cours d'action", rarity: "uncommon", courant: "Phénoménologie & Vécu", work: "Adé, Terré & Gal-Petitfaux", motif: "harmony", c1: "#10b981", c2: "#d1fae5", ped: 88, inst: 74, sci: 88, quote: "L'élève agit en fonction de ce qui fait sens pour lui dans la situation.", contribution: "Prendre en compte le vécu subjectif des élèves pour transformer durablement leurs conduites." },
+            { id: 'e2_p1_004', ext: 'E2_P1', sortYear: 2026, name: "Motifs d'Agir", years: "Motivation & Sens", rarity: "rare", courant: "Engagement Élève", work: "Didactique & Psychologie", motif: "network", c1: "#2563eb", c2: "#93c5fd", ped: 90, inst: 76, sci: 88, quote: "Comprendre pourquoi l'élève s'engage : réussir, se confronter, s'éprouver ou être avec les autres.", contribution: "Lever les freins à l'engagement en reliant les consignes aux motifs d'agir dominants." },
+            { id: 'e2_p1_005', ext: 'E2_P1', sortYear: 2026, name: "Sensations Corporelles", years: "Proprioception & Ressentis", rarity: "common", courant: "Conscience Corporelle", work: "Intéroception & Repères internes", motif: "science", c1: "#64748b", c2: "#cbd5e1", ped: 85, inst: 72, sci: 84, quote: "Croiser les sensations internes (essoufflement, tension) avec des repères externes objectifs.", contribution: "Fondamental en CA5 (Step, Musculation) et en natation/sauvetage." },
+            { id: 'e2_p1_006', ext: 'E2_P1', sortYear: 2002, name: "Émotions (Luc Ria)", years: "Luc Ria (2001–2006)", rarity: "epic", courant: "Cours d'Action & Affects", work: "Émotions et activité en EPS", motif: "harmony", c1: "#9333ea", c2: "#f3e8ff", ped: 94, inst: 78, sci: 94, quote: "Les émotions ne perturbent pas l'apprentissage : elles orientent directement l'action.", contribution: "Gérer la peur, la fierté ou la gêne face au regard d'autrui en EPS." },
+            { id: 'e2_p1_007', ext: 'E2_P1', sortYear: 2026, name: "Apprentissage Moteur", years: "Transformations durables", rarity: "rare", courant: "Acquisition Motrice", work: "Schmidt / Famose", motif: "motion", c1: "#2563eb", c2: "#bfdbfe", ped: 92, inst: 78, sci: 95, quote: "Une transformation durable des conduites motrices, distinguée de la simple performance ponctuelle.", contribution: "Exige répétition variée, feedback pertinent et mise en projet de l'élève." },
+            { id: 'e2_p1_008', ext: 'E2_P1', sortYear: 2026, name: "Conditions de l'Apprentissage", years: "Pédagogie Active", rarity: "uncommon", courant: "Quantité, Qualité, Feedback", work: "Didactique de l'EPS", motif: "tactics", c1: "#059669", c2: "#a7f3d0", ped: 91, inst: 78, sci: 86, quote: "Temps d'engagement moteur élevé, difficulté optimale et connaissances des résultats.", contribution: "Grille d'analyse incontournable pour toute séquence proposée à l'Écrit 2." },
+            { id: 'e2_p1_009', ext: 'E2_P1', sortYear: 1934, name: "Techniques du Corps (Mauss)", years: "Marcel Mauss (1934)", rarity: "legendary", courant: "Anthropologie du Geste", work: "Les Techniques du corps (1934)", motif: "book", c1: "#f59e0b", c2: "#fef08a", ped: 92, inst: 86, sci: 98, quote: "Les façons dont les hommes, société par société, savent se servir de leur corps.", contribution: "Le geste n'est jamais purement naturel : il est culturellement transmis et appris." },
+            { id: 'e2_p1_010', ext: 'E2_P1', sortYear: 2026, name: "Effort & Dépassement", years: "Physiologie & Volonté", rarity: "common", courant: "Engagement Énergétique", work: "Sciences de l'effort", motif: "motion", c1: "#64748b", c2: "#cbd5e1", ped: 82, inst: 74, sci: 80, quote: "L'effort combine une charge physiologique objective et un investissement psychologique volontaire.", contribution: "Savoir doser l'effort pour éviter le décrochage comme le surmenage." },
+            { id: 'e2_p1_011', ext: 'E2_P1', sortYear: 2026, name: "Types d'Effort & Charges", years: "Aérobie / Anaérobie", rarity: "uncommon", courant: "Planification de la Charge", work: "Intensité, Durée, Récupération", motif: "science", c1: "#10b981", c2: "#d1fae5", ped: 86, inst: 76, sci: 90, quote: "Moduler intensité, volume et récupération selon la filière énergétique visée.", contribution: "Essentiel en Relais vitesse, Step, Sauvetage et Musculation." },
+            { id: 'e2_p1_012', ext: 'E2_P1', sortYear: 1998, name: "Delignières (Perception Effort)", years: "Didier Delignières (1998)", rarity: "mythic", courant: "Éducation à l'Effort", work: "Perception de l'effort et EPS", motif: "science", c1: "#f43f5e", c2: "#fef08a", ped: 96, inst: 84, sci: 99, quote: "L'effort perçu est une construction cognitive et émotionnelle que l'EPS doit apprendre à réguler.", contribution: "Auteur clé pour relier échelles de ressenti (Borg/RPE) et autonomie de l'élève." },
+            { id: 'e2_p1_013', ext: 'E2_P1', sortYear: 2026, name: "Goût de l'Effort", years: "Plaisir & Persévérance", rarity: "uncommon", courant: "Adhésion Durable", work: "Gagnaire & Lavie / Delignières", motif: "harmony", c1: "#047857", c2: "#6ee7b7", ped: 89, inst: 74, sci: 85, quote: "Faire éprouver le plaisir de progresser et de se dépasser pour rendre l'effort désirable.", contribution: "Levier central contre l'abandon sportif et la sédentarité à l'adolescence." },
+            { id: 'e2_p1_014', ext: 'E2_P1', sortYear: 1985, name: "Deci & Ryan (SDT)", years: "1985 – 2000", rarity: "legendary", courant: "Autodétermination", work: "Théorie de l'autodétermination", motif: "harmony", c1: "#d97706", c2: "#fef9c3", ped: 95, inst: 82, sci: 97, quote: "Autonomie, compétence et affiliation sociale sont les 3 besoins psychologiques fondamentaux.", contribution: "Cadre de référence absolu pour concevoir des situations motivantes en E2." },
+            { id: 'e2_p1_015', ext: 'E2_P1', sortYear: 1990, name: "Jean-Paul Famose (Tâche)", years: "1990", rarity: "epic", courant: "Difficulté Optimale", work: "Apprentissage moteur et difficulté de la tâche", motif: "tactics", c1: "#a855f7", c2: "#fae8ff", ped: 95, inst: 80, sci: 96, quote: "Ajuster la difficulté objective de la tâche pour qu'elle reste dans la zone de défi optimal.", contribution: "Permet de justifier scientifiquement chaque variable didactique proposée." },
+            { id: 'e2_p1_016', ext: 'E2_P1', sortYear: 2003, name: "Luc Ria (Indécision & Classe)", years: "2003", rarity: "mythic", courant: "Analyse de l'Activité", work: "Les émotions de l'enseignant et de l'élève", motif: "network", c1: "#f43f5e", c2: "#fef08a", ped: 97, inst: 82, sci: 96, quote: "Comprendre les dilemmes émotionnels et cognitifs vécus en situation réelle de classe.", contribution: "Indispensable pour analyser l'intervention enseignante en Écrit 2." },
 
-        const RARITY_POINTS = {
-            common: 1, uncommon: 10, rare: 100, epic: 1000, legendary: 10000, mythic: 100000, secret: 0
-        };
-        const RARITY_SORT_RANK = {
-            common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, mythic: 6, secret: 7
-        };
-        const VARIANT_SORT_RANK = { normal: 0, foil: 1, archive: 2 };
+            // PACK 2 (E2_P2) : Bien-être & Développement des adolescents (12 cartes)
+            { id: 'e2_p2_001', ext: 'E2_P2', sortYear: 1946, name: "Bien-être Bio-Psycho-Social", years: "OMS (1946)", rarity: "legendary", courant: "Santé Globale", work: "Définition OMS de la santé", motif: "harmony", c1: "#f59e0b", c2: "#fef08a", ped: 94, inst: 90, sci: 92, quote: "Un état complet de bien-être physique, mental et social, et pas seulement l'absence de maladie.", contribution: "Fonde la finalité santé moderne de l'EPS au-delà de la seule hygiène physique." },
+            { id: 'e2_p2_002', ext: 'E2_P2', sortYear: 2026, name: "Image de Soi & Estime de Soi", years: "Psychologie de l'Ado", rarity: "rare", courant: "Identité Corporelle", work: "Fox & Corbin / Marsh", motif: "harmony", c1: "#2563eb", c2: "#93c5fd", ped: 91, inst: 76, sci: 90, quote: "L'estime de soi corporelle se construit à travers les réussites perçues et le regard des pairs.", contribution: "Sécuriser l'image de soi en Acrosport, Danse, Cirque ou Sauvetage." },
+            { id: 'e2_p2_003', ext: 'E2_P2', sortYear: 2026, name: "Relations Sociales & Pairs", years: "Sociologie de l'Ado", rarity: "uncommon", courant: "Affiliation & Groupe", work: "Dynamique de groupe en EPS", motif: "network", c1: "#10b981", c2: "#d1fae5", ped: 88, inst: 78, sci: 84, quote: "À l'adolescence, l'appartenance au groupe de pairs conditionne fortement l'engagement.", contribution: "Utiliser les groupes affinitaires ou hétérogènes à bon escient." },
+            { id: 'e2_p2_004', ext: 'E2_P2', sortYear: 2026, name: "Relations à l'Environnement", years: "CA2 & Éco-citoyenneté", rarity: "common", courant: "Milieu Incertain", work: "Adaptation & Responsabilité", motif: "nature", c1: "#64748b", c2: "#cbd5e1", ped: 83, inst: 78, sci: 80, quote: "Lire les indices d'un milieu variable pour agir avec sécurité et respect.", contribution: "Pivot des activités de pleine nature et du Sauvetage aquatique." },
+            { id: 'e2_p2_005', ext: 'E2_P2', sortYear: 1945, name: "Henri Wallon (Développement)", years: "1879 – 1962", rarity: "mythic", courant: "Psychologie Génétique", work: "Les origines du caractère chez l'enfant", motif: "book", c1: "#f43f5e", c2: "#fef08a", ped: 95, inst: 86, sci: 98, quote: "La crise de l'adolescence articule transformations corporelles, émotions et construction identitaire.", contribution: "Comprendre les réactions affectives et opposantes de l'adolescent face à la tâche." },
+            { id: 'e2_p2_006', ext: 'E2_P2', sortYear: 1950, name: "Erik Erikson (Identité)", years: "1902 – 1994", rarity: "epic", courant: "Identité vs Confusion", work: "Enfance et société (1950)", motif: "book", c1: "#a855f7", c2: "#fae8ff", ped: 91, inst: 78, sci: 93, quote: "L'adolescence est le stade décisif de la construction de l'identité personnelle et sociale.", contribution: "Explique le besoin de reconnaissance et la sensibilité au jugement des autres." },
+            { id: 'e2_p2_007', ext: 'E2_P2', sortYear: 1997, name: "Albert Bandura (Auto-efficacité)", years: "1997", rarity: "legendary", courant: "Apprentissage Social", work: "Self-Efficacy: The Exercise of Control", motif: "science", c1: "#d97706", c2: "#fef9c3", ped: 96, inst: 80, sci: 97, quote: "Le sentiment d'efficacité personnelle détermine le choix de s'engager et la persévérance.", contribution: "S'appuie sur les expériences de maîtrise, l'expérience vicariante et la persuasion verbale." },
+            { id: 'e2_p2_008', ext: 'E2_P2', sortYear: 2026, name: "Rapport au Corps", years: "Puberté & Métamorphose", rarity: "common", courant: "Transformation Physique", work: "Développement ado en EPS", motif: "motion", c1: "#64748b", c2: "#cbd5e1", ped: 86, inst: 74, sci: 82, quote: "La croissance rapide modifie les repères kinesthésiques et le rapport à son propre corps.", contribution: "Adapter les exigences motrices et éviter l'exposition humiliante du corps." },
+            { id: 'e2_p2_009', ext: 'E2_P2', sortYear: 2026, name: "Rapport aux Autres", years: "Coopération & Opposition", rarity: "uncommon", courant: "Socialisation Motrice", work: "Parlebas / Jeux collectifs", motif: "harmony", c1: "#059669", c2: "#a7f3d0", ped: 88, inst: 78, sci: 84, quote: "Apprendre à collaborer, communiquer et respecter l'adversaire comme partenaire indispensable.", contribution: "Central en Handball, Acrosport, Lutte et Relais vitesse." },
+            { id: 'e2_p2_010', ext: 'E2_P2', sortYear: 1998, name: "Rapport au Risque (Obj. vs Subj.)", years: "Collard / Delignières", rarity: "mythic", courant: "Gestion du Risque", work: "Risque objectif vs Risque subjectif", motif: "shield", c1: "#f43f5e", c2: "#fef08a", ped: 96, inst: 86, sci: 96, quote: "Créer une prise de risque subjective élevée tout en maintenant un risque objectif nul.", contribution: "Clé de voûte de la sécurité en Acrosport, Lutte, Cirque et Sauvetage." },
+            { id: 'e2_p2_011', ext: 'E2_P2', sortYear: 1998, name: "Rapport à la Règle", years: "Méard & Bertone (1998)", rarity: "rare", courant: "De l'Anomie à l'Autonomie", work: "L'Autonomie de l'élève et l'intégration des règles", motif: "law", c1: "#2563eb", c2: "#bfdbfe", ped: 92, inst: 84, sci: 90, quote: "L'élève passe de l'anomie à l'hétéronomie, puis à l'autorégulation et à l'autonomie.", contribution: "Penser l'arbitrage, les rôles sociaux et l'acceptation des règles en classe." },
+            { id: 'e2_p2_012', ext: 'E2_P2', sortYear: 2026, name: "Climat de Maîtrise (Nicholls)", years: "1984 – 1989", rarity: "epic", courant: "Motivation & Progrès", work: "Buts de maîtrise vs buts d'ego", motif: "science", c1: "#9333ea", c2: "#f3e8ff", ped: 93, inst: 78, sci: 92, quote: "Valoriser le progrès personnel et l'effort plutôt que la seule comparaison aux autres.", contribution: "Diminue l'anxiété sociale des adolescents en difficulté motrice." },
 
-        const MAX_ENERGY_PACKS = 10;
-        const RECHARGE_INTERVAL_MS = 10 * 60 * 1000;
-        const MAX_ELITE_PACKS = 2;
-        const ELITE_RECHARGE_INTERVAL_MS = 12 * 60 * 60 * 1000;
+            // PACK 3 (E2_P3) : Didactique, Pédagogie & Technologie des 9 APSA (13 cartes)
+            { id: 'e2_p3_001', ext: 'E2_P3', sortYear: 2026, name: "Relais Vitesse (CA1)", years: "APSA Athlétisme • CA1", rarity: "rare", courant: "Transmission Lancée", work: "Zone de transmission & Vitesse optimale", motif: "motion", c1: "#2563eb", c2: "#93c5fd", ped: 90, inst: 82, sci: 86, quote: "Conserver la vitesse maximale du témoin en coordonnant les vitesses du donneur et du receveur.", contribution: "Variables clés : longueur de zone, repères de déclenchement, signal sonore ou visuel." },
+            { id: 'e2_p3_002', ext: 'E2_P3', sortYear: 2026, name: "Sauvetage Aquatique (CA2)", years: "APSA Aquatique • CA2", rarity: "rare", courant: "Sécurité & Adaptation", work: "Remorquage, apnée & gestion de l'effort", motif: "shield", c1: "#2563eb", c2: "#bfdbfe", ped: 91, inst: 86, sci: 85, quote: "Allier vitesse d'intervention, efficacité respiratoire et sécurité de la victime.", contribution: "Variables : distance, profondeur du mannequin, matériel de flottaison." },
+            { id: 'e2_p3_003', ext: 'E2_P3', sortYear: 2026, name: "Lutte (CA4)", years: "APSA Combat • CA4", rarity: "epic", courant: "Déséquilibre & Contrôle", work: "Corps à corps, saisies & immobilisation", motif: "shield", c1: "#9333ea", c2: "#f3e8ff", ped: 91, inst: 82, sci: 86, quote: "Accepter le contact rapproché et exploiter les réactions de l'adversaire pour le contrôler.", contribution: "Variables : zone de combat, posture de départ, interdiction/autorisation des saisies." },
+            { id: 'e2_p3_004', ext: 'E2_P3', sortYear: 2026, name: "Tennis de Table (CA4)", years: "APSA Duel • CA4", rarity: "uncommon", courant: "Rupture d'Échange", work: "Placement, vitesse & effets de balle", motif: "tactics", c1: "#10b981", c2: "#d1fae5", ped: 88, inst: 78, sci: 84, quote: "Créer de l'incertitude spatio-temporelle pour mettre l'adversaire en difficulté.", contribution: "Variables : zones bonus, score parlant, taille de la table ou relance obligatoire." },
+            { id: 'e2_p3_005', ext: 'E2_P3', sortYear: 2026, name: "Step (CA5)", years: "APSA Entretien • CA5", rarity: "uncommon", courant: "Charge & Rythme", work: "Tempo BPM, hauteur du step & bras", motif: "science", c1: "#059669", c2: "#a7f3d0", ped: 87, inst: 78, sci: 86, quote: "Ajuster la charge cardiaque en combinant paramètres externes (BPM, hauteur) et ressentis.", contribution: "Permet à l'élève de concevoir un enchaînement adapté à son projet aérobie." },
+            { id: 'e2_p3_006', ext: 'E2_P3', sortYear: 2026, name: "Acrosport (CA3)", years: "APSA Artistique • CA3", rarity: "rare", courant: "Portés & Sécurité", work: "Porteur, voltigeur, pareur & chorégraphie", motif: "harmony", c1: "#2563eb", c2: "#93c5fd", ped: 92, inst: 82, sci: 85, quote: "Construire des pyramides stables et esthétiques en garantissant des zones de pose sûres.", contribution: "Articule rigueur biomécanique (alignements), confiance et création artistique." },
+            { id: 'e2_p3_007', ext: 'E2_P3', sortYear: 2026, name: "Arts du Cirque (CA3)", years: "APSA Artistique • CA3", rarity: "uncommon", courant: "Création & Prise de Risque", work: "Jonglage, équilibre, expression & regard", motif: "harmony", c1: "#047857", c2: "#6ee7b7", ped: 89, inst: 78, sci: 82, quote: "Transformer une prouesse technique en une intention expressive destinée au spectateur.", contribution: "Travaille l'acceptation de l'erreur, le risque maîtrisé et le statut de spectateur." },
+            { id: 'e2_p3_008', ext: 'E2_P3', sortYear: 2026, name: "Handball (CA4)", years: "APSA Sport Co • CA4", rarity: "legendary", courant: "Attaque / Défense", work: "Espace libre, tir en suspension & jeu rapide", motif: "tactics", c1: "#f59e0b", c2: "#fef08a", ped: 94, inst: 86, sci: 88, quote: "Faire circuler la balle pour déséquilibrer la défense et accéder à la cible protégée.", contribution: "Variables : surnombre offensif, couloirs de jeu, valeur différenciée des buts." },
+            { id: 'e2_p3_009', ext: 'E2_P3', sortYear: 2026, name: "Musculation (CA5)", years: "APSA Entretien • CA5", rarity: "legendary", courant: "Projet & Sécurité", work: "Charge (% RM), séries, répétitions & gainage", motif: "gym", c1: "#d97706", c2: "#fef9c3", ped: 93, inst: 86, sci: 92, quote: "Planifier et réguler sa charge de travail selon un mobile personnel (force, volume, endurance).", contribution: "Rôle de l'assureur/pareur et intégrité posturale du dos." },
+            { id: 'e2_p3_010', ext: 'E2_P3', sortYear: 2015, name: "Les 5 Champs d'Apprentissage", years: "CA1 à CA5 • Programmes", rarity: "mythic", courant: "Architecture Curriculaire", work: "BO Collège (2015) & Lycée (2019)", motif: "decree", c1: "#f43f5e", c2: "#fef08a", ped: 98, inst: 99, sci: 92, quote: "CA1 Performance • CA2 Environnement • CA3 Artistique • CA4 Duel/Co • CA5 Entretien de soi.", contribution: "Structure l'ensemble des parcours de formation de la 6e à la Terminale." },
+            { id: 'e2_p3_011', ext: 'E2_P3', sortYear: 2026, name: "Variables Didactiques", years: "Ingénierie Pédagogique", rarity: "epic", courant: "Adaptation des Tâches", work: "Espace, temps, règles, matériel, partenaires", motif: "tactics", c1: "#a855f7", c2: "#fae8ff", ped: 96, inst: 84, sci: 91, quote: "Modifier un paramètre de la tâche pour provoquer l'apparition d'un comportement moteur visé.", contribution: "Outil numéro 1 de l'épreuve d'Écrit 2 pour différencier une situation." },
+            { id: 'e2_p3_012', ext: 'E2_P3', sortYear: 2026, name: "Évaluation par Compétence", years: "CCF & Critères", rarity: "common", courant: "Formative & Certificative", work: "Indicateurs observables & Niveaux", motif: "book", c1: "#64748b", c2: "#cbd5e1", ped: 86, inst: 84, sci: 80, quote: "Évaluer une compétence exige des critères de réussite explicites et une situation complexe.", contribution: "Intégrer auto-évaluation et co-évaluation pour responsabiliser l'élève." },
+            { id: 'e2_p3_013', ext: 'E2_P3', sortYear: 2026, name: "Différenciation Pédagogique", years: "Louis Legrand / Perrenoud", rarity: "mythic", courant: "Réussite de Tous", work: "Parcours adaptés & Groupes de besoin", motif: "network", c1: "#f43f5e", c2: "#fef08a", ped: 97, inst: 90, sci: 93, quote: "Adapter les chemins, supports et étayages pour conduire tous les élèves vers la même cible.", contribution: "Répondre à l'hétérogénéité motrice, sociale et affective sans stigmatiser." }
+        ];
 
-        function createFreshSeason2State() {
-            const now = Date.now();
-            return {
-                season: 2,
-                edition: 'ecrit1_180',
-                credits: 0,
-                packsOpened: 0,
-                energyPacks: 10,
-                lastEnergyUpdate: now,
-                elitePacks: 2,
-                lastEliteUpdate: now,
-                hasSecretCapeps: false,
-                secretCount: 0,
-                lastBigPull: null,
-                elo: 1000,
-                titularDeck: [],
-                collection: {},
-                foilCollection: {},
-                archiveCollection: {},
-                stats: {
-                    boostersOpened: 0,
-                    totalCards: 0,
-                    duelsWon: 0,
-                    quizBest: 0,
-                    suddenDeathBest: 0,
-                    byRarity: { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, mythic: 0, secret: 0 }
-                },
-                soundEnabled: true
-            };
+        const ALL_CARDS_DB = [...CARDS_DB, ...E2_CARDS_DB];
+        let activeMode = 'E1';
+
+        function toggleModeE1E2() {
+            setAppMode(activeMode === 'E1' ? 'E2' : 'E1');
+        }
+
+        function setAppMode(mode) {
+            activeMode = mode;
+            const body = document.body;
+            const toggleBtn = document.getElementById('btn-mode-toggle');
+            const subtitle = document.getElementById('header-edition-subtitle');
+            const shopTitle = document.getElementById('shop-main-title');
+            const e1Grid = document.getElementById('boosters-grid-e1');
+            const e2Grid = document.getElementById('boosters-grid-e2');
+            const pTabsE1 = document.getElementById('pantheon-tabs-e1');
+            const pTabsE2 = document.getElementById('pantheon-tabs-e2');
+
+            if (mode === 'E2') {
+                body.classList.add('mode-e2');
+                if (toggleBtn) {
+                    toggleBtn.innerHTML = '☀️ E2';
+                    toggleBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-all shadow-md bg-white border-emerald-500 text-emerald-700 hover:scale-105 whitespace-nowrap';
+                }
+                if (subtitle) subtitle.textContent = "Édition Écrit 2 • Didactique, Pédagogie & 9 APSA + Secret #e2_000 • Saison 2";
+                if (shopTitle) shopTitle.textContent = "Boutique & Boosters — Écrit 2 (Didactique, Pédagogie & APSA)";
+                if (e1Grid) { e1Grid.classList.add('hidden'); e1Grid.classList.remove('grid'); }
+                if (e2Grid) { e2Grid.classList.remove('hidden'); e2Grid.classList.add('grid'); }
+                if (pTabsE1) { pTabsE1.classList.add('hidden'); pTabsE1.classList.remove('grid'); }
+                if (pTabsE2) { pTabsE2.classList.remove('hidden'); pTabsE2.classList.add('grid'); }
+                if (!String(currentPantheonExt).startsWith('E2_')) {
+                    selectPantheonExtension('E2_P1');
+                }
+            } else {
+                body.classList.remove('mode-e2');
+                if (toggleBtn) {
+                    toggleBtn.innerHTML = '🌙 E1';
+                    toggleBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-all shadow-md bg-slate-900 border-amber-400/70 text-amber-300 hover:scale-105 whitespace-nowrap';
+                }
+                if (subtitle) subtitle.textContent = "Édition Écrit 1 • 3 Extensions (T1, T2, T3) × 60 Cartes + Secret #000 • Saison 2";
+                if (shopTitle) shopTitle.textContent = "Boutique & Boosters — CAPEPS TCG (Saison 2)";
+                if (e2Grid) { e2Grid.classList.add('hidden'); e2Grid.classList.remove('grid'); }
+                if (e1Grid) { e1Grid.classList.remove('hidden'); e1Grid.classList.add('grid'); }
+                if (pTabsE2) { pTabsE2.classList.add('hidden'); pTabsE2.classList.remove('grid'); }
+                if (pTabsE1) { pTabsE1.classList.remove('hidden'); pTabsE1.classList.add('grid'); }
+                if (String(currentPantheonExt).startsWith('E2_')) {
+                    selectPantheonExtension('T1');
+                }
+            }
+            updateUI();
         }
 
         let gameState = createFreshSeason2State();
@@ -2308,10 +2535,13 @@
         }
 
         function drawOneCardFromExtension(extId, isElite = false, isGodPack = false) {
+            const isE2 = String(extId).startsWith('E2_');
             if (Math.random() < 0.00005) {
-                return { ...SECRET_CAPEPS_CARD, ext: extId, variant: 'normal' };
+                return isE2
+                    ? { ...SECRET_CAPEPS_E2_CARD, ext: extId, variant: 'normal' }
+                    : { ...SECRET_CAPEPS_CARD, ext: extId, variant: 'normal' };
             }
-            const extPool = CARDS_DB.filter(c => c.ext === extId);
+            const extPool = ALL_CARDS_DB.filter(c => c.ext === extId);
             const targetRarity = isGodPack
                 ? (Math.random() < 0.25 ? 'mythic' : (Math.random() < 0.5 ? 'legendary' : 'epic'))
                 : rollRarityForExtension(isElite);
@@ -2718,7 +2948,7 @@
             document.getElementById('preview-ext-desc').textContent = meta.desc;
 
             const listEl = document.getElementById('preview-cards-list');
-            const extCards = CARDS_DB.filter(c => c.ext === extId)
+            const extCards = ALL_CARDS_DB.filter(c => c.ext === extId)
                 .sort((a, b) => (RARITY_SORT_RANK[b.rarity] || 0) - (RARITY_SORT_RANK[a.rarity] || 0) || (a.sortYear - b.sortYear));
 
             listEl.innerHTML = extCards.map(c => {
@@ -2783,7 +3013,7 @@
             const searchTerm = (document.getElementById('collection-search')?.value || '').trim().toLowerCase();
             const ownershipFilter = document.getElementById('ownership-filter')?.value || 'all';
 
-            let list = CARDS_DB.filter(c => c.ext === currentPantheonExt);
+            let list = ALL_CARDS_DB.filter(c => c.ext === currentPantheonExt);
             if (currentRarityFilter !== 'all') list = list.filter(c => c.rarity === currentRarityFilter);
             if (searchTerm) {
                 list = list.filter(c =>
@@ -2812,8 +3042,9 @@
                 const archiveCount = gameState.archiveCollection?.[card.id] || 0;
                 const isLocked = count === 0;
                 const bestVariant = archiveCount > 0 ? 'archive' : (foilCount > 0 ? 'foil' : 'normal');
+                const safeIdArg = typeof card.id === 'string' ? `'${card.id}'` : card.id;
                 return `
-                    <div ${isLocked ? '' : `onclick="openCardModal(${card.id}, { initialView: 'card' })"`} class="h-[340px] ${isLocked ? 'cursor-default' : 'cursor-pointer transform hover:-translate-y-1 transition'}">
+                    <div ${isLocked ? '' : `onclick="openCardModal(${safeIdArg}, { initialView: 'card' })"`} class="h-[340px] ${isLocked ? 'cursor-default' : 'cursor-pointer transform hover:-translate-y-1 transition'}">
                         ${buildCardHTML(card, { count: isLocked ? null : count, isLocked, compact: true, variant: bestVariant })}
                     </div>
                 `;
@@ -3008,9 +3239,9 @@
 
         function openCardModal(cardId, options = {}) {
             const { initialView = 'revision', variant = null } = options;
-            if (cardId === 0) { openSecretModal({ initialView }); return; }
+            if (cardId === 0 || cardId === 'e2_000') { openSecretModal({ initialView }); return; }
             currentModalCardId = cardId;
-            const card = CARDS_DB.find(c => c.id === cardId);
+            const card = ALL_CARDS_DB.find(c => String(c.id) === String(cardId));
             if (!card) return;
             const count = gameState.collection[cardId] || 0;
             const foilCount = gameState.foilCollection?.[cardId] || 0;
@@ -3557,6 +3788,16 @@
                 if (shopExt) shopExt.textContent = extOwned;
                 if (pextProg) pextProg.textContent = extOwned;
                 if (pextBar) pextBar.style.width = `${Math.round((extOwned / 60) * 100)}%`;
+            });
+            ['E2_P1', 'E2_P2', 'E2_P3'].forEach(ext => {
+                const extTotal = E2_CARDS_DB.filter(c => c.ext === ext).length;
+                const extOwned = E2_CARDS_DB.filter(c => c.ext === ext && (gameState.collection[c.id] || 0) > 0).length;
+                const shopExt = document.getElementById(`ext-count-${ext}`);
+                const pextProg = document.getElementById(`pext-prog-${ext}`);
+                const pextBar = document.getElementById(`pext-bar-${ext}`);
+                if (shopExt) shopExt.textContent = extOwned;
+                if (pextProg) pextProg.textContent = extOwned;
+                if (pextBar && extTotal > 0) pextBar.style.width = `${Math.round((extOwned / extTotal) * 100)}%`;
             });
 
             const secretStatusEl = document.getElementById('secret-capeps-status');
