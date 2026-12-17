@@ -25,12 +25,85 @@
                 radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.06), transparent 55%);
         }
         body.mode-e2 {
-            background-color: #f4f1ea;
+            background-color: #ece7dc;
             color: #0f172a;
             background-image:
-                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12), transparent 40%),
-                radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.12), transparent 40%),
-                radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.06), transparent 55%);
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.10), transparent 40%),
+                radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.10), transparent 40%),
+                radial-gradient(circle at 50% 45%, rgba(180, 83, 9, 0.05), transparent 55%);
+        }
+        body.mode-e2 header {
+            background-color: rgba(247, 244, 238, 0.96) !important;
+            border-bottom-color: #d6d0c4 !important;
+        }
+        body.mode-e2 .text-white {
+            color: #0f172a;
+        }
+        body.mode-e2 .bg-slate-900\/85,
+        body.mode-e2 .bg-slate-900\/70,
+        body.mode-e2 .bg-slate-900\/60,
+        body.mode-e2 .bg-slate-950\/90,
+        body.mode-e2 .bg-slate-950\/80,
+        body.mode-e2 .bg-\[\#111827\] {
+            background-color: #f7f4ee;
+            border-color: #d6d0c4;
+            color: #0f172a;
+        }
+        body.mode-e2 nav {
+            background-color: #e4ded2 !important;
+            border-color: #d6d0c4 !important;
+        }
+        body.mode-e2 .text-slate-400,
+        body.mode-e2 .text-slate-300 {
+            color: #475569;
+        }
+        /* Contraste renforcé des textes jaunes / ambre en Mode Jour (E2) */
+        body.mode-e2 .text-amber-200,
+        body.mode-e2 .text-amber-300,
+        body.mode-e2 .text-yellow-200,
+        body.mode-e2 .text-yellow-300 {
+            color: #92400e !important;
+        }
+        body.mode-e2 .text-amber-400,
+        body.mode-e2 .text-yellow-400,
+        body.mode-e2 .text-yellow-500 {
+            color: #b45309 !important;
+        }
+        body.mode-e2 .text-amber-100,
+        body.mode-e2 .text-yellow-100 {
+            color: #78350f !important;
+        }
+        /* Conserver le texte clair et l'or lumineux à l'intérieur des cartes et des boosters */
+        body.mode-e2 .card-container .text-white,
+        body.mode-e2 .booster-pack .text-white,
+        body.mode-e2 .card-back .text-white,
+        body.mode-e2 .bg-gradient-to-r .text-white,
+        body.mode-e2 button.bg-indigo-600,
+        body.mode-e2 button.bg-rose-600,
+        body.mode-e2 button.bg-emerald-600 {
+            color: #ffffff !important;
+        }
+        body.mode-e2 .card-container .text-amber-200,
+        body.mode-e2 .card-container .text-amber-300,
+        body.mode-e2 .card-container .text-yellow-300,
+        body.mode-e2 .booster-pack .text-amber-200,
+        body.mode-e2 .booster-pack .text-amber-300,
+        body.mode-e2 .booster-pack .text-yellow-300 {
+            color: #fcd34d !important;
+        }
+        body.mode-e2 .card-container .text-slate-300,
+        body.mode-e2 .booster-pack .text-slate-300 {
+            color: #cbd5e1 !important;
+        }
+        body.mode-e2 .card-container .text-slate-400,
+        body.mode-e2 .booster-pack .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        body.mode-e2 input,
+        body.mode-e2 select {
+            background-color: #f7f4ee !important;
+            color: #0f172a !important;
+            border-color: #d6d0c4 !important;
         }
         body.mode-e2 header {
             background-color: rgba(248, 250, 252, 0.94) !important;
@@ -359,13 +432,9 @@
                     <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center"><span class="text-lg">🏛️</span></div>
                 </div>
                 <div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <h1 class="font-display text-base sm:text-xl font-extrabold tracking-wider bg-gradient-to-r from-amber-200 via-white to-amber-300 bg-clip-text text-transparent">
-                            CAPEPS TCG
-                        </h1>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                            Saison 2
-                    <p id="header-edition-subtitle" class="text-[10px] sm:text-[11px] text-slate-400">Édition Écrit 1 • 3 Extensions (T1, T2, T3) × 60 Cartes + Secret #000 • Saison 2</p>
+                    <h1 class="font-display text-base sm:text-xl font-extrabold tracking-wider bg-gradient-to-r from-amber-200 via-white to-amber-300 bg-clip-text text-transparent">
+                        CAPEPS TCG
+                    </h1>
                 </div>
             </div>
 
@@ -397,7 +466,7 @@
             </div>
 
             <!-- Indicateurs Permanents -->
-            <div class="flex items-center flex-wrap gap-2">
+            <div class="flex flex-row items-center flex-wrap gap-2">
                 <div onclick="switchTab('collection')" class="cursor-pointer flex items-center gap-1.5 bg-amber-950/70 border border-amber-500/40 px-2.5 py-1.5 rounded-xl text-amber-300" title="Score de Collection (figé pendant l'ouverture)">
                     <span class="text-xs">🏅</span>
                     <span id="header-collection-score" class="font-extrabold text-xs sm:text-sm tabular-nums">0 pts</span>
