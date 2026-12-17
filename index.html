@@ -166,6 +166,76 @@
         .tear-perforation {
             background: repeating-linear-gradient(90deg, #fbbf24, #fbbf24 7px, transparent 7px, transparent 14px);
         }
+
+        /* [2] Animation Screen Shake pour les gros drops (Légendaire, Mythique, Secret) */
+        @keyframes screenShakeSoft {
+            0%, 100% { transform: translate(0, 0); }
+            15% { transform: translate(-4px, 2px); }
+            30% { transform: translate(4px, -2px); }
+            45% { transform: translate(-3px, -2px); }
+            60% { transform: translate(3px, 2px); }
+            75% { transform: translate(-2px, 1px); }
+            90% { transform: translate(2px, -1px); }
+        }
+        .screen-shake {
+            animation: screenShakeSoft 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* [3] Flash prismatique Secret (#000) avant le retournement */
+        @keyframes secretOverlayPulse {
+            0% { background: rgba(2, 6, 23, 0); opacity: 0; }
+            25% { background: rgba(2, 6, 23, 0.88); opacity: 1; }
+            55% { background: radial-gradient(circle, rgba(236,72,153,0.92) 0%, rgba(56,189,248,0.8) 38%, rgba(250,204,21,0.75) 68%, rgba(2,6,23,0.95) 100%); opacity: 1; }
+            100% { background: rgba(255, 255, 255, 0); opacity: 0; }
+        }
+        .secret-prismatic-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 95;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: secretOverlayPulse 0.65s ease-out forwards;
+        }
+
+        /* [7] Bandeau défilant Live Pulls */
+        @keyframes liveTickerScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .live-pulls-track {
+            display: flex;
+            width: max-content;
+            animation: liveTickerScroll 28s linear infinite;
+        }
+        .live-pulls-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* [10] Scintillement Near-Miss discret au survol sur certaines Rares de dos */
+        .near-miss-back {
+            position: relative;
+            overflow: hidden;
+        }
+        .near-miss-back::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -120%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+            transform: rotate(15deg);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .near-miss-back:hover::after {
+            opacity: 1;
+            left: 160%;
+            transition: left 0.85s ease-in-out, opacity 0.2s ease;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
@@ -473,6 +543,9 @@
                 <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
                     <button id="btn-reveal-all" onclick="revealAllCards()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg transition">
                         ⚡ Tout révéler
+                    </button>
+                    <button id="btn-reopen-booster" onclick="reopenLastBooster()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold shadow-lg transition">
+                        🔄 Réouvrir ce pack
                     </button>
                     <button id="btn-next-booster" onclick="resetToBooster()" class="hidden px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg transition">
                         ✅ Collecter & Retour aux 3 Boosters
@@ -831,6 +904,7 @@
                         <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 animate-pulse">● Live</span>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">Classement en temps réel : Score de Collection exponentiel, Packs ouverts, Cartes uniques (/180) et Cote ELO.</p>
+                    <div id="leaderboard-gap-badge" class="hidden mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border"></div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
                     <select id="leaderboard-sort" onchange="renderLeaderboardFromCache()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-500">
@@ -842,6 +916,16 @@
                         <option value="sudden">Trier par : 💀 Mort Subite</option>
                     </select>
                     <button onclick="fetchLeaderboard()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">🔄 Actualiser</button>
+                </div>
+            </div>
+
+            <!-- [7] Fil d'actualité en direct : Live Pulls -->
+            <div id="live-pulls-banner" class="hidden bg-slate-950/90 border border-amber-500/35 rounded-2xl px-4 py-2.5 overflow-hidden flex items-center gap-3 shadow-lg">
+                <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span> Live Pulls
+                </span>
+                <div class="overflow-hidden flex-grow">
+                    <div id="live-pulls-track" class="live-pulls-track text-xs text-slate-200 gap-6 items-center"></div>
                 </div>
             </div>
 
@@ -1472,6 +1556,7 @@
                 lastEliteUpdate: now,
                 hasSecretCapeps: false,
                 secretCount: 0,
+                lastBigPull: null,
                 elo: 1000,
                 titularDeck: [],
                 collection: {},
@@ -1495,6 +1580,7 @@
         let auraRevealedIndices = new Set();
         let revealedIndices = new Set();
         let isPackRevealPending = false;
+        let lastOpenedBooster = { extId: 'T1', isElite: false };
         let currentPantheonExt = 'T1';
         let currentRarityFilter = 'all';
         let currentModalCardId = null;
@@ -1631,6 +1717,55 @@
                     btn.classList.add('opacity-50');
                 }
             });
+
+            updateReopenBoosterButtonUI();
+        }
+
+        function updateReopenBoosterButtonUI() {
+            const btn = document.getElementById('btn-reopen-booster');
+            if (!btn) return;
+            const { extId, isElite } = lastOpenedBooster || { extId: 'T1', isElite: false };
+            if (isElite) {
+                if (gameState.elitePacks > 0) {
+                    btn.disabled = false;
+                    btn.className = 'px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-extrabold shadow-lg transition';
+                    btn.textContent = `✨ Réouvrir ce pack ${extId} Élite (${gameState.elitePacks}/${MAX_ELITE_PACKS})`;
+                } else {
+                    btn.disabled = true;
+                    btn.className = 'px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-bold cursor-not-allowed opacity-75';
+                    btn.textContent = `⏳ Coffret vide (0/${MAX_ELITE_PACKS})`;
+                }
+            } else {
+                if (gameState.energyPacks > 0) {
+                    btn.disabled = false;
+                    btn.className = 'px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold shadow-lg transition';
+                    btn.textContent = `🔄 Réouvrir ce pack ${extId} (${gameState.energyPacks}/${MAX_ENERGY_PACKS})`;
+                } else {
+                    btn.disabled = true;
+                    btn.className = 'px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-bold cursor-not-allowed opacity-75';
+                    btn.textContent = `⏳ Jauge vide (0/${MAX_ENERGY_PACKS})`;
+                }
+            }
+            if (isPackRevealPending) {
+                btn.classList.add('hidden');
+            }
+        }
+
+        function reopenLastBooster() {
+            const { extId, isElite } = lastOpenedBooster || { extId: 'T1', isElite: false };
+            recalculateEnergyPacks();
+            recalculateElitePacks();
+            if (isElite && gameState.elitePacks <= 0) {
+                updateReopenBoosterButtonUI();
+                showToast(`⏳ Coffret vide (0/${MAX_ELITE_PACKS}).`, "error");
+                return;
+            }
+            if (!isElite && gameState.energyPacks <= 0) {
+                updateReopenBoosterButtonUI();
+                showToast(`⏳ Jauge vide (0/${MAX_ENERGY_PACKS}).`, "error");
+                return;
+            }
+            openExtensionBooster(extId, isElite);
         }
 
         function loadGame() {
@@ -1893,6 +2028,58 @@
                 `;
             }).join('');
 
+            // [7] Mise à jour du fil « Live Pulls » avec les derniers gros drops (Légendaire, Mythique, Secret)
+            const liveBanner = document.getElementById('live-pulls-banner');
+            const liveTrack = document.getElementById('live-pulls-track');
+            if (liveBanner && liveTrack) {
+                const bigPulls = leaderboardCache
+                    .filter(p => p.save_data && p.save_data.season === 2 && p.save_data.lastBigPull && p.save_data.lastBigPull.cardName)
+                    .map(p => ({ username: p.username, hasSecret: p.hasSecret, ...p.save_data.lastBigPull }))
+                    .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+                    .slice(0, 12);
+
+                if (bigPulls.length > 0) {
+                    const itemsHTML = bigPulls.map(bp => {
+                        const rColor = bp.rarity === 'secret' ? 'text-pink-300' : bp.rarity === 'mythic' ? 'text-rose-400' : 'text-amber-300';
+                        const icon = bp.rarity === 'secret' ? '🌈' : bp.rarity === 'mythic' ? '🔥' : '👑';
+                        const varLabel = bp.variant === 'archive' ? ' (Archive)' : bp.variant === 'foil' ? ' (Foil)' : '';
+                        return `<span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <span>${icon}</span>
+                            <strong class="${bp.hasSecret ? 'chromatic-name' : 'text-white'}">${escapeHTML(bp.username)}</strong>
+                            <span class="text-slate-400">a tiré</span>
+                            <strong class="${rColor}">${escapeHTML(bp.cardName)}${varLabel}</strong>
+                        </span>`;
+                    }).join('<span class="text-slate-600 mx-4">•</span>');
+                    liveTrack.innerHTML = `<div class="flex items-center">${itemsHTML}</div><div class="flex items-center ml-8">${itemsHTML}</div>`;
+                    liveBanner.classList.remove('hidden');
+                } else {
+                    liveBanner.classList.add('hidden');
+                }
+            }
+
+            // [8] Badge « À X pts du joueur au-dessus » pour le joueur connecté
+            const gapBadgeEl = document.getElementById('leaderboard-gap-badge');
+            let myInlineGapHTML = '';
+            if (gapBadgeEl && currentUser) {
+                const scoreSorted = [...leaderboardCache].sort((a, b) => b.computedScore - a.computedScore || b.computedCards - a.computedCards || b.computedElo - a.computedElo);
+                const myIdx = scoreSorted.findIndex(p => p.id === currentUser.id);
+                if (myIdx === 0) {
+                    gapBadgeEl.className = 'mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border bg-amber-500/20 text-amber-300 border-amber-400/60';
+                    gapBadgeEl.innerHTML = '👑 1er du classement général !';
+                    myInlineGapHTML = `<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50">👑 1er</span>`;
+                } else if (myIdx > 0) {
+                    const above = scoreSorted[myIdx - 1];
+                    const diff = Math.max(1, above.computedScore - scoreSorted[myIdx].computedScore);
+                    gapBadgeEl.className = 'mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border bg-cyan-950/80 text-cyan-300 border-cyan-500/45';
+                    gapBadgeEl.innerHTML = `🎯 +${formatNumberFR(diff)} pts pour dépasser <strong>${escapeHTML(above.username)}</strong>`;
+                    myInlineGapHTML = `<span class="ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-950/90 text-cyan-300 border border-cyan-500/40">+${formatNumberFR(diff)} pts → #${myIdx}</span>`;
+                } else {
+                    gapBadgeEl.classList.add('hidden');
+                }
+            } else if (gapBadgeEl) {
+                gapBadgeEl.classList.add('hidden');
+            }
+
             tbody.innerHTML = sorted.map((row, idx) => {
                 const rank = idx + 1;
                 const isMe = currentUser && row.id === currentUser.id;
@@ -1915,7 +2102,7 @@
                             <div class="flex items-center flex-wrap">
                                 ${nameSpan}
                                 ${secretPill}
-                                ${isMe ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Vous</span>' : ''}
+                                ${isMe ? `<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Vous</span>${myInlineGapHTML}` : ''}
                             </div>
                         </td>
                         <td class="py-3 px-4 text-center font-extrabold text-amber-300 tabular-nums">${formatNumberFR(row.computedScore)} pts</td>
@@ -2065,6 +2252,27 @@
             setTimeout(() => flash.remove(), 1150);
         }
 
+        // [2] Légère secousse d'écran (Screen Shake) sur les gros drops
+        function triggerScreenShake() {
+            const target = document.querySelector('main') || document.body;
+            target.classList.remove('screen-shake');
+            void target.offsetWidth;
+            target.classList.add('screen-shake');
+            setTimeout(() => target.classList.remove('screen-shake'), 480);
+        }
+
+        // [3] Overlay d'assombrissement + flash prismatique Secret (~600ms)
+        function triggerSecretPrismaticFlash(callback) {
+            const overlay = document.createElement('div');
+            overlay.className = 'secret-prismatic-overlay';
+            overlay.innerHTML = `<div class="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-[0.2em] drop-shadow-2xl">🌈 SECRET CAPEPS 🌈</div>`;
+            document.body.appendChild(overlay);
+            setTimeout(() => {
+                if (typeof callback === 'function') callback();
+            }, 520);
+            setTimeout(() => overlay.remove(), 680);
+        }
+
         /* ==========================================================================
            5. TIRAGE DES BOOSTERS & DÉCOUVERTE SANS SPOIL (1 OU 2 CLICS)
            ========================================================================== */
@@ -2135,6 +2343,7 @@
             }
 
             playBoosterTearSound();
+            lastOpenedBooster = { extId, isElite };
             const isGodPack = !isElite && (Math.random() < 0.001);
             currentPack = [];
             auraRevealedIndices.clear();
@@ -2163,7 +2372,25 @@
                     gameState.hasSecretCapeps = true;
                     gameState.secretCount = (gameState.secretCount || 0) + 1;
                     gameState.stats.byRarity.secret = (gameState.stats.byRarity.secret || 0) + 1;
+                    gameState.lastBigPull = {
+                        cardName: item.name,
+                        rarity: 'secret',
+                        variant: item.variant || 'normal',
+                        timestamp: Date.now()
+                    };
                     return;
+                }
+                if (item.rarity === 'mythic' || item.rarity === 'legendary') {
+                    const prevRank = RARITY_SORT_RANK[gameState.lastBigPull?.rarity] || 0;
+                    const newRank = RARITY_SORT_RANK[item.rarity] || 0;
+                    if (!gameState.lastBigPull || newRank >= prevRank || (Date.now() - (gameState.lastBigPull.timestamp || 0)) > 60000) {
+                        gameState.lastBigPull = {
+                            cardName: item.name,
+                            rarity: item.rarity,
+                            variant: item.variant || 'normal',
+                            timestamp: Date.now()
+                        };
+                    }
                 }
                 const wasUnowned = !gameState.collection[item.id];
                 const wasFoilUnowned = item.variant === 'foil' && !gameState.foilCollection[item.id];
@@ -2189,6 +2416,7 @@
             document.getElementById('opened-cards-state').classList.remove('hidden');
             document.getElementById('opened-cards-state').classList.add('flex');
             document.getElementById('btn-next-booster').classList.add('hidden');
+            document.getElementById('btn-reopen-booster').classList.add('hidden');
             document.getElementById('btn-reveal-all').classList.remove('hidden');
 
             buildPackCardsDOM();
@@ -2224,9 +2452,13 @@
                 wrapper.id = `pack-card-wrapper-${index}`;
                 wrapper.onclick = () => handlePackCardClick(index);
 
+                // [10] Scintillement Near-Miss discret au survol sur ~45% des cartes Rares de dos
+                const hasNearMissShimmer = card.rarity === 'rare' && Math.random() < 0.45;
+                const shimmerClass = hasNearMissShimmer ? 'near-miss-back' : '';
+
                 wrapper.innerHTML = `
                     <div id="pack-card-inner-${index}" class="card-inner">
-                        <div id="pack-card-back-${index}" class="card-back bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#090d16] border-2 border-slate-700/80 shadow-2xl flex flex-col items-center justify-center p-4 select-none transition-all duration-300">
+                        <div id="pack-card-back-${index}" class="card-back ${shimmerClass} bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#090d16] border-2 border-slate-700/80 shadow-2xl flex flex-col items-center justify-center p-4 select-none transition-all duration-300">
                             <div class="w-16 h-16 rounded-full border border-slate-600/50 bg-slate-900/80 flex items-center justify-center mb-3 shadow-inner">
                                 <span class="text-2xl">🏛️</span>
                             </div>
@@ -2298,6 +2530,12 @@
                 return;
             }
 
+            // [3] Flash prismatique Secret (~600ms) avant le retournement 3D
+            if (card.rarity === 'secret') {
+                triggerSecretPrismaticFlash(() => flipCardFaceUp(index));
+                return;
+            }
+
             flipCardFaceUp(index);
         }
 
@@ -2320,16 +2558,22 @@
             playRevealSound(card.rarity, card.variant);
             if (card.rarity === 'secret') {
                 triggerMythicFlash();
+                triggerScreenShake();
                 spawnParticles(centerX, centerY, '#ec4899', 95);
                 spawnParticles(centerX, centerY, '#38bdf8', 75);
+                spawnParticles(centerX, centerY, '#facc15', 55);
                 showToast(`🌈 INCROYABLE ! CARTE SECRET CAPEPS (1/20 000) DÉBLOQUÉE !`, "legendary");
             } else if (card.rarity === 'mythic') {
                 triggerMythicFlash();
+                triggerScreenShake();
                 spawnParticles(centerX, centerY, '#f43f5e', 80);
-                spawnParticles(centerX, centerY, '#fef08a', 60);
+                spawnParticles(centerX, centerY, '#ef4444', 50);
+                spawnParticles(centerX, centerY, '#fef08a', 45);
                 showToast(`🔥 ARCHIVE MYTHIQUE : ${card.name} (+${formatNumberFR(rarityInfo.points)} pts) !`, "legendary");
             } else if (card.rarity === 'legendary') {
+                triggerScreenShake();
                 spawnParticles(centerX, centerY, '#fbbf24', 55);
+                spawnParticles(centerX, centerY, '#fde047', 35);
                 showToast(`👑 Archive Légendaire : ${card.name} !`, "legendary");
             } else if (card.rarity === 'epic') {
                 spawnParticles(centerX, centerY, '#a855f7', 35);
@@ -2370,6 +2614,8 @@
                 updateAuthHeaderUI();
                 saveGame();
                 document.getElementById('btn-reveal-all').classList.add('hidden');
+                document.getElementById('btn-reopen-booster').classList.remove('hidden');
+                updateReopenBoosterButtonUI();
                 document.getElementById('btn-next-booster').classList.remove('hidden');
                 document.getElementById('reveal-instruction').textContent = "✨ Toutes les archives sont révélées ! Votre score est mis à jour.";
             }
@@ -2381,6 +2627,7 @@
             updateAuthHeaderUI();
             document.getElementById('opened-cards-state').classList.add('hidden');
             document.getElementById('opened-cards-state').classList.remove('flex');
+            document.getElementById('btn-reopen-booster').classList.add('hidden');
             document.getElementById('closed-booster-state').classList.remove('hidden');
             document.getElementById('reveal-instruction').textContent = "Classées de gauche (moins rare) à droite (plus rare) — Cliquez pour révéler !";
         }
