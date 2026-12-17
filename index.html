@@ -189,54 +189,86 @@
         body.mode-e2 .card-container .bg-slate-950\/80 .text-purple-400 {
             color: #c084fc !important;
         }
-        body.mode-e2 input,
-        body.mode-e2 select {
-            background-color: #f7f4ee !important;
-            color: #0f172a !important;
-            border-color: #d6d0c4 !important;
-        }
-        body.mode-e2 header {
-            background-color: rgba(248, 250, 252, 0.94) !important;
-            border-bottom-color: #cbd5e1 !important;
-        }
-        body.mode-e2 .text-white {
-            color: #0f172a;
-        }
-        body.mode-e2 .bg-slate-900\/85,
-        body.mode-e2 .bg-slate-900\/70,
-        body.mode-e2 .bg-slate-900\/60,
-        body.mode-e2 .bg-slate-950\/90,
-        body.mode-e2 .bg-slate-950\/80,
-        body.mode-e2 .bg-\[\#111827\] {
-            background-color: #ffffff;
-            border-color: #cbd5e1;
-            color: #0f172a;
-        }
-        body.mode-e2 nav {
-            background-color: #e2e8f0 !important;
+        /* 4. Lisibilité haute-contraste de la Fiche de Révision & Modale d'Inspection en Mode Jour (E2) */
+        body.mode-e2 #card-modal > div,
+        body.mode-e2 #inspect-modal > div,
+        body.mode-e2 #revision-modal > div {
+            background-color: #ffffff !important;
             border-color: #cbd5e1 !important;
+            color: #0f172a !important;
         }
-        body.mode-e2 .text-slate-400,
-        body.mode-e2 .text-slate-300 {
-            color: #475569;
+        body.mode-e2 #card-modal h3,
+        body.mode-e2 #card-modal h4,
+        body.mode-e2 #inspect-modal h3,
+        body.mode-e2 #inspect-modal h4,
+        body.mode-e2 #revision-modal h3,
+        body.mode-e2 #revision-modal h4 {
+            color: #0f172a !important;
         }
-        /* Conserver le texte clair à l'intérieur des cartes et des boosters */
-        body.mode-e2 .card-container .text-white,
-        body.mode-e2 .booster-pack .text-white,
-        body.mode-e2 .card-back .text-white,
-        body.mode-e2 .bg-gradient-to-r .text-white,
-        body.mode-e2 button.bg-indigo-600,
-        body.mode-e2 button.bg-rose-600,
-        body.mode-e2 button.bg-emerald-600 {
-            color: #ffffff !important;
+        body.mode-e2 #card-modal p,
+        body.mode-e2 #card-modal li,
+        body.mode-e2 #card-modal ul,
+        body.mode-e2 #card-modal blockquote,
+        body.mode-e2 #inspect-modal p,
+        body.mode-e2 #inspect-modal li,
+        body.mode-e2 #inspect-modal blockquote,
+        body.mode-e2 #revision-modal p,
+        body.mode-e2 #revision-modal li,
+        body.mode-e2 #revision-modal blockquote {
+            color: #1e293b !important;
         }
-        body.mode-e2 .card-container .text-slate-300,
-        body.mode-e2 .booster-pack .text-slate-300 {
-            color: #cbd5e1 !important;
+        body.mode-e2 #card-modal .text-slate-200,
+        body.mode-e2 #card-modal .text-slate-300,
+        body.mode-e2 #card-modal .text-slate-400,
+        body.mode-e2 #card-modal .text-white:not(.card-container *):not(button.bg-gradient-to-r *),
+        body.mode-e2 #inspect-modal .text-slate-200,
+        body.mode-e2 #inspect-modal .text-slate-300,
+        body.mode-e2 #inspect-modal .text-slate-400,
+        body.mode-e2 #revision-modal .text-slate-200,
+        body.mode-e2 #revision-modal .text-slate-300,
+        body.mode-e2 #revision-modal .text-slate-400 {
+            color: #334155 !important;
         }
-        body.mode-e2 .card-container .text-slate-400,
-        body.mode-e2 .booster-pack .text-slate-400 {
-            color: #94a3b8 !important;
+        body.mode-e2 #card-modal .text-cyan-300,
+        body.mode-e2 #revision-modal .text-cyan-300 {
+            color: #0e7490 !important;
+        }
+        body.mode-e2 #card-modal .text-emerald-300,
+        body.mode-e2 #revision-modal .text-emerald-300 {
+            color: #047857 !important;
+        }
+        body.mode-e2 #card-modal .text-purple-300,
+        body.mode-e2 #revision-modal .text-purple-300 {
+            color: #6b21a8 !important;
+        }
+        body.mode-e2 #card-modal .text-rose-300,
+        body.mode-e2 #revision-modal .text-rose-300 {
+            color: #9f1239 !important;
+        }
+        body.mode-e2 #card-modal .text-indigo-300,
+        body.mode-e2 #revision-modal .text-indigo-300 {
+            color: #3730a3 !important;
+        }
+        body.mode-e2 #card-modal .bg-slate-950\/90:not(.card-container *),
+        body.mode-e2 #card-modal .bg-slate-950\/80:not(.card-container *),
+        body.mode-e2 #card-modal .bg-slate-950:not(.card-container *) {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        body.mode-e2 #card-modal blockquote,
+        body.mode-e2 #revision-modal blockquote {
+            background-color: #fef3c7 !important;
+            border-left-color: #d97706 !important;
+            color: #78350f !important;
+        }
+        body.mode-e2 #card-modal #modal-tab-card.bg-amber-500,
+        body.mode-e2 #card-modal #modal-tab-revision.bg-amber-500 {
+            color: #0f172a !important;
+        }
+        body.mode-e2 #card-modal #modal-owned-badge {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
         }
         body.mode-e2 input,
         body.mode-e2 select {
