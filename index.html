@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAPEPS TCG — Jeu de Cartes à Collectionner Écrit 1 EPS</title>
+    <title>CAPEPS TCG — Jeu de Cartes à Collectionner Écrit 1 EPS (Saison 2)</title>
     <meta name="description" content="CAPEPS TCG : ouvre des boosters, collectionne les 180 cartes historiques de l'Écrit 1 du CAPEPS, défie tes amis en duel ELO et grimpe dans le classement général.">
     <meta name="keywords" content="CAPEPS TCG, CAPEPS, Écrit 1, EPS, STAPS, jeu de cartes, révision CAPEPS, TCG EPS">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,10 +12,10 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #070a10;
+            background-color: #0b0f19;
             color: #f1f5f9;
             overflow-x: hidden;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 12% 18%, rgba(30, 58, 138, 0.16), transparent 38%),
                 radial-gradient(circle at 88% 82%, rgba(153, 27, 27, 0.14), transparent 38%),
                 radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.06), transparent 55%);
@@ -52,23 +52,11 @@
             border-radius: 0.85rem;
             overflow: hidden;
         }
-        /* Gestion stricte des faces 3D sans zoom ni modale pendant l'ouverture */
-        .card-back {
-            transform: rotateY(0deg);
-            z-index: 2;
-        }
-        .card-front {
-            transform: rotateY(180deg);
-            z-index: 1;
-        }
-        .card-flipped .card-front {
-            z-index: 3;
-        }
-        .card-flipped .card-back {
-            z-index: 1;
-        }
+        .card-back { transform: rotateY(0deg); z-index: 2; }
+        .card-front { transform: rotateY(180deg); z-index: 1; }
+        .card-flipped .card-front { z-index: 3; }
+        .card-flipped .card-back { z-index: 1; }
 
-        /* Bordures par rareté */
         .rarity-common { border: 2px solid #64748b; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.75); }
         .rarity-uncommon { border: 2px solid #10b981; box-shadow: 0 10px 25px -5px rgba(16,185,129,0.25); }
         .rarity-rare { border: 2.5px solid #3b82f6; box-shadow: 0 0 20px rgba(59,130,246,0.45); }
@@ -91,7 +79,6 @@
             box-shadow: 0 0 45px rgba(236,72,153,0.9), 0 0 25px rgba(56,189,248,0.8);
         }
 
-        /* Auras et vibration sur place au 1er clic (Épique, Légendaire, Mythique, Secret) sans agrandissement */
         @keyframes auraVibrate {
             0%, 100% { transform: translateX(0px) rotate(0deg); }
             20% { transform: translateX(-2px) rotate(-0.7deg); }
@@ -167,7 +154,6 @@
             background: repeating-linear-gradient(90deg, #fbbf24, #fbbf24 7px, transparent 7px, transparent 14px);
         }
 
-        /* [2] Animation Screen Shake pour les gros drops (Légendaire, Mythique, Secret) */
         @keyframes screenShakeSoft {
             0%, 100% { transform: translate(0, 0); }
             15% { transform: translate(-4px, 2px); }
@@ -181,7 +167,6 @@
             animation: screenShakeSoft 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
         }
 
-        /* [3] Flash prismatique Secret (#000) avant le retournement */
         @keyframes secretOverlayPulse {
             0% { background: rgba(2, 6, 23, 0); opacity: 0; }
             25% { background: rgba(2, 6, 23, 0.88); opacity: 1; }
@@ -199,7 +184,6 @@
             animation: secretOverlayPulse 0.65s ease-out forwards;
         }
 
-        /* [7] Bandeau défilant Live Pulls */
         @keyframes liveTickerScroll {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -209,11 +193,8 @@
             width: max-content;
             animation: liveTickerScroll 28s linear infinite;
         }
-        .live-pulls-track:hover {
-            animation-play-state: paused;
-        }
+        .live-pulls-track:hover { animation-play-state: paused; }
 
-        /* [10] Scintillement Near-Miss discret au survol sur certaines Rares de dos */
         .near-miss-back {
             position: relative;
             overflow: hidden;
@@ -225,7 +206,7 @@
             left: -120%;
             width: 55%;
             height: 200%;
-            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
             transform: rotate(15deg);
             pointer-events: none;
             opacity: 0;
@@ -244,7 +225,7 @@
 
     <!-- MODALE AUTHENTIFICATION SUPABASE -->
     <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-[#111623] border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-auto">
+        <div class="bg-[#111827] border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-auto">
             <button id="auth-close-btn" onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold text-sm transition">✕</button>
             <div class="text-center mb-5">
                 <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-700 via-amber-500 to-rose-600 p-[2px] shadow-lg mb-3">
@@ -289,7 +270,7 @@
 
     <!-- MODALE APERÇU DES 60 CARTES D'UN BOOSTER -->
     <div id="pack-preview-modal" onclick="closePackPreviewModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div onclick="event.stopPropagation()" class="bg-[#111623] border border-slate-700 rounded-3xl max-w-5xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] flex flex-col">
+        <div onclick="event.stopPropagation()" class="bg-[#111827] border border-slate-700 rounded-3xl max-w-5xl w-full p-5 sm:p-7 shadow-2xl relative my-auto max-h-[90vh] flex flex-col">
             <button onclick="closePackPreviewModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold transition">✕</button>
             <div class="border-b border-slate-800 pb-4 pr-10">
                 <span id="preview-ext-badge" class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40"></span>
@@ -361,13 +342,13 @@
                     <span id="header-collection-score" class="font-extrabold text-xs sm:text-sm tabular-nums">0 pts</span>
                 </div>
 
-                <div onclick="switchTab('leaderboard')" class="cursor-pointer flex items-center gap-1.5 bg-sky-950/75 border border-sky-500/40 px-2.5 py-1.5 rounded-xl text-sky-300" title="Total des packs ouverts">
+                <div onclick="switchTab('leaderboard')" class="cursor-pointer flex items-center gap-1.5 bg-cyan-950/75 border border-cyan-500/40 px-2.5 py-1.5 rounded-xl text-cyan-300" title="Total des packs ouverts">
                     <span class="text-xs">📦</span>
                     <span class="font-extrabold text-xs sm:text-sm tabular-nums"><span id="header-packs-opened">0</span> packs</span>
                 </div>
 
-                <!-- Jauge Wikimaster -->
-                <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-1 rounded-xl text-emerald-300" title="Jauge Wikimaster : +1 booster toutes les 10 min (max 10)">
+                <!-- Jauge Packs Normaux -->
+                <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-500/40 px-2.5 py-1 rounded-xl text-emerald-300" title="Jauge : +1 booster toutes les 10 min (max 10)">
                     <span class="text-sm">⚡</span>
                     <div class="leading-tight">
                         <div class="text-xs font-extrabold tabular-nums"><span id="energy-packs-count">10</span>/10</div>
@@ -375,8 +356,8 @@
                     </div>
                 </div>
 
-                <!-- Jauge Coffret Élite (1 toutes les 12h, max 2) -->
-                <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-rose-950/90 border border-rose-500/45 px-2.5 py-1 rounded-xl text-rose-200" title="Coffret Élite : +1 coffret toutes les 12h (max 2 accumulables, Rare+ garantie)">
+                <!-- Jauge Coffret Élite -->
+                <div onclick="switchTab('booster')" class="cursor-pointer flex items-center gap-1.5 bg-rose-950/90 border border-rose-500/45 px-2.5 py-1 rounded-xl text-rose-200" title="Coffret Élite : +1 coffret toutes les 12h (max 2, Rare+ garantie)">
                     <span class="text-sm">✨</span>
                     <div class="leading-tight">
                         <div class="text-xs font-extrabold tabular-nums"><span id="elite-packs-count">2</span>/2</div>
@@ -413,9 +394,7 @@
     <!-- CONTENU PRINCIPAL -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 flex flex-col">
 
-        <!-- ======================================================================
-             ONGLET 1 : BOUTIQUE & BOOSTERS
-             ====================================================================== -->
+        <!-- ONGLET 1 : BOUTIQUE & BOOSTERS -->
         <section id="view-booster" class="flex-grow flex flex-col items-center justify-between gap-4">
             <div class="w-full max-w-6xl bg-slate-900/85 border border-slate-800 rounded-2xl p-3">
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2 text-xs">
@@ -454,7 +433,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full justify-items-center">
                     <!-- BOOSTER T1 -->
                     <div class="flex flex-col items-center gap-3 w-full max-w-xs">
-                        <div onclick="openExtensionBooster('T1', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#0f294a] via-[#0d1829] to-[#172554] border-2 border-sky-400/75 flex flex-col justify-between overflow-hidden select-none group shadow-2xl">
+                        <div onclick="openExtensionBooster('T1', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#0f294a] via-[#0d1829] to-[#172554] border-2 border-sky-400/75 flex flex-col justify-between overflow-hidden select-none shadow-2xl">
                             <div class="relative z-10 pt-3 pb-2 px-4 bg-slate-950/80 border-b border-dashed border-sky-400/60 text-center">
                                 <span class="text-[10px] uppercase tracking-[0.2em] text-sky-300 font-bold">Extension T1 • 60 Cartes</span>
                                 <div class="tear-perforation h-1 w-full mt-2 opacity-75"></div>
@@ -478,7 +457,7 @@
 
                     <!-- BOOSTER T2 -->
                     <div class="flex flex-col items-center gap-3 w-full max-w-xs">
-                        <div onclick="openExtensionBooster('T2', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#063729] via-[#0b1b18] to-[#142b23] border-2 border-emerald-400/75 flex flex-col justify-between overflow-hidden select-none group shadow-2xl">
+                        <div onclick="openExtensionBooster('T2', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#063729] via-[#0b1b18] to-[#142b23] border-2 border-emerald-400/75 flex flex-col justify-between overflow-hidden select-none shadow-2xl">
                             <div class="relative z-10 pt-3 pb-2 px-4 bg-slate-950/80 border-b border-dashed border-emerald-400/60 text-center">
                                 <span class="text-[10px] uppercase tracking-[0.2em] text-emerald-300 font-bold">Extension T2 • 60 Cartes</span>
                                 <div class="tear-perforation h-1 w-full mt-2 opacity-75"></div>
@@ -502,7 +481,7 @@
 
                     <!-- BOOSTER T3 -->
                     <div class="flex flex-col items-center gap-3 w-full max-w-xs">
-                        <div onclick="openExtensionBooster('T3', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#3f1224] via-[#1c0f1b] to-[#2e1035] border-2 border-rose-400/75 flex flex-col justify-between overflow-hidden select-none group shadow-2xl">
+                        <div onclick="openExtensionBooster('T3', false)" class="booster-pack cursor-pointer relative w-full h-[380px] rounded-2xl bg-gradient-to-b from-[#3f1224] via-[#1c0f1b] to-[#2e1035] border-2 border-rose-400/75 flex flex-col justify-between overflow-hidden select-none shadow-2xl">
                             <div class="relative z-10 pt-3 pb-2 px-4 bg-slate-950/80 border-b border-dashed border-rose-400/60 text-center">
                                 <span class="text-[10px] uppercase tracking-[0.2em] text-rose-300 font-bold">Extension T3 • 60 Cartes</span>
                                 <div class="tear-perforation h-1 w-full mt-2 opacity-75"></div>
@@ -554,9 +533,7 @@
             </div>
         </section>
 
-        <!-- ======================================================================
-             ONGLET 2 : PANTHÉON (/180 + SECRET CAPEPS)
-             ====================================================================== -->
+        <!-- ONGLET 2 : PANTHÉON (/180 + SECRET CAPEPS) -->
         <section id="view-collection" class="hidden flex-col gap-5">
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -587,8 +564,8 @@
                         <div class="text-[11px] text-slate-400">🏅 Score de Collection</div>
                         <div id="kpi-collection-score" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5 tabular-nums">0 pts</div>
                     </div>
-                    <div class="bg-slate-950/90 border border-sky-500/40 rounded-xl p-3">
-                        <div class="text-[11px] text-sky-300 font-semibold">📦 Packs ouverts</div>
+                    <div class="bg-slate-950/90 border border-cyan-500/40 rounded-xl p-3">
+                        <div class="text-[11px] text-cyan-300 font-semibold">📦 Packs ouverts</div>
                         <div id="kpi-packs-opened" class="text-lg sm:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</div>
                     </div>
                     <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
@@ -685,9 +662,7 @@
             <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5"></div>
         </section>
 
-        <!-- ======================================================================
-             ONGLET 3 : RÉVISION (QCM & FLASHCARDS)
-             ====================================================================== -->
+        <!-- ONGLET 3 : RÉVISION (QCM & FLASHCARDS) -->
         <section id="view-revision" class="hidden flex-col gap-6 max-w-4xl mx-auto w-full">
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
@@ -765,9 +740,7 @@
             </div>
         </section>
 
-        <!-- ======================================================================
-             ONGLET 4 : MORT SUBITE CAPEPS
-             ====================================================================== -->
+        <!-- ONGLET 4 : MORT SUBITE CAPEPS -->
         <section id="view-sudden" class="hidden flex-col gap-6 max-w-4xl mx-auto w-full">
             <div class="bg-slate-900/90 border border-rose-800/50 rounded-2xl p-5 sm:p-7">
                 <div id="sd-start-screen" class="text-center py-6 space-y-5">
@@ -806,9 +779,7 @@
             </div>
         </section>
 
-        <!-- ======================================================================
-             ONGLET 5 : DUELS ELO
-             ====================================================================== -->
+        <!-- ONGLET 5 : DUELS ELO -->
         <section id="view-duel" class="hidden flex-col gap-5 max-w-6xl mx-auto w-full">
             <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
@@ -830,7 +801,7 @@
                 </div>
             </div>
 
-            <div id="deck-builder-panel" class="hidden bg-[#111726] border border-indigo-500/40 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div id="deck-builder-panel" class="hidden bg-[#111827] border border-indigo-500/40 rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                     <div>
                         <h3 class="font-display text-base font-bold text-indigo-300">🃏 Deck Titulaire (8 Cartes)</h3>
@@ -889,12 +860,78 @@
                         <span id="duel-deck-source" class="text-[11px] text-slate-500"></span>
                     </div>
                     <div id="duel-hand-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 justify-items-center"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 6 : CLASSEMENT GÉNÉRAL SUPABASE -->
+        <section id="view-leaderboard" class="hidden flex-col gap-5 max-w-6xl mx-auto w-full">
+            <!-- Bannière Live Pulls -->
+            <div id="live-pulls-banner" class="hidden w-full overflow-hidden rounded-2xl border border-amber-500/35 bg-gradient-to-r from-slate-950 via-[#151c2e] to-slate-950 py-2.5 px-4 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse">LIVE</span>
+                    <div class="overflow-hidden flex-grow">
+                        <div id="live-pulls-track" class="live-pulls-track text-xs text-slate-200"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white">🌍 Classement Général — Saison 2</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Synchronisation temps réel Supabase • Défiez les autres candidats pour grimper en ELO.</p>
+                    <div id="leaderboard-gap-badge" class="hidden"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <select id="leaderboard-sort" onchange="renderLeaderboardFromCache()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                        <option value="score">Trier par : Score de Collection</option>
+                        <option value="packs">Trier par : Packs ouverts</option>
+                        <option value="cards">Trier par : Cartes uniques (/180)</option>
+                        <option value="mythics">Trier par : Mythiques (/6)</option>
+                        <option value="elo">Trier par : Cote ELO</option>
+                        <option value="sudden">Trier par : Record Mort Subite</option>
+                    </select>
+                    <button onclick="fetchLeaderboard()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-bold transition">🔄 Actualiser</button>
+                </div>
+            </div>
+
+            <div id="leaderboard-guest-banner" class="hidden rounded-2xl border border-indigo-500/40 bg-indigo-950/40 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-indigo-200">👤 Vous êtes en <strong>Mode Invité</strong>. Connectez-vous pour apparaître dans le classement mondial et sauvegarder vos cartes.</p>
+                <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shrink-0">Créer un compte</button>
+            </div>
+
+            <div id="leaderboard-podium" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead class="bg-slate-950/90 text-slate-400 uppercase text-[10px] sm:text-[11px] tracking-wider border-b border-slate-800">
+                            <tr>
+                                <th class="py-3 px-4">Rang</th>
+                                <th class="py-3 px-4">Collectionneur</th>
+                                <th class="py-3 px-4 text-center">Score</th>
+                                <th class="py-3 px-4 text-center">Packs</th>
+                                <th class="py-3 px-4 text-center">Uniques</th>
+                                <th class="py-3 px-4 text-center">Mythiques</th>
+                                <th class="py-3 px-4 text-center">ELO</th>
+                                <th class="py-3 px-4 text-center">Mort Subite</th>
+                                <th class="py-3 px-4 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/80">
+                            <tr><td colspan="9" class="py-8 text-center text-slate-400">Ouvrez cet onglet pour charger le classement.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <!-- MODALE D'INSPECTION HISTORIQUE & FICHE DE RÉVISION -->
     <div id="card-modal" onclick="closeModal(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div onclick="event.stopPropagation()" class="bg-[#121724] border border-slate-700 rounded-3xl max-w-3xl w-full p-5 sm:p-7 flex flex-col gap-5 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+        <div onclick="event.stopPropagation()" class="bg-[#111827] border border-slate-700 rounded-3xl max-w-3xl w-full p-5 sm:p-7 flex flex-col gap-5 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
             <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center font-bold transition z-10">✕</button>
 
-            <!-- Toggle / Onglets Vue Carte vs Fiche de Révision -->
             <div class="flex items-center justify-center sm:justify-start pr-10">
                 <div class="inline-flex bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
                     <button id="modal-tab-card" onclick="switchModalView('card')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 transition">
@@ -906,7 +943,7 @@
                 </div>
             </div>
 
-            <!-- VUE 1 : CARTE (ZOOM & INFOS RAPIDES) -->
+            <!-- VUE 1 : CARTE -->
             <div id="modal-view-card" class="flex flex-col md:flex-row items-center gap-6">
                 <div id="modal-card-preview" class="w-64 sm:w-72 h-[420px] shrink-0"></div>
                 <div class="flex flex-col justify-between text-left w-full space-y-3.5">
@@ -938,7 +975,7 @@
                             <div id="modal-stat-sci" class="text-sm font-extrabold text-purple-400 mt-0.5"></div>
                         </div>
                     </div>
-                    <button onclick="switchModalView('revision')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs sm:text-sm font-extrabold shadow-lg transition flex items-center justify-center gap-2">
+                    <button onclick="switchModalView('revision')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-extrabold shadow-lg transition flex items-center justify-center gap-2">
                         📖 Voir la fiche de révision complète
                     </button>
                     <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
@@ -948,7 +985,7 @@
                 </div>
             </div>
 
-            <!-- VUE 2 : FICHE DE RÉVISION PÉDAGOGIQUE ÉCRIT 1 -->
+            <!-- VUE 2 : FICHE DE RÉVISION -->
             <div id="modal-view-revision" class="hidden flex-col gap-4 text-left">
                 <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-2">
                     <div class="flex flex-wrap items-center gap-2">
@@ -962,32 +999,23 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-1.5">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                            🏛️ Contexte historique & institutionnel
-                        </h4>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">🏛️ Contexte historique & institutionnel</h4>
                         <p id="rev-context" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
                     </div>
-
                     <div class="bg-slate-950/80 border border-amber-500/30 rounded-2xl p-4 space-y-1.5">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                            💡 Idée maîtresse / Définition clé (Écrit 1)
-                        </h4>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">💡 Idée maîtresse / Définition clé (Écrit 1)</h4>
                         <p id="rev-main-idea" class="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium"></p>
                         <blockquote id="rev-quote" class="font-serif-quote italic text-xs text-amber-200/90 border-l-2 border-amber-500 pl-2.5 pt-1"></blockquote>
                     </div>
                 </div>
 
                 <div class="bg-slate-950/80 border border-emerald-500/30 rounded-2xl p-4 space-y-2">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-                        ✅ 3 Points clés à retenir
-                    </h4>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">✅ 3 Points clés à retenir</h4>
                     <ul id="rev-key-points" class="space-y-2 text-xs sm:text-sm text-slate-200 list-disc list-inside leading-relaxed"></ul>
                 </div>
 
                 <div class="bg-slate-950/80 border border-purple-500/30 rounded-2xl p-4 space-y-1.5">
-                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
-                        ✍️ Exemple d'utilisation en dissertation / problématique CAPEPS
-                    </h4>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300">✍️ Exemple d'utilisation en dissertation / problématique CAPEPS</h4>
                     <p id="rev-dissertation" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
                 </div>
 
@@ -1006,7 +1034,7 @@
 
     <script>
         /* ==========================================================================
-           0. INITIALISATION DÉFENSIVE SUPABASE
+           0. INITIALISATION DÉFENSIVE SUPABASE (ZÉRO RESET / ZÉRO ÉCRASEMENT)
            ========================================================================== */
         const SUPABASE_URL = 'https://qghduzetstzkcttzyzqo.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_DaeHwqXTM30rOiDOc1O6nQ_76QvGsG9';
@@ -1045,11 +1073,13 @@
         }
 
         function openAuthModal(mode = 'login') {
-            switchAuthTab(mode);
-            const alertBox = document.getElementById('auth-alert');
-            if (alertBox) alertBox.classList.add('hidden');
-            const modal = document.getElementById('auth-modal');
-            if (modal) modal.classList.remove('hidden');
+            try {
+                switchAuthTab(mode);
+                const alertBox = document.getElementById('auth-alert');
+                if (alertBox) alertBox.classList.add('hidden');
+                const modal = document.getElementById('auth-modal');
+                if (modal) modal.classList.remove('hidden');
+            } catch (e) {}
         }
         function closeAuthModal() {
             const modal = document.getElementById('auth-modal');
@@ -1068,6 +1098,7 @@
             const userGroup = document.getElementById('auth-username-group');
             const userInput = document.getElementById('auth-username');
             const submitBtn = document.getElementById('auth-submit-btn');
+            if (!loginTab || !signupTab || !userGroup || !userInput || !submitBtn) return;
 
             if (mode === 'signup') {
                 signupTab.classList.add('bg-amber-500', 'text-slate-950');
@@ -1123,7 +1154,7 @@
                         await syncToCloudImmediate(true);
                         updateAuthHeaderUI();
                         closeAuthModal();
-                        showToast(`🎉 Bienvenue ${currentUsername} ! Progression migrée.`, "success");
+                        showToast(`🎉 Bienvenue ${currentUsername} ! Progression synchronisée.`, "success");
                     }
                 } else {
                     const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -1157,9 +1188,8 @@
             try {
                 const { data, error } = await supabaseClient.from('profiles').select('*').eq('id', userId).single();
                 if (data) {
-                    currentUsername = data.username;
-                    // Vérification stricte de la Saison 2 : si le profil distant date d'une ancienne saison, remise à zéro intégrale
-                    if (data.save_data && data.save_data.season === 2 && data.save_data.edition === 'ecrit1_180') {
+                    currentUsername = data.username || currentUser?.user_metadata?.username || currentUser?.email?.split('@')[0] || 'Collectionneur';
+                    if (data.save_data && typeof data.save_data === 'object') {
                         const resolvedPacks = resolvePacksOpened(data.save_data);
                         gameState = {
                             ...createFreshSeason2State(),
@@ -1176,23 +1206,18 @@
                         recalculateEnergyPacks();
                         recalculateElitePacks();
                         try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
-                    } else {
-                        // Migration Saison 2 : remise à zéro complète des compteurs et cartes, jauges pleines (10/10 et 2/2)
-                        const keepSound = gameState.soundEnabled;
-                        gameState = createFreshSeason2State();
-                        gameState.soundEnabled = keepSound;
-                        try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
-                        await syncToCloudImmediate();
-                        showToast("🆕 Saison 2 : votre classement et vos compteurs ont été remis à zéro (10/10 packs & 2/2 Élite prêts) !", "info");
                     }
                     setCloudStatus('synced');
                     updateUI();
                     updateAuthHeaderUI();
                 } else if (error && error.code === 'PGRST116') {
-                    currentUsername = currentUser.user_metadata?.username || currentUser.email.split('@')[0];
-                    await syncToCloudImmediate();
+                    currentUsername = currentUser?.user_metadata?.username || currentUser?.email?.split('@')[0] || 'Collectionneur';
+                    await syncToCloudImmediate(false);
+                } else {
+                    setCloudStatus('error');
                 }
             } catch (e) {
+                console.warn("Erreur défensive loadCloudProfile:", e);
                 setCloudStatus('error');
             }
         }
@@ -1250,9 +1275,7 @@
             motif: "olympic",
             c1: "#ec4899",
             c2: "#38bdf8",
-            ped: 100,
-            inst: 100,
-            sci: 100,
+            ped: 100, inst: 100, sci: 100,
             quote: "Concevoir, conduire et réguler l'éducation physique et sportive au service de la réussite de tous les élèves.",
             contribution: "La carte la plus rare de CAPEPS TCG (1 chance sur 20 000 par carte tirée, disponible dans les 3 extensions). Ne rapporte aucun point au classement mais pare définitivement votre nom de l'aura chromatique."
         };
@@ -1508,35 +1531,17 @@
         }));
 
         /* ==========================================================================
-           3. BARÈME EXPONENTIEL & ÉTAT DU JEU (SAISON 2 — REMISE À ZÉRO)
+           3. BARÈME EXPONENTIEL & ÉTAT DU JEU (CLÉ LOCALE CONSERVÉE)
            ========================================================================== */
         const STORAGE_KEY_S2 = 'chrono_eps_tcg_s2_v1';
 
         const RARITY_POINTS = {
-            common: 1,
-            uncommon: 10,
-            rare: 100,
-            epic: 1000,
-            legendary: 10000,
-            mythic: 100000,
-            secret: 0
+            common: 1, uncommon: 10, rare: 100, epic: 1000, legendary: 10000, mythic: 100000, secret: 0
         };
-
         const RARITY_SORT_RANK = {
-            common: 1,
-            uncommon: 2,
-            rare: 3,
-            epic: 4,
-            legendary: 5,
-            mythic: 6,
-            secret: 7
+            common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, mythic: 6, secret: 7
         };
-
-        const VARIANT_SORT_RANK = {
-            normal: 0,
-            foil: 1,
-            archive: 2
-        };
+        const VARIANT_SORT_RANK = { normal: 0, foil: 1, archive: 2 };
 
         const MAX_ENERGY_PACKS = 10;
         const RECHARGE_INTERVAL_MS = 10 * 60 * 1000;
@@ -1575,7 +1580,6 @@
         }
 
         let gameState = createFreshSeason2State();
-
         let currentPack = [];
         let auraRevealedIndices = new Set();
         let revealedIndices = new Set();
@@ -1613,15 +1617,15 @@
         }
 
         function computeProfileMetrics() {
-            const cardsCount = Object.keys(gameState.collection).filter(id => Number(id) > 0 && gameState.collection[id] > 0).length;
+            const cardsCount = Object.keys(gameState.collection || {}).filter(id => Number(id) > 0 && gameState.collection[id] > 0).length;
             const collectionScore = computeCollectionScoreFromSave(gameState);
             const packsOpened = resolvePacksOpened(gameState);
             return {
                 cardsCount,
                 collectionScore,
                 packsOpened,
-                duelWins: gameState.stats.duelsWon || 0,
-                quizBest: gameState.stats.suddenDeathBest || gameState.stats.quizBest || 0
+                duelWins: gameState.stats?.duelsWon || 0,
+                quizBest: gameState.stats?.suddenDeathBest || gameState.stats?.quizBest || 0
             };
         }
 
@@ -1666,65 +1670,67 @@
         }
 
         function updateEnergyTimerUI() {
-            const changedEnergy = recalculateEnergyPacks();
-            const changedElite = recalculateElitePacks();
-            if (changedEnergy || changedElite) { saveGame(); updateUI(); }
+            try {
+                const changedEnergy = recalculateEnergyPacks();
+                const changedElite = recalculateElitePacks();
+                if (changedEnergy || changedElite) { saveGame(); updateUI(); }
 
-            const countEl = document.getElementById('energy-packs-count');
-            const timerEl = document.getElementById('energy-timer-label');
-            if (countEl) countEl.textContent = gameState.energyPacks;
-            if (timerEl) {
-                if (gameState.energyPacks >= MAX_ENERGY_PACKS) {
-                    timerEl.textContent = "MAX";
-                } else {
-                    const remainingMs = Math.max(0, RECHARGE_INTERVAL_MS - (Date.now() - gameState.lastEnergyUpdate));
-                    const mins = Math.floor(remainingMs / 60000);
-                    const secs = Math.floor((remainingMs % 60000) / 1000);
-                    timerEl.textContent = `+1 dans ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                const countEl = document.getElementById('energy-packs-count');
+                const timerEl = document.getElementById('energy-timer-label');
+                if (countEl) countEl.textContent = gameState.energyPacks;
+                if (timerEl) {
+                    if (gameState.energyPacks >= MAX_ENERGY_PACKS) {
+                        timerEl.textContent = "MAX";
+                    } else {
+                        const remainingMs = Math.max(0, RECHARGE_INTERVAL_MS - (Date.now() - gameState.lastEnergyUpdate));
+                        const mins = Math.floor(remainingMs / 60000);
+                        const secs = Math.floor((remainingMs % 60000) / 1000);
+                        timerEl.textContent = `+1 dans ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                    }
                 }
-            }
 
-            const eliteCountEl = document.getElementById('elite-packs-count');
-            const eliteTimerEl = document.getElementById('elite-timer-label');
-            const shopEliteCount = document.getElementById('shop-elite-count');
-            const shopEliteTimer = document.getElementById('shop-elite-timer');
+                const eliteCountEl = document.getElementById('elite-packs-count');
+                const eliteTimerEl = document.getElementById('elite-timer-label');
+                const shopEliteCount = document.getElementById('shop-elite-count');
+                const shopEliteTimer = document.getElementById('shop-elite-timer');
 
-            if (eliteCountEl) eliteCountEl.textContent = gameState.elitePacks;
-            if (shopEliteCount) shopEliteCount.textContent = `${gameState.elitePacks}/${MAX_ELITE_PACKS}`;
+                if (eliteCountEl) eliteCountEl.textContent = gameState.elitePacks;
+                if (shopEliteCount) shopEliteCount.textContent = `${gameState.elitePacks}/${MAX_ELITE_PACKS}`;
 
-            let eliteStatusShort = "MAX";
-            let eliteStatusLong = "Stock maximum atteint (2/2)";
-            if (gameState.elitePacks < MAX_ELITE_PACKS) {
-                const remElite = Math.max(0, ELITE_RECHARGE_INTERVAL_MS - (Date.now() - gameState.lastEliteUpdate));
-                const hms = formatHMS(remElite);
-                eliteStatusShort = hms;
-                eliteStatusLong = `Prochain coffret dans ${hms}`;
-            }
-            if (eliteTimerEl) eliteTimerEl.textContent = eliteStatusShort;
-            if (shopEliteTimer) shopEliteTimer.textContent = eliteStatusLong;
-
-            document.querySelectorAll('.pack-gauge-cta').forEach(el => {
-                if (gameState.energyPacks > 0) el.textContent = `📦 Ouvrir (Jauge ${gameState.energyPacks}/10 • +1 pack)`;
-                else el.textContent = `🎓 Ouvrir (100 Crédits • +1 pack)`;
-            });
-
-            document.querySelectorAll('.elite-pack-cta').forEach(btn => {
-                if (gameState.elitePacks > 0) {
-                    btn.textContent = `✨ Élite (${gameState.elitePacks}/${MAX_ELITE_PACKS})`;
-                    btn.classList.remove('opacity-50');
-                } else {
-                    btn.textContent = `⏳ Élite (0/${MAX_ELITE_PACKS})`;
-                    btn.classList.add('opacity-50');
+                let eliteStatusShort = "MAX";
+                let eliteStatusLong = "Stock maximum atteint (2/2)";
+                if (gameState.elitePacks < MAX_ELITE_PACKS) {
+                    const remElite = Math.max(0, ELITE_RECHARGE_INTERVAL_MS - (Date.now() - gameState.lastEliteUpdate));
+                    const hms = formatHMS(remElite);
+                    eliteStatusShort = hms;
+                    eliteStatusLong = `Prochain coffret dans ${hms}`;
                 }
-            });
+                if (eliteTimerEl) eliteTimerEl.textContent = eliteStatusShort;
+                if (shopEliteTimer) shopEliteTimer.textContent = eliteStatusLong;
 
-            updateReopenBoosterButtonUI();
+                document.querySelectorAll('.pack-gauge-cta').forEach(el => {
+                    if (gameState.energyPacks > 0) el.textContent = `📦 Ouvrir (Jauge ${gameState.energyPacks}/10 • +1 pack)`;
+                    else el.textContent = `🎓 Ouvrir (100 Crédits • +1 pack)`;
+                });
+
+                document.querySelectorAll('.elite-pack-cta').forEach(btn => {
+                    if (gameState.elitePacks > 0) {
+                        btn.textContent = `✨ Élite (${gameState.elitePacks}/${MAX_ELITE_PACKS})`;
+                        btn.classList.remove('opacity-50');
+                    } else {
+                        btn.textContent = `⏳ Élite (0/${MAX_ELITE_PACKS})`;
+                        btn.classList.add('opacity-50');
+                    }
+                });
+
+                updateReopenBoosterButtonUI();
+            } catch (e) {}
         }
 
         function updateReopenBoosterButtonUI() {
             const btn = document.getElementById('btn-reopen-booster');
             if (!btn) return;
-            const { extId, isElite } = lastOpenedBooster || { extId: 'T1', isElite: false };
+            const { isElite } = lastOpenedBooster || { extId: 'T1', isElite: false };
             if (isElite) {
                 if (gameState.elitePacks > 0) {
                     btn.disabled = false;
@@ -1750,9 +1756,7 @@
                     btn.textContent = `⏳ Jauge vide (0/${MAX_ENERGY_PACKS}) • Crédits insuffisants`;
                 }
             }
-            if (isPackRevealPending) {
-                btn.classList.add('hidden');
-            }
+            if (isPackRevealPending) btn.classList.add('hidden');
         }
 
         function reopenLastBooster() {
@@ -1774,14 +1778,10 @@
 
         function loadGame() {
             try {
-                // Suppression des anciennes clés de sauvegarde de la Saison 1 pour garantir un départ vierge
-                localStorage.removeItem('chrono_eps_ecrit1_180_v2');
-                localStorage.removeItem('chrono_eps_ecrit1_180_v1');
-
                 const saved = localStorage.getItem(STORAGE_KEY_S2);
                 if (saved) {
                     const parsed = JSON.parse(saved);
-                    if (parsed && parsed.season === 2) {
+                    if (parsed && typeof parsed === 'object') {
                         const resolvedPacks = resolvePacksOpened(parsed);
                         gameState = {
                             ...createFreshSeason2State(),
@@ -1795,23 +1795,26 @@
                                 boostersOpened: resolvedPacks
                             }
                         };
-                    } else {
-                        gameState = createFreshSeason2State();
-                        localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState));
                     }
                 } else {
                     gameState = createFreshSeason2State();
                     localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState));
                 }
             } catch (e) {
+                console.warn("Erreur lecture localStorage (mode sûr) :", e);
                 gameState = createFreshSeason2State();
             }
-            recalculateEnergyPacks();
-            recalculateElitePacks();
-            updateUI();
+            try {
+                recalculateEnergyPacks();
+                recalculateElitePacks();
+                updateUI();
+            } catch (e) {
+                console.warn("Erreur updateUI initial :", e);
+            }
         }
 
         function saveGame() {
+            if (isPackRevealPending) return;
             try {
                 gameState.season = 2;
                 gameState.packsOpened = resolvePacksOpened(gameState);
@@ -1822,7 +1825,7 @@
         }
 
         function scheduleCloudSync() {
-            if (!currentUser || !supabaseClient) return;
+            if (!currentUser || !supabaseClient || isPackRevealPending) return;
             setCloudStatus('syncing');
             clearTimeout(cloudSyncTimeout);
             cloudSyncTimeout = setTimeout(() => syncToCloudImmediate(false), 750);
@@ -1871,33 +1874,35 @@
         }
 
         function updateAuthHeaderUI() {
-            const loginBtn = document.getElementById('btn-header-login');
-            const userPill = document.getElementById('logged-user-pill');
-            const nameLabel = document.getElementById('header-username-label');
-            const guestBanner = document.getElementById('leaderboard-guest-banner');
+            try {
+                const loginBtn = document.getElementById('btn-header-login');
+                const userPill = document.getElementById('logged-user-pill');
+                const nameLabel = document.getElementById('header-username-label');
+                const guestBanner = document.getElementById('leaderboard-guest-banner');
 
-            if (currentUser) {
-                if (loginBtn) loginBtn.classList.add('hidden');
-                if (userPill) { userPill.classList.remove('hidden'); userPill.classList.add('flex'); }
-                const hasSecret = Boolean(gameState.hasSecretCapeps && !isPackRevealPending);
-                if (nameLabel) {
-                    nameLabel.textContent = currentUsername || 'Joueur';
-                    if (hasSecret) {
-                        nameLabel.classList.add('chromatic-name');
-                        nameLabel.classList.remove('text-amber-300');
-                    } else {
-                        nameLabel.classList.remove('chromatic-name');
-                        nameLabel.classList.add('text-amber-300');
+                if (currentUser) {
+                    if (loginBtn) loginBtn.classList.add('hidden');
+                    if (userPill) { userPill.classList.remove('hidden'); userPill.classList.add('flex'); }
+                    const hasSecret = Boolean(gameState.hasSecretCapeps && !isPackRevealPending);
+                    if (nameLabel) {
+                        nameLabel.textContent = currentUsername || 'Joueur';
+                        if (hasSecret) {
+                            nameLabel.classList.add('chromatic-name');
+                            nameLabel.classList.remove('text-amber-300');
+                        } else {
+                            nameLabel.classList.remove('chromatic-name');
+                            nameLabel.classList.add('text-amber-300');
+                        }
                     }
+                    if (guestBanner) guestBanner.classList.add('hidden');
+                    setCloudStatus('synced');
+                } else {
+                    if (loginBtn) loginBtn.classList.remove('hidden');
+                    if (userPill) { userPill.classList.add('hidden'); userPill.classList.remove('flex'); }
+                    if (guestBanner) guestBanner.classList.remove('hidden');
+                    setCloudStatus('local');
                 }
-                if (guestBanner) guestBanner.classList.add('hidden');
-                setCloudStatus('synced');
-            } else {
-                if (loginBtn) loginBtn.classList.remove('hidden');
-                if (userPill) { userPill.classList.add('hidden'); userPill.classList.remove('flex'); }
-                if (guestBanner) guestBanner.classList.remove('hidden');
-                setCloudStatus('local');
-            }
+            } catch (e) {}
         }
 
         function initRealtimeLeaderboard() {
@@ -1959,7 +1964,7 @@
                 if (error) throw error;
                 leaderboardCache = (data || []).map(row => {
                     const isSeason2 = row.save_data && row.save_data.season === 2;
-                    const score = isSeason2 ? computeCollectionScoreFromSave(row.save_data) : 0;
+                    const score = isSeason2 ? computeCollectionScoreFromSave(row.save_data) : (row.prestige_count || 0);
                     const packs = isSeason2 ? resolvePacksOpened(row.save_data) : 0;
                     const elo = isSeason2 ? (row.save_data?.elo || 1000) : 1000;
                     const cards = isSeason2 ? (row.cards_count || 0) : 0;
@@ -1981,6 +1986,7 @@
             const tbody = document.getElementById('leaderboard-tbody');
             const podiumEl = document.getElementById('leaderboard-podium');
             const sortBy = document.getElementById('leaderboard-sort')?.value || 'score';
+            if (!tbody || !podiumEl) return;
 
             if (!leaderboardCache || leaderboardCache.length === 0) {
                 podiumEl.innerHTML = '';
@@ -2024,7 +2030,7 @@
                         ${secretTag}
                         <div class="text-sm font-extrabold text-amber-300 tabular-nums">${formatNumberFR(player.computedScore)} pts</div>
                         <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] mt-1">
-                            <span class="px-2 py-0.5 rounded-full bg-sky-950/90 border border-sky-500/40 text-sky-300 font-bold">📦 ${formatNumberFR(player.computedPacks)} packs</span>
+                            <span class="px-2 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 font-bold">📦 ${formatNumberFR(player.computedPacks)} packs</span>
                             <span class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300 font-semibold">🏛️ ${player.computedCards}/180</span>
                             <span class="px-2 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/40 text-purple-300 font-semibold">⚔️ ${player.computedElo} ELO</span>
                         </div>
@@ -2032,7 +2038,6 @@
                 `;
             }).join('');
 
-            // [7] Mise à jour du fil « Live Pulls » avec les derniers gros drops (Légendaire, Mythique, Secret)
             const liveBanner = document.getElementById('live-pulls-banner');
             const liveTrack = document.getElementById('live-pulls-track');
             if (liveBanner && liveTrack) {
@@ -2061,7 +2066,6 @@
                 }
             }
 
-            // [8] Badge « À X pts du joueur au-dessus » pour le joueur connecté
             const gapBadgeEl = document.getElementById('leaderboard-gap-badge');
             let myInlineGapHTML = '';
             if (gapBadgeEl && currentUser) {
@@ -2111,7 +2115,7 @@
                         </td>
                         <td class="py-3 px-4 text-center font-extrabold text-amber-300 tabular-nums">${formatNumberFR(row.computedScore)} pts</td>
                         <td class="py-3 px-4 text-center">
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-950/90 border border-sky-500/40 text-sky-300 font-bold text-xs tabular-nums">📦 ${formatNumberFR(row.computedPacks)}</span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 font-bold text-xs tabular-nums">📦 ${formatNumberFR(row.computedPacks)}</span>
                         </td>
                         <td class="py-3 px-4 text-center"><span class="font-extrabold text-white">${row.computedCards}</span><span class="text-slate-500">/180</span></td>
                         <td class="py-3 px-4 text-center font-extrabold text-rose-400 tabular-nums">🔥 ${row.computedMythics}/6</td>
@@ -2145,7 +2149,8 @@
 
         function toggleSound() {
             gameState.soundEnabled = !gameState.soundEnabled;
-            document.getElementById('sound-toggle').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+            const btn = document.getElementById('sound-toggle');
+            if (btn) btn.textContent = gameState.soundEnabled ? '🔊' : '🔇';
             saveGame();
             if (gameState.soundEnabled) { initAudio(); playTone(523.25, 'sine', 0.1, 0.1); }
         }
@@ -2256,7 +2261,6 @@
             setTimeout(() => flash.remove(), 1150);
         }
 
-        // [2] Légère secousse d'écran (Screen Shake) sur les gros drops
         function triggerScreenShake() {
             const target = document.querySelector('main') || document.body;
             target.classList.remove('screen-shake');
@@ -2265,7 +2269,6 @@
             setTimeout(() => target.classList.remove('screen-shake'), 480);
         }
 
-        // [3] Overlay d'assombrissement + flash prismatique Secret (~600ms)
         function triggerSecretPrismaticFlash(callback) {
             const overlay = document.createElement('div');
             overlay.className = 'secret-prismatic-overlay';
@@ -2309,7 +2312,7 @@
                 return { ...SECRET_CAPEPS_CARD, ext: extId, variant: 'normal' };
             }
             const extPool = CARDS_DB.filter(c => c.ext === extId);
-            let targetRarity = isGodPack
+            const targetRarity = isGodPack
                 ? (Math.random() < 0.25 ? 'mythic' : (Math.random() < 0.5 ? 'legendary' : 'epic'))
                 : rollRarityForExtension(isElite);
 
@@ -2329,9 +2332,7 @@
                     showToast(`⏳ Aucun Coffret Élite disponible (0/2). Prochain dans ${formatHMS(remMs)}.`, "error");
                     return;
                 }
-                if (gameState.elitePacks >= MAX_ELITE_PACKS) {
-                    gameState.lastEliteUpdate = Date.now();
-                }
+                if (gameState.elitePacks >= MAX_ELITE_PACKS) gameState.lastEliteUpdate = Date.now();
                 gameState.elitePacks--;
             } else {
                 if (gameState.energyPacks > 0) {
@@ -2358,7 +2359,6 @@
                 currentPack.push(drawOneCardFromExtension(extId, isElite, isGodPack));
             }
 
-            // Tri obligatoire de gauche (index 0, moins rare) à droite (index 4, plus rare), puis par finition croissante
             currentPack.sort((a, b) => {
                 const rDiff = (RARITY_SORT_RANK[a.rarity] || 0) - (RARITY_SORT_RANK[b.rarity] || 0);
                 if (rDiff !== 0) return rDiff;
@@ -2377,10 +2377,7 @@
                     gameState.secretCount = (gameState.secretCount || 0) + 1;
                     gameState.stats.byRarity.secret = (gameState.stats.byRarity.secret || 0) + 1;
                     gameState.lastBigPull = {
-                        cardName: item.name,
-                        rarity: 'secret',
-                        variant: item.variant || 'normal',
-                        timestamp: Date.now()
+                        cardName: item.name, rarity: 'secret', variant: item.variant || 'normal', timestamp: Date.now()
                     };
                     return;
                 }
@@ -2389,10 +2386,7 @@
                     const newRank = RARITY_SORT_RANK[item.rarity] || 0;
                     if (!gameState.lastBigPull || newRank >= prevRank || (Date.now() - (gameState.lastBigPull.timestamp || 0)) > 60000) {
                         gameState.lastBigPull = {
-                            cardName: item.name,
-                            rarity: item.rarity,
-                            variant: item.variant || 'normal',
-                            timestamp: Date.now()
+                            cardName: item.name, rarity: item.rarity, variant: item.variant || 'normal', timestamp: Date.now()
                         };
                     }
                 }
@@ -2409,7 +2403,6 @@
                 item.isNewVariant = wasFoilUnowned || wasArchiveUnowned;
             });
 
-            // Sauvegarde locale immédiate pour éviter toute perte, mais score UI, packsOpened affiché et synchro Cloud gelés jusqu'à révélation complète
             try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
             updateUI();
 
@@ -2431,18 +2424,10 @@
         }
 
         function getBackAuraConfig(rarity) {
-            if (rarity === 'secret') {
-                return { cls: 'back-aura-secret', hint: '🌈 AURA CHROMATIQUE ! 2e clic pour révéler !' };
-            }
-            if (rarity === 'mythic') {
-                return { cls: 'back-aura-mythic', hint: '🔥 AURA MYTHIQUE ! 2e clic pour révéler !' };
-            }
-            if (rarity === 'legendary') {
-                return { cls: 'back-aura-legendary', hint: '👑 AURA LÉGENDAIRE ! 2e clic pour révéler !' };
-            }
-            if (rarity === 'epic') {
-                return { cls: 'back-aura-epic', hint: '💜 AURA ÉPIQUE ! 2e clic pour révéler !' };
-            }
+            if (rarity === 'secret') return { cls: 'back-aura-secret', hint: '🌈 AURA CHROMATIQUE ! 2e clic pour révéler !' };
+            if (rarity === 'mythic') return { cls: 'back-aura-mythic', hint: '🔥 AURA MYTHIQUE ! 2e clic pour révéler !' };
+            if (rarity === 'legendary') return { cls: 'back-aura-legendary', hint: '👑 AURA LÉGENDAIRE ! 2e clic pour révéler !' };
+            if (rarity === 'epic') return { cls: 'back-aura-epic', hint: '💜 AURA ÉPIQUE ! 2e clic pour révéler !' };
             return { cls: 'border-2 border-slate-700/80 shadow-2xl', hint: 'Cliquer pour découvrir' };
         }
 
@@ -2456,7 +2441,6 @@
                 wrapper.id = `pack-card-wrapper-${index}`;
                 wrapper.onclick = () => handlePackCardClick(index);
 
-                // [10] Scintillement Near-Miss discret au survol sur ~45% des cartes Rares de dos
                 const hasNearMissShimmer = card.rarity === 'rare' && Math.random() < 0.45;
                 const shimmerClass = hasNearMissShimmer ? 'near-miss-back' : '';
 
@@ -2524,8 +2508,6 @@
 
         function handlePackCardClick(index) {
             const card = currentPack[index];
-            // Une carte déjà retournée : aucun zoom pendant l'ouverture.
-            // Une fois les 5 cartes révélées, cliquer ouvre la modale d'inspection optionnelle.
             if (revealedIndices.has(index)) {
                 if (!isPackRevealPending && revealedIndices.size === currentPack.length) {
                     if (card.rarity === 'secret' || card.id === 0) {
@@ -2542,7 +2524,6 @@
                 return;
             }
 
-            // [3] Flash prismatique Secret (~600ms) avant le retournement 3D
             if (card.rarity === 'secret') {
                 triggerSecretPrismaticFlash(() => flipCardFaceUp(index));
                 return;
@@ -2558,9 +2539,7 @@
             const rarityInfo = RARITIES[card.rarity];
             const wrapperEl = document.getElementById(`pack-card-wrapper-${index}`);
 
-            if (wrapperEl) {
-                wrapperEl.classList.add('card-flipped');
-            }
+            if (wrapperEl) wrapperEl.classList.add('card-flipped');
 
             const rect = wrapperEl ? wrapperEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
             const centerX = rect.left + rect.width / 2;
@@ -2610,9 +2589,7 @@
             const flipDelay = hasHighRarityToAura ? 550 : 0;
             setTimeout(() => {
                 currentPack.forEach((card, idx) => {
-                    if (!revealedIndices.has(idx)) {
-                        flipCardFaceUp(idx);
-                    }
+                    if (!revealedIndices.has(idx)) flipCardFaceUp(idx);
                 });
                 if (btnRevealAll) btnRevealAll.disabled = false;
             }, flipDelay);
@@ -2644,7 +2621,7 @@
         }
 
         /* ==========================================================================
-           6. RENDU D'UNE CARTE & MODALE D'APERÇU DES 60 CARTES
+           6. RENDU D'UNE CARTE, PANTHÉON & APERÇU DES 60 CARTES
            ========================================================================== */
         function buildCardHTML(card, options = {}) {
             const { showNewBadge = false, count = null, isLocked = false, compact = false, variant = null } = options;
@@ -2734,6 +2711,166 @@
         }
 
         function openPackPreviewModal(extId) {
+            const meta = EXTENSIONS_META[extId];
+            if (!meta) return;
+            document.getElementById('preview-ext-badge').textContent = `${meta.icon} ${meta.shortName}`;
+            document.getElementById('preview-ext-title').textContent = meta.fullName;
+            document.getElementById('preview-ext-desc').textContent = meta.desc;
+
+            const listEl = document.getElementById('preview-cards-list');
+            const extCards = CARDS_DB.filter(c => c.ext === extId)
+                .sort((a, b) => (RARITY_SORT_RANK[b.rarity] || 0) - (RARITY_SORT_RANK[a.rarity] || 0) || (a.sortYear - b.sortYear));
+
+            listEl.innerHTML = extCards.map(c => {
+                const r = RARITIES[c.rarity];
+                const owned = (gameState.collection[c.id] || 0) > 0;
+                return `
+                    <div class="p-3 rounded-xl border ${owned ? 'border-emerald-500/40 bg-slate-950' : 'border-slate-800 bg-slate-950/60'} flex flex-col gap-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded ${r.badgeBg}">${r.name}</span>
+                            <span class="text-[10px] font-bold ${owned ? 'text-emerald-400' : 'text-slate-500'}">${owned ? '✅ Obtenue' : '🔒 Scellée'}</span>
+                        </div>
+                        <div class="font-display text-xs font-bold text-white truncate">${escapeHTML(c.name)}</div>
+                        <div class="text-[10px] text-amber-300/90">${escapeHTML(c.years)} • ${escapeHTML(c.courant)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('pack-preview-modal').classList.remove('hidden');
+        }
+
+        function closePackPreviewModal(e) {
+            if (!e || e.target.id === 'pack-preview-modal') {
+                const modal = document.getElementById('pack-preview-modal');
+                if (modal) modal.classList.add('hidden');
+            }
+        }
+
+        function selectPantheonExtension(extId) {
+            currentPantheonExt = extId;
+            document.querySelectorAll('.pext-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-sky-400', 'border-emerald-400', 'border-rose-400', 'bg-sky-950/40', 'bg-emerald-950/40', 'bg-rose-950/40', 'shadow-lg');
+                btn.classList.add('border', 'border-slate-800', 'bg-slate-900/60');
+            });
+            const active = document.getElementById(`pext-${extId}`);
+            if (active) {
+                active.classList.remove('border', 'border-slate-800', 'bg-slate-900/60');
+                active.classList.add('border-2', 'shadow-lg');
+                if (extId === 'T1') active.classList.add('border-sky-400', 'bg-sky-950/40');
+                if (extId === 'T2') active.classList.add('border-emerald-400', 'bg-emerald-950/40');
+                if (extId === 'T3') active.classList.add('border-rose-400', 'bg-rose-950/40');
+            }
+            renderCollection();
+        }
+
+        function filterCollection(rarity) {
+            currentRarityFilter = rarity;
+            document.querySelectorAll('#rarity-filters .filter-btn').forEach(btn => {
+                if (btn.dataset.filter === rarity) {
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'active');
+                    btn.classList.remove('bg-slate-800');
+                } else {
+                    btn.classList.remove('bg-amber-500', 'text-slate-950', 'active');
+                    btn.classList.add('bg-slate-800');
+                }
+            });
+            renderCollection();
+        }
+
+        function renderCollection() {
+            const grid = document.getElementById('collection-grid');
+            if (!grid) return;
+            const searchTerm = (document.getElementById('collection-search')?.value || '').trim().toLowerCase();
+            const ownershipFilter = document.getElementById('ownership-filter')?.value || 'all';
+
+            let list = CARDS_DB.filter(c => c.ext === currentPantheonExt);
+            if (currentRarityFilter !== 'all') list = list.filter(c => c.rarity === currentRarityFilter);
+            if (searchTerm) {
+                list = list.filter(c =>
+                    c.name.toLowerCase().includes(searchTerm) ||
+                    c.courant.toLowerCase().includes(searchTerm) ||
+                    c.years.toLowerCase().includes(searchTerm) ||
+                    c.work.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            if (ownershipFilter === 'owned') list = list.filter(c => (gameState.collection[c.id] || 0) > 0);
+            else if (ownershipFilter === 'missing') list = list.filter(c => !(gameState.collection[c.id] || 0));
+            else if (ownershipFilter === 'foil') list = list.filter(c => (gameState.foilCollection?.[c.id] || 0) > 0);
+            else if (ownershipFilter === 'archive') list = list.filter(c => (gameState.archiveCollection?.[c.id] || 0) > 0);
+
+            list.sort((a, b) => (RARITY_SORT_RANK[b.rarity] || 0) - (RARITY_SORT_RANK[a.rarity] || 0) || (a.sortYear - b.sortYear));
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 border border-slate-800 rounded-2xl bg-slate-950/60">Aucune carte ne correspond à vos filtres.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(card => {
+                const count = gameState.collection[card.id] || 0;
+                const foilCount = gameState.foilCollection?.[card.id] || 0;
+                const archiveCount = gameState.archiveCollection?.[card.id] || 0;
+                const isLocked = count === 0;
+                const bestVariant = archiveCount > 0 ? 'archive' : (foilCount > 0 ? 'foil' : 'normal');
+                return `
+                    <div ${isLocked ? '' : `onclick="openCardModal(${card.id}, { initialView: 'card' })"`} class="h-[340px] ${isLocked ? 'cursor-default' : 'cursor-pointer transform hover:-translate-y-1 transition'}">
+                        ${buildCardHTML(card, { count: isLocked ? null : count, isLocked, compact: true, variant: bestVariant })}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getDuplicateStats() {
+            let totalDupes = 0;
+            let totalCredits = 0;
+            for (const card of CARDS_DB) {
+                const count = gameState.collection[card.id] || 0;
+                if (count > 1) {
+                    const dupes = count - 1;
+                    totalDupes += dupes;
+                    totalCredits += dupes * (RARITIES[card.rarity]?.sellValue || 15);
+                }
+            }
+            return { totalDupes, totalCredits };
+        }
+
+        function sellAllDuplicates() {
+            const { totalDupes, totalCredits } = getDuplicateStats();
+            if (totalDupes <= 0) {
+                showToast("Aucun doublon à recycler pour le moment.", "info");
+                return;
+            }
+            for (const card of CARDS_DB) {
+                const count = gameState.collection[card.id] || 0;
+                if (count > 1) gameState.collection[card.id] = 1;
+            }
+            gameState.credits += totalCredits;
+            saveGame();
+            updateUI();
+            renderCollection();
+            playTone(659.25, 'sine', 0.25, 0.14);
+            showToast(`♻️ ${totalDupes} doublon(s) recyclé(s) : +${formatNumberFR(totalCredits)} 🎓 !`, "success");
+        }
+
+        function sellSingleDuplicate() {
+            if (!currentModalCardId || currentModalCardId === 0) return;
+            const card = CARDS_DB.find(c => c.id === currentModalCardId);
+            if (!card) return;
+            const count = gameState.collection[card.id] || 0;
+            if (count <= 1) return;
+            gameState.collection[card.id] = count - 1;
+            const val = RARITIES[card.rarity]?.sellValue || 15;
+            gameState.credits += val;
+            saveGame();
+            updateUI();
+            renderCollection();
+            openCardModal(card.id, { initialView: 'card' });
+            showToast(`♻️ 1 doublon recyclé : +${val} 🎓`, "success");
+        }
+
+        /* ==========================================================================
+           7. MODALE D'INSPECTION & FICHE DE RÉVISION
+           ========================================================================== */
         function switchModalView(view = 'card') {
             const cardView = document.getElementById('modal-view-card');
             const revView = document.getElementById('modal-view-revision');
@@ -2905,41 +3042,11 @@
             document.getElementById('card-modal').classList.remove('hidden');
         }
 
-        function openCardModal(cardId) {
-            if (cardId === 0) { openSecretModal(); return; }
-            currentModalCardId = cardId;
-            const card = CARDS_DB.find(c => c.id === cardId);
-            if (!card) return;
-            const count = gameState.collection[cardId] || 0;
-            const foilCount = gameState.foilCollection?.[cardId] || 0;
-            const archiveCount = gameState.archiveCollection?.[cardId] || 0;
-            const bestVariant = archiveCount > 0 ? 'archive' : (foilCount > 0 ? 'foil' : 'normal');
-
-            document.getElementById('modal-card-preview').innerHTML = buildCardHTML(card, { compact: false, variant: bestVariant });
-            document.getElementById('modal-ext-badge').textContent = EXTENSIONS_META[card.ext].shortName;
-            document.getElementById('modal-years-badge').textContent = card.years;
-            document.getElementById('modal-card-title').textContent = card.name;
-            document.getElementById('modal-card-courant').textContent = card.courant;
-            document.getElementById('modal-card-work').textContent = `Référence : ${card.work}`;
-            document.getElementById('modal-card-quote').textContent = `« ${card.quote} »`;
-            document.getElementById('modal-card-contribution').textContent = card.contribution;
-            document.getElementById('modal-stat-ped').textContent = `${card.ped}/100`;
-            document.getElementById('modal-stat-inst').textContent = `${card.inst}/100`;
-            document.getElementById('modal-stat-sci').textContent = `${card.sci}/100`;
-
-            document.getElementById('modal-owned-badge').textContent = `Exemplaires : ${count} (✨ ${foilCount} • 📜 ${archiveCount})`;
-            const sellBtn = document.getElementById('modal-sell-btn');
-            if (count > 1) {
-                sellBtn.classList.remove('hidden');
-                sellBtn.textContent = `♻️ Recycler 1 doublon (+${RARITIES[card.rarity].sellValue} 🎓)`;
-            } else {
-                sellBtn.classList.add('hidden');
-            }
-            document.getElementById('card-modal').classList.remove('hidden');
-        }
-
         function closeModal(e) {
-            if (!e || e.target.id === 'card-modal') document.getElementById('card-modal').classList.add('hidden');
+            if (!e || e.target.id === 'card-modal') {
+                const modal = document.getElementById('card-modal');
+                if (modal) modal.classList.add('hidden');
+            }
         }
 
         /* ==========================================================================
@@ -3187,12 +3294,14 @@
            ========================================================================== */
         function toggleDeckBuilder() {
             const panel = document.getElementById('deck-builder-panel');
+            if (!panel) return;
             panel.classList.toggle('hidden');
             if (!panel.classList.contains('hidden')) renderDeckBuilder();
         }
 
         function renderDeckBuilder() {
             const grid = document.getElementById('deck-builder-grid');
+            if (!grid) return;
             const ownedCards = CARDS_DB.filter(c => (gameState.collection[c.id] || 0) > 0);
             if (ownedCards.length === 0) {
                 grid.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-4 text-center">Ouvrez d'abord un booster pour constituer votre Deck Titulaire.</div>`;
@@ -3424,7 +3533,7 @@
                 if (kpiScore) kpiScore.textContent = formattedScore;
             }
 
-            const ownedIds = Object.keys(gameState.collection).filter(id => Number(id) > 0 && gameState.collection[id] > 0);
+            const ownedIds = Object.keys(gameState.collection || {}).filter(id => Number(id) > 0 && gameState.collection[id] > 0);
             const uniqueCount = ownedIds.length;
             const foilUnique = Object.keys(gameState.foilCollection || {}).filter(id => Number(id) > 0 && gameState.foilCollection[id] > 0).length;
             const archiveUnique = Object.keys(gameState.archiveCollection || {}).filter(id => Number(id) > 0 && gameState.archiveCollection[id] > 0).length;
@@ -3469,13 +3578,14 @@
             const sdBestEl = document.getElementById('sd-best-record');
             if (eloEl) eloEl.textContent = gameState.elo || 1000;
             if (deckCountEl) deckCountEl.textContent = (gameState.titularDeck || []).length;
-            if (sdBestEl) sdBestEl.textContent = gameState.stats.suddenDeathBest || 0;
+            if (sdBestEl) sdBestEl.textContent = gameState.stats?.suddenDeathBest || 0;
 
             updateEnergyTimerUI();
         }
 
         function confirmResetSave() {
             const btn = document.getElementById('btn-reset-save');
+            if (!btn) return;
             if (!btn.dataset.confirming) {
                 btn.dataset.confirming = 'true';
                 btn.textContent = '⚠️ Cliquer pour confirmer';
@@ -3504,9 +3614,9 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadGame();
+            try { loadGame(); } catch (e) { console.warn("loadGame safe error:", e); }
             setInterval(updateEnergyTimerUI, 1000);
-            initAuthSession();
+            try { initAuthSession(); } catch (e) { console.warn("initAuthSession safe error:", e); }
         });
     </script>
 </body>
