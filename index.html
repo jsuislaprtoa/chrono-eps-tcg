@@ -806,8 +806,8 @@
         </section>
 
         <!-- ONGLET 2 : PANTHÉON (/180 + SECRET CAPEPS) -->
-        <section id="view-collection" class="hidden flex-col gap-5">
-            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <section id="view-collection" class="hidden flex-col gap-5 w-full max-w-6xl mx-auto">
+            <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col gap-4 w-full">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div>
                         <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex flex-wrap items-center gap-2">
@@ -831,7 +831,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 w-full">
                     <div class="bg-slate-950/90 border border-amber-500/30 rounded-xl p-3">
                         <div class="text-[11px] text-slate-400">🏅 Score de Collection</div>
                         <div id="kpi-collection-score" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5 tabular-nums">0 pts</div>
@@ -843,30 +843,42 @@
                     <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
                         <div class="text-[11px] text-slate-400">🏛️ Cartes uniques</div>
                         <div id="kpi-unique-cards" class="text-lg sm:text-xl font-extrabold text-white mt-0.5 tabular-nums">0 / 180</div>
+                    </div>
+                    <div class="bg-slate-950/90 border border-yellow-600/30 rounded-xl p-3">
+                        <div class="text-[11px] text-yellow-300 font-semibold">✨ Foil (×2)</div>
+                        <div id="kpi-foil-cards" class="text-lg sm:text-xl font-extrabold text-yellow-300 mt-0.5 tabular-nums">0 / 180</div>
+                    </div>
+                    <div class="bg-slate-950/90 border border-amber-600/30 rounded-xl p-3">
+                        <div class="text-[11px] text-amber-300 font-semibold">📜 Archive (×5)</div>
+                        <div id="kpi-archive-cards" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5 tabular-nums">0 / 180</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- 3 Onglets Albums E1 -->
-            <div id="pantheon-tabs-e1" class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                <button onclick="selectPantheonExtension('T1')" id="pext-T1" class="pext-btn p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-950/40 text-left transition shadow-lg">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-sky-300">🏫 T1 • TRANSMETTRE & ADAPTER</span>
-                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-sky-500/40"><span id="pext-prog-T1">0</span>/60</span>
+            <div id="pantheon-tabs-e1" class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+                <button onclick="selectPantheonExtension('T1')" id="pext-T1" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-950/40 text-left transition shadow-lg">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-extrabold text-sky-300 truncate">🏫 T1 • TRANSMETTRE & ADAPTER</span>
+                        <span class="shrink-0 text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-sky-500/40"><span id="pext-prog-T1">0</span>/60</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
                         <div id="pext-bar-T1" class="h-full bg-sky-400 transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </button>
-                <button onclick="selectPantheonExtension('T2')" id="pext-T2" class="pext-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-emerald-300">🫀 T2 • LE GESTE & L'EFFORT</span>
-                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-emerald-500/40"><span id="pext-prog-T2">0</span>/60</span>
+                <button onclick="selectPantheonExtension('T2')" id="pext-T2" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-extrabold text-emerald-300 truncate">🫀 T2 • LE GESTE & L'EFFORT</span>
+                        <span class="shrink-0 text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-emerald-500/40"><span id="pext-prog-T2">0</span>/60</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
                         <div id="pext-bar-T2" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </button>
-                <button onclick="selectPantheonExtension('T3')" id="pext-T3" class="pext-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-rose-300">⚖️ T3 • DÉBATS & CONTROVERSES</span>
-                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-rose-500/40"><span id="pext-prog-T3">0</span>/60</span>
+                <button onclick="selectPantheonExtension('T3')" id="pext-T3" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-extrabold text-rose-300 truncate">⚖️ T3 • DÉBATS & CONTROVERSES</span>
+                        <span class="shrink-0 text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-rose-500/40"><span id="pext-prog-T3">0</span>/60</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
                         <div id="pext-bar-T3" class="h-full bg-rose-400 transition-all duration-500" style="width: 0%"></div>
@@ -875,29 +887,29 @@
             </div>
 
             <!-- 3 Onglets Albums E2 -->
-            <div id="pantheon-tabs-e2" class="hidden grid-cols-1 md:grid-cols-3 gap-2.5">
-                <button onclick="selectPantheonExtension('E2_P1')" id="pext-E2_P1" class="pext-btn p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-950/40 text-left transition shadow-lg">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-emerald-300">🏃 E2_P1 • ACTION & EFFORT</span>
-                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-emerald-500/40"><span id="pext-prog-E2_P1">0</span>/16</span>
+            <div id="pantheon-tabs-e2" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+                <button onclick="selectPantheonExtension('E2_P1')" id="pext-E2_P1" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-950/40 text-left transition shadow-lg">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-extrabold text-emerald-300 truncate">🏃 E2_P1 • ACTION & EFFORT</span>
+                        <span class="shrink-0 text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-emerald-500/40"><span id="pext-prog-E2_P1">0</span>/16</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
                         <div id="pext-bar-E2_P1" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </button>
-                <button onclick="selectPantheonExtension('E2_P2')" id="pext-E2_P2" class="pext-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-blue-300">🧠 E2_P2 • BIEN-ÊTRE & ADO</span>
-                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-blue-500/40"><span id="pext-prog-E2_P2">0</span>/12</span>
+                <button onclick="selectPantheonExtension('E2_P2')" id="pext-E2_P2" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-extrabold text-blue-300 truncate">🧠 E2_P2 • BIEN-ÊTRE & ADO</span>
+                        <span class="shrink-0 text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-blue-500/40"><span id="pext-prog-E2_P2">0</span>/12</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
                         <div id="pext-bar-E2_P2" class="h-full bg-blue-400 transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </button>
-                <button onclick="selectPantheonExtension('E2_P3')" id="pext-E2_P3" class="pext-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-amber-300">🏅 E2_P3 • DIDACTIQUE & 9 APSA</span>
-                        <span class="text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-amber-500/40"><span id="pext-prog-E2_P3">0</span>/13</span>
+                <button onclick="selectPantheonExtension('E2_P3')" id="pext-E2_P3" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left hover:border-slate-700 transition">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-extrabold text-amber-300 truncate">🏅 E2_P3 • DIDACTIQUE & 9 APSA</span>
+                        <span class="shrink-0 text-xs font-extrabold text-white bg-slate-950 px-2.5 py-0.5 rounded-full border border-amber-500/40"><span id="pext-prog-E2_P3">0</span>/13</span>
                     </div>
                     <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
                         <div id="pext-bar-E2_P3" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
@@ -906,13 +918,13 @@
             </div>
 
             <!-- Filtres -->
-            <div class="flex flex-col gap-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80">
-                <div class="flex flex-col md:flex-row gap-2.5 justify-between">
-                    <div class="relative flex-grow max-w-md">
+            <div class="flex flex-col gap-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/80 w-full">
+                <div class="flex flex-wrap items-center gap-3 w-full">
+                    <div class="relative flex-1 min-w-[200px]">
                         <input type="text" id="collection-search" oninput="renderCollection()" placeholder="Rechercher dans cette extension..." class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs sm:text-sm rounded-xl pl-9 pr-3 py-2 focus:outline-none focus:border-amber-500">
                         <span class="absolute left-3 top-2.5 text-slate-500 text-xs">🔍</span>
                     </div>
-                    <select id="ownership-filter" onchange="renderCollection()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
+                    <select id="ownership-filter" onchange="renderCollection()" class="shrink-0 bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-amber-500">
                         <option value="all">Statut : Toutes (60)</option>
                         <option value="owned">Débloquées</option>
                         <option value="missing">Manquantes</option>
@@ -920,7 +932,7 @@
                         <option value="archive">📜 Archive Originale (×5)</option>
                     </select>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5" id="rarity-filters">
+                <div class="flex flex-wrap items-center gap-2 w-full" id="rarity-filters">
                     <button onclick="filterCollection('all')" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 transition">Toutes</button>
                     <button onclick="filterCollection('mythic')" data-filter="mythic" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-rose-400 hover:bg-slate-700 transition">🔥 Mythiques (2)</button>
                     <button onclick="filterCollection('legendary')" data-filter="legendary" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-amber-400 hover:bg-slate-700 transition">👑 Légendaires (5)</button>
@@ -931,7 +943,7 @@
                 </div>
             </div>
 
-            <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5"></div>
+            <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 w-full"></div>
         </section>
 
         <!-- ONGLET 3 : RÉVISION (QCM & FLASHCARDS) -->
@@ -1461,26 +1473,114 @@
                 const { data, error } = await supabaseClient.from('profiles').select('*').eq('id', userId).single();
                 if (data) {
                     currentUsername = data.username || currentUser?.user_metadata?.username || currentUser?.email?.split('@')[0] || 'Collectionneur';
-                    if (data.save_data && typeof data.save_data === 'object') {
-                        const resolvedPacks = resolvePacksOpened(data.save_data);
-                        gameState = {
-                            ...createFreshSeason2State(),
-                            ...data.save_data,
-                            season: 2,
-                            packsOpened: resolvedPacks,
-                            hasSecretCapeps: Boolean(data.save_data.hasSecretCapeps || (data.save_data.secretCount || 0) > 0),
-                            stats: {
-                                ...createFreshSeason2State().stats,
-                                ...(data.save_data.stats || {}),
-                                boostersOpened: resolvedPacks
-                            }
-                        };
-                        recalculateEnergyPacks();
-                        recalculateElitePacks();
-                        try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
+                    const remoteSave = (data.save_data && typeof data.save_data === 'object') ? data.save_data : {};
+                    const fresh = createFreshSeason2State();
+                    const prev = (gameState && typeof gameState === 'object') ? gameState : fresh;
+
+                    // Robustly pick non-zero / best values across snake_case and camelCase
+                    const pickNonZero = (...vals) => {
+                        for (const v of vals) {
+                            if (typeof v === 'number' && Number.isFinite(v) && v > 0) return v;
+                        }
+                        for (const v of vals) {
+                            if (typeof v === 'number' && Number.isFinite(v)) return v;
+                        }
+                        return 0;
+                    };
+
+                    const mergedCollection = { ...(prev.collection || {}) };
+                    const remoteCollection = remoteSave.collection || remoteSave.cards || data.collection || data.cards || {};
+                    if (remoteCollection && typeof remoteCollection === 'object') {
+                        for (const [k, v] of Object.entries(remoteCollection)) {
+                            const numVal = Number(v) || 0;
+                            if (numVal > (Number(mergedCollection[k]) || 0)) mergedCollection[k] = numVal;
+                        }
                     }
+
+                    const mergedFoil = { ...(prev.foilCollection || {}), ...(remoteSave.foilCollection || remoteSave.foil_collection || {}) };
+                    const mergedArchive = { ...(prev.archiveCollection || {}), ...(remoteSave.archiveCollection || remoteSave.archive_collection || {}) };
+
+                    const resolvedPacks = Math.max(
+                        pickNonZero(remoteSave.packsOpened, remoteSave.packs_opened, remoteSave.stats?.boostersOpened, remoteSave.stats?.boosters_opened, data.packs_opened, data.packsOpened),
+                        resolvePacksOpened(prev)
+                    );
+
+                    const resolvedCredits = pickNonZero(
+                        remoteSave.credits,
+                        data.credits,
+                        prev.credits
+                    );
+
+                    const resolvedEnergy = pickNonZero(
+                        remoteSave.energyPacks,
+                        remoteSave.energy_packs,
+                        remoteSave.normalGauge,
+                        remoteSave.normal_gauge,
+                        data.energy_packs,
+                        data.normal_gauge,
+                        prev.energyPacks
+                    );
+
+                    const resolvedElite = pickNonZero(
+                        remoteSave.elitePacks,
+                        remoteSave.elite_packs,
+                        remoteSave.eliteGauge,
+                        remoteSave.elite_gauge,
+                        data.elite_packs,
+                        data.elite_gauge,
+                        prev.elitePacks
+                    );
+
+                    const resolvedElo = pickNonZero(
+                        remoteSave.elo,
+                        data.elo,
+                        prev.elo,
+                        1000
+                    );
+
+                    gameState = {
+                        ...fresh,
+                        ...prev,
+                        ...remoteSave,
+                        season: 2,
+                        collection: mergedCollection,
+                        foilCollection: mergedFoil,
+                        archiveCollection: mergedArchive,
+                        credits: resolvedCredits,
+                        energyPacks: resolvedEnergy,
+                        elitePacks: resolvedElite,
+                        elo: resolvedElo,
+                        packsOpened: resolvedPacks,
+                        hasSecretCapeps: Boolean(
+                            prev.hasSecretCapeps ||
+                            remoteSave.hasSecretCapeps ||
+                            remoteSave.has_secret_capeps ||
+                            (remoteSave.secretCount || remoteSave.secret_count || 0) > 0
+                        ),
+                        stats: {
+                            ...fresh.stats,
+                            ...(prev.stats || {}),
+                            ...(remoteSave.stats || {}),
+                            boostersOpened: resolvedPacks,
+                            duelsWon: Math.max(Number(prev.stats?.duelsWon) || 0, Number(remoteSave.stats?.duelsWon) || 0, Number(data.duel_wins) || 0),
+                            suddenDeathBest: Math.max(Number(prev.stats?.suddenDeathBest) || 0, Number(remoteSave.stats?.suddenDeathBest) || 0, Number(data.quiz_best) || 0)
+                        }
+                    };
+
+                    // Ensure points/prestige are preserved if remoteSave didn't have full cards yet
+                    const computedScore = computeCollectionScoreFromSave(gameState);
+                    gameState.points = Math.max(computedScore, Number(remoteSave.points) || 0, Number(data.prestige_count) || 0, Number(prev.points) || 0);
+
+                    recalculateEnergyPacks();
+                    recalculateElitePacks();
+                    try { localStorage.setItem(STORAGE_KEY_S2, JSON.stringify(gameState)); } catch (e) {}
+
                     setCloudStatus('synced');
-                    updateUI();
+                    if (typeof updateHUD === 'function') updateHUD();
+                    else updateUI();
+                    if (typeof renderCollection === 'function') renderCollection();
+                    if (typeof renderLeaderboard === 'function') renderLeaderboard();
+                    else if (typeof renderLeaderboardFromCache === 'function') renderLeaderboardFromCache();
                     updateAuthHeaderUI();
                 } else if (error && error.code === 'PGRST116') {
                     currentUsername = currentUser?.user_metadata?.username || currentUser?.email?.split('@')[0] || 'Collectionneur';
