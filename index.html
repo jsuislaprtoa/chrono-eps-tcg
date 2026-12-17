@@ -1729,7 +1729,7 @@
                 if (gameState.elitePacks > 0) {
                     btn.disabled = false;
                     btn.className = 'px-6 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-extrabold shadow-lg transition';
-                    btn.textContent = `✨ Réouvrir ce pack ${extId} Élite (${gameState.elitePacks}/${MAX_ELITE_PACKS})`;
+                    btn.textContent = `✨ Réouvrir le Coffret Élite (${gameState.elitePacks}/${MAX_ELITE_PACKS})`;
                 } else {
                     btn.disabled = true;
                     btn.className = 'px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-bold cursor-not-allowed opacity-75';
@@ -1739,11 +1739,15 @@
                 if (gameState.energyPacks > 0) {
                     btn.disabled = false;
                     btn.className = 'px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold shadow-lg transition';
-                    btn.textContent = `🔄 Réouvrir ce pack ${extId} (${gameState.energyPacks}/${MAX_ENERGY_PACKS})`;
+                    btn.textContent = `🔄 Réouvrir ce pack (${gameState.energyPacks}/${MAX_ENERGY_PACKS})`;
+                } else if (gameState.credits >= 100) {
+                    btn.disabled = false;
+                    btn.className = 'px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold shadow-lg transition';
+                    btn.textContent = `🎓 Réouvrir (100 crédits)`;
                 } else {
                     btn.disabled = true;
                     btn.className = 'px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-bold cursor-not-allowed opacity-75';
-                    btn.textContent = `⏳ Jauge vide (0/${MAX_ENERGY_PACKS})`;
+                    btn.textContent = `⏳ Jauge vide (0/${MAX_ENERGY_PACKS}) • Crédits insuffisants`;
                 }
             }
             if (isPackRevealPending) {
@@ -1760,9 +1764,9 @@
                 showToast(`⏳ Coffret vide (0/${MAX_ELITE_PACKS}).`, "error");
                 return;
             }
-            if (!isElite && gameState.energyPacks <= 0) {
+            if (!isElite && gameState.energyPacks <= 0 && gameState.credits < 100) {
                 updateReopenBoosterButtonUI();
-                showToast(`⏳ Jauge vide (0/${MAX_ENERGY_PACKS}).`, "error");
+                showToast(`⏳ Jauge vide (0/${MAX_ENERGY_PACKS}) • Crédits insuffisants (100 🎓 requis).`, "error");
                 return;
             }
             openExtensionBooster(extId, isElite);
