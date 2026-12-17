@@ -1975,6 +1975,77 @@
         const ALL_CARDS_DB = [...CARDS_DB, ...E2_CARDS_DB];
         let activeMode = 'E1';
 
+        const STORAGE_KEY_S2 = 'chrono_eps_tcg_s2_v1';
+        const MAX_ENERGY_PACKS = 10;
+        const RECHARGE_INTERVAL_MS = 10 * 60 * 1000;
+        const MAX_ELITE_PACKS = 2;
+        const ELITE_RECHARGE_INTERVAL_MS = 12 * 60 * 60 * 1000;
+
+        const RARITY_POINTS = {
+            common: 1,
+            uncommon: 10,
+            rare: 100,
+            epic: 1000,
+            legendary: 10000,
+            mythic: 100000,
+            secret: 0
+        };
+
+        const RARITY_SORT_RANK = {
+            common: 1,
+            uncommon: 2,
+            rare: 3,
+            epic: 4,
+            legendary: 5,
+            mythic: 6,
+            secret: 7
+        };
+
+        const VARIANT_SORT_RANK = {
+            normal: 0,
+            foil: 1,
+            archive: 2
+        };
+
+        function createFreshSeason2State() {
+            const now = Date.now();
+            return {
+                season: 2,
+                credits: 200,
+                points: 0,
+                elo: 1000,
+                energyPacks: MAX_ENERGY_PACKS,
+                lastEnergyUpdate: now,
+                elitePacks: MAX_ELITE_PACKS,
+                lastEliteUpdate: now,
+                packsOpened: 0,
+                collection: {},
+                foilCollection: {},
+                archiveCollection: {},
+                titularDeck: [],
+                hasSecretCapeps: false,
+                secretCount: 0,
+                lastBigPull: null,
+                soundEnabled: true,
+                stats: {
+                    boostersOpened: 0,
+                    totalCards: 0,
+                    duelsWon: 0,
+                    quizBest: 0,
+                    suddenDeathBest: 0,
+                    byRarity: {
+                        common: 0,
+                        uncommon: 0,
+                        rare: 0,
+                        epic: 0,
+                        legendary: 0,
+                        mythic: 0,
+                        secret: 0
+                    }
+                }
+            };
+        }
+
         function toggleModeE1E2() {
             setAppMode(activeMode === 'E1' ? 'E2' : 'E1');
         }
@@ -3194,7 +3265,11 @@
         function selectPantheonExtension(extId) {
             currentPantheonExt = extId;
             document.querySelectorAll('.pext-btn').forEach(btn => {
-                btn.classList.remove('border-2', 'border-sky-400', 'border-emerald-400', 'border-rose-400', 'bg-sky-950/40', 'bg-emerald-950/40', 'bg-rose-950/40', 'shadow-lg');
+                btn.classList.remove(
+                    'border-2', 'border-sky-400', 'border-emerald-400', 'border-rose-400', 'border-blue-400', 'border-amber-400',
+                    'bg-sky-950/40', 'bg-emerald-950/40', 'bg-rose-950/40', 'bg-blue-950/40', 'bg-amber-950/40',
+                    'shadow-lg'
+                );
                 btn.classList.add('border', 'border-slate-800', 'bg-slate-900/60');
             });
             const active = document.getElementById(`pext-${extId}`);
@@ -3204,6 +3279,9 @@
                 if (extId === 'T1') active.classList.add('border-sky-400', 'bg-sky-950/40');
                 if (extId === 'T2') active.classList.add('border-emerald-400', 'bg-emerald-950/40');
                 if (extId === 'T3') active.classList.add('border-rose-400', 'bg-rose-950/40');
+                if (extId === 'E2_P1') active.classList.add('border-emerald-400', 'bg-emerald-950/40');
+                if (extId === 'E2_P2') active.classList.add('border-blue-400', 'bg-blue-950/40');
+                if (extId === 'E2_P3') active.classList.add('border-amber-400', 'bg-amber-950/40');
             }
             renderCollection();
         }
@@ -4071,8 +4149,12 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             try { loadGame(); } catch (e) { console.warn("loadGame safe error:", e); }
-            setInterval(updateEnergyTimerUI, 1000);
+            try { updateEnergyTimerUI(); } catch (e) { console.warn("updateEnergyTimerUI safe error:", e); }
+            setInterval(() => {
+                try { updateEnergyTimerUI(); } catch (e) { console.warn("interval safe error:", e); }
+            }, 1000);
             try { initAuthSession(); } catch (e) { console.warn("initAuthSession safe error:", e); }
+            try { fetchLeaderboard(); } catch (e) { console.warn("fetchLeaderboard safe error:", e); }
         });
     </script>
 </body>
