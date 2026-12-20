@@ -58,10 +58,12 @@
       color: #1e293b !important;
     }
 
+    /* Titre CAPEPS TCG : bronze très foncé 100% opaque en Mode Jour */
     body.mode-e2 #brand-title {
       color: #78350f !important;
       background: none !important;
       -webkit-text-fill-color: #78350f !important;
+      opacity: 1 !important;
     }
 
     body.mode-e2 .nav-bar-shell {
@@ -109,7 +111,7 @@
     body.mode-e2 #view-collection .text-slate-400 { color: #334155 !important; }
     body.mode-e2 #view-collection .text-white { color: #0f172a !important; }
 
-    /* Badges numériques des onglets Panthéon (4/16, 48/48, etc.) */
+    /* Badges numériques des onglets Panthéon (4/16, 18/18, etc.) */
     .pext-badge,
     body.mode-e2 #view-collection .pext-badge,
     body.mode-e2 #view-collection .pext-badge span {
@@ -163,18 +165,18 @@
       color: #f8fafc !important;
     }
     body.mode-e2 .card-container .card-inner-header {
-      background: linear-gradient(180deg, rgba(15,23,42,0.92), rgba(15,23,42,0.62)) !important;
+      background: linear-gradient(180deg, rgba(15,23,42,0.94), rgba(15,23,42,0.72)) !important;
     }
     body.mode-e2 .card-container .card-stat-box {
-      background: rgba(15, 23, 42, 0.90) !important;
-      border-color: rgba(148, 163, 184, 0.25) !important;
+      background: rgba(15, 23, 42, 0.92) !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
     }
     body.mode-e2 .card-container .card-stat-label { color: #94a3b8 !important; }
     body.mode-e2 .card-container .card-stat-val { color: #f8fafc !important; }
     body.mode-e2 .card-container .card-points-badge {
-      background-color: rgba(15, 23, 42, 0.92) !important;
+      background-color: rgba(15, 23, 42, 0.94) !important;
       color: #fbbf24 !important;
-      border-color: rgba(251, 191, 36, 0.4) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
     }
     body.mode-e2 .card-container .text-white { color: #f8fafc !important; }
     body.mode-e2 .card-container .text-slate-300,
@@ -196,7 +198,7 @@
 
     /* Effet Foil subtil */
     .foil-overlay {
-      background: linear-gradient(125deg, transparent 22%, rgba(250,204,21,0.2) 50%, transparent 78%);
+      background: linear-gradient(125deg, transparent 22%, rgba(250,204,21,0.22) 50%, transparent 78%);
       pointer-events: none;
     }
 
@@ -219,13 +221,13 @@
     /* 3D Flip Reveal */
     .flip-slot {
       perspective: 1100px;
-      min-height: 270px;
+      min-height: 278px;
     }
     .flip-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 270px;
+      min-height: 278px;
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -297,10 +299,10 @@
             📦 Boutique &amp; Boosters
           </button>
           <button onclick="switchTab('collection')" id="tab-collection" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white cursor-pointer">
-            🏛️ Panthéon (<span id="nav-collection-count">0</span>/<span id="nav-collection-total">180</span>)
+            🏛️ Panthéon (<span id="nav-collection-count">0</span>/<span id="nav-collection-total">0</span>)
           </button>
           <button onclick="switchTab('revision')" id="tab-revision" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white cursor-pointer">
-            🧠 Révision
+            🧠 Révision (Quiz &amp; Flashcards)
           </button>
           <button onclick="switchTab('sudden')" id="tab-sudden" class="tab-nav px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all text-slate-400 hover:text-white cursor-pointer">
             🔥 Mort Subite
@@ -371,7 +373,7 @@
           <div class="relative z-10 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-widest text-cyan-300">Extension T1 • E1</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-cyan-300 border border-cyan-500/40"><span id="ext-count-T1">0</span>/60</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-cyan-300 border border-cyan-500/40"><span id="ext-count-T1">0</span>/<span id="ext-total-T1">0</span></span>
             </div>
             <div class="h-32 rounded-xl bg-slate-950/70 border border-cyan-500/30 flex items-center justify-center p-3">
               <svg viewBox="0 0 180 100" class="w-full h-full" aria-hidden="true">
@@ -381,7 +383,7 @@
                     <stop offset="100%" stop-color="#0284c7" />
                   </linearGradient>
                 </defs>
-                <polygon points="90,12 20,42 160,42" fill="url(#gT1)" opacity="0.9"/>
+                <polygon points="90,12 20,42 160,42" fill="url(#gT1)" opacity="0.92"/>
                 <rect x="30" y="42" width="120" height="8" rx="2" fill="#e0f2fe"/>
                 <rect x="38" y="52" width="14" height="30" rx="2" fill="#7dd3fc"/>
                 <rect x="66" y="52" width="14" height="30" rx="2" fill="#38bdf8"/>
@@ -392,7 +394,7 @@
             </div>
             <div>
               <h2 class="text-xl font-black text-white">Transmettre &amp; Adapter</h2>
-              <p class="text-xs text-slate-300 mt-1">De la gymnastique hygiénique à la sportivisation et la démocratisation scolaire.</p>
+              <p class="text-xs text-slate-300 mt-1">Amorós, Joinville, méthode suédoise, Hébert, IO 1945–1967, sportivisation et démocratisation scolaire.</p>
             </div>
           </div>
           <div class="relative z-10 flex flex-col gap-2">
@@ -407,7 +409,7 @@
           <div class="relative z-10 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-widest text-emerald-300">Extension T2 • E1</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-emerald-300 border border-emerald-500/40"><span id="ext-count-T2">0</span>/60</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-emerald-300 border border-emerald-500/40"><span id="ext-count-T2">0</span>/<span id="ext-total-T2">0</span></span>
             </div>
             <div class="h-32 rounded-xl bg-slate-950/70 border border-emerald-500/30 flex items-center justify-center p-3">
               <svg viewBox="0 0 180 100" class="w-full h-full" aria-hidden="true">
@@ -423,7 +425,7 @@
             </div>
             <div>
               <h2 class="text-xl font-black text-white">Le Geste &amp; l'Effort</h2>
-              <p class="text-xs text-slate-300 mt-1">Physiologie, biomécanique, méthodes naturelles et évolution des techniques corporelles.</p>
+              <p class="text-xs text-slate-300 mt-1">Le Boulch, Parlebas, Mérand, Vigarello, Demenÿ, physiologie, biomécanique et techniques corporelles.</p>
             </div>
           </div>
           <div class="relative z-10 flex flex-col gap-2">
@@ -438,7 +440,7 @@
           <div class="relative z-10 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-widest text-rose-300">Extension T3 • E1</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-rose-300 border border-rose-500/40"><span id="ext-count-T3">0</span>/60</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-rose-300 border border-rose-500/40"><span id="ext-count-T3">0</span>/<span id="ext-total-T3">0</span></span>
             </div>
             <div class="h-32 rounded-xl bg-slate-950/70 border border-rose-500/30 flex items-center justify-center p-3">
               <svg viewBox="0 0 180 100" class="w-full h-full" aria-hidden="true">
@@ -457,7 +459,7 @@
             </div>
             <div>
               <h2 class="text-xl font-black text-white">Débats &amp; Controverses</h2>
-              <p class="text-xs text-slate-300 mt-1">Finalités de l'EPS, identité disciplinaire, programmes modernes et grands auteurs.</p>
+              <p class="text-xs text-slate-300 mt-1">Baquet vs Seurin, Loi Haby, Mazeaud, Rattachement EN 1981, CCF 1983, Bourdieu, Davisse et programmes.</p>
             </div>
           </div>
           <div class="relative z-10 flex flex-col gap-2">
@@ -475,7 +477,7 @@
           <div class="relative z-10 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-widest text-emerald-300">Pack E2_P1 • Didactique</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-emerald-300 border border-emerald-500/40"><span id="ext-count-E2_P1">0</span>/<span id="ext-total-E2_P1">48</span></span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-emerald-300 border border-emerald-500/40"><span id="ext-count-E2_P1">0</span>/<span id="ext-total-E2_P1">0</span></span>
             </div>
             <div class="h-32 rounded-xl bg-slate-950/70 border border-emerald-500/30 flex items-center justify-center p-3">
               <svg viewBox="0 0 180 100" class="w-full h-full" aria-hidden="true">
@@ -488,7 +490,7 @@
             </div>
             <div>
               <h2 class="text-xl font-black text-white">Action, Corps &amp; Effort</h2>
-              <p class="text-xs text-slate-300 mt-1">Activité, expérience, motifs d'agir, sensations, émotions, apprentissage moteur et effort.</p>
+              <p class="text-xs text-slate-300 mt-1">Activité vs tâche, expérience, motifs d'agir, sensations, émotions, apprentissage moteur et effort.</p>
             </div>
           </div>
           <div class="relative z-10 flex flex-col gap-2">
@@ -503,7 +505,7 @@
           <div class="relative z-10 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-widest text-blue-300">Pack E2_P2 • Adolescence</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-blue-300 border border-blue-500/40"><span id="ext-count-E2_P2">0</span>/<span id="ext-total-E2_P2">42</span></span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-blue-300 border border-blue-500/40"><span id="ext-count-E2_P2">0</span>/<span id="ext-total-E2_P2">0</span></span>
             </div>
             <div class="h-32 rounded-xl bg-slate-950/70 border border-blue-500/30 flex items-center justify-center p-3">
               <svg viewBox="0 0 180 100" class="w-full h-full" aria-hidden="true">
@@ -530,7 +532,7 @@
           <div class="relative z-10 flex flex-col gap-3">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-black uppercase tracking-widest text-amber-300">Pack E2_P3 • 9 APSA</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-amber-300 border border-amber-500/40"><span id="ext-count-E2_P3">0</span>/<span id="ext-total-E2_P3">54</span></span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-slate-950/90 text-amber-300 border border-amber-500/40"><span id="ext-count-E2_P3">0</span>/<span id="ext-total-E2_P3">0</span></span>
             </div>
             <div class="h-32 rounded-xl bg-slate-950/70 border border-amber-500/30 flex items-center justify-center p-3">
               <svg viewBox="0 0 180 100" class="w-full h-full" aria-hidden="true">
@@ -542,7 +544,7 @@
             </div>
             <div>
               <h2 class="text-xl font-black text-white">Didactique &amp; 9 APSA</h2>
-              <p class="text-xs text-slate-300 mt-1">Relais vitesse, Sauvetage, Lutte, Ping, Step, Acrosport, Cirque, Handball &amp; Musculation.</p>
+              <p class="text-xs text-slate-300 mt-1">Relais vitesse, Sauvetage, Lutte, Tennis de table, Step, Acrosport, Cirque, Handball &amp; Musculation.</p>
             </div>
           </div>
           <div class="relative z-10 flex flex-col gap-2">
@@ -567,7 +569,7 @@
             🎓 Réouvrir (100 crédits)
           </button>
           <button onclick="closeReveal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm shadow transition cursor-pointer">
-            ✅ Collecter &amp; Retour aux 3 Boosters
+            ✅ Collecter &amp; Retour aux Boosters
           </button>
         </div>
       </div>
@@ -580,18 +582,23 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-black flex items-center gap-2">
               <span>🏛️ PANTHÉON CAPEPS TCG</span>
-              <span id="collection-progress-text" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">0 / 180</span>
+              <span id="collection-progress-text" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">0 / 0</span>
             </h2>
             <p class="text-xs text-slate-400 mt-1">
               Barème : Commune <b>1 pt</b> • Peu com. <b>10 pts</b> • Rare <b>100 pts</b> • Épique <b>1 000 pts</b> • Légendaire <b>10 000 pts</b> • Mythique <b>100 000 pts</b> (Normale ×1, Foil ×2, Archive ×5 cumulés).
             </p>
           </div>
-          <button onclick="recycleDuplicates()" id="btn-recycle-duplicates" class="px-3.5 py-2 rounded-xl border border-emerald-500/50 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 text-xs font-extrabold transition cursor-pointer">
-            ♻️ Recycler doublons <span id="dupes-value-badge" class="ml-1 font-black">+0 🎓</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="recycleDuplicates()" id="btn-recycle-duplicates" class="px-3.5 py-2 rounded-xl border border-emerald-500/50 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 text-xs font-extrabold transition cursor-pointer">
+              ♻️ Recycler doublons <span id="dupes-value-badge" class="ml-1 font-black">+0 🎓</span>
+            </button>
+            <button onclick="resetModeConfirmation()" class="px-3 py-2 rounded-xl border border-rose-500/40 bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 text-xs font-bold transition cursor-pointer">
+              Réinitialiser
+            </button>
+          </div>
         </div>
 
-        <!-- 5 KPI distincts E1 / E2 -->
+        <!-- 5 KPI strictement distincts E1 / E2 -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <div class="surface-card bg-slate-950/90 border border-slate-800 rounded-xl p-3">
             <div class="text-[11px] text-slate-400">🏅 Score de Collection</div>
@@ -603,15 +610,15 @@
           </div>
           <div class="surface-card bg-slate-950/90 border border-slate-800 rounded-xl p-3">
             <div class="text-[11px] text-slate-400">🏛️ Cartes uniques</div>
-            <div id="kpi-unique-cards" class="text-lg sm:text-xl font-extrabold text-white mt-0.5 tabular-nums">0 / 180</div>
+            <div id="kpi-unique-cards" class="text-lg sm:text-xl font-extrabold text-white mt-0.5 tabular-nums">0 / 0</div>
           </div>
           <div class="surface-card bg-slate-950/90 border border-yellow-600/30 rounded-xl p-3">
             <div class="text-[11px] text-yellow-300 font-semibold">✨ Foil (×2)</div>
-            <div id="kpi-foil-cards" class="text-lg sm:text-xl font-extrabold text-yellow-300 mt-0.5 tabular-nums">0 / 180</div>
+            <div id="kpi-foil-cards" class="text-lg sm:text-xl font-extrabold text-yellow-300 mt-0.5 tabular-nums">0 / 0</div>
           </div>
           <div class="surface-card bg-slate-950/90 border border-amber-600/30 rounded-xl p-3">
             <div class="text-[11px] text-amber-300 font-semibold">📜 Archive (×5)</div>
-            <div id="kpi-archive-cards" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5 tabular-nums">0 / 180</div>
+            <div id="kpi-archive-cards" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5 tabular-nums">0 / 0</div>
           </div>
         </div>
       </div>
@@ -621,7 +628,7 @@
         <button onclick="selectPantheonExtension('T1')" id="pext-T1" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border-2 border-cyan-400 bg-cyan-950/30 text-left transition cursor-pointer">
           <div class="flex items-center justify-between gap-2 min-w-0">
             <span class="text-xs font-extrabold text-cyan-300 truncate">🏫 T1 • TRANSMETTRE &amp; ADAPTER</span>
-            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-T1">0</span>/60</span>
+            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-T1">0</span>/<span id="pext-total-T1">0</span></span>
           </div>
           <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
             <div id="pext-bar-T1" class="h-full bg-cyan-400 transition-all duration-500" style="width: 0%"></div>
@@ -630,7 +637,7 @@
         <button onclick="selectPantheonExtension('T2')" id="pext-T2" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left transition cursor-pointer">
           <div class="flex items-center justify-between gap-2 min-w-0">
             <span class="text-xs font-extrabold text-emerald-300 truncate">🫀 T2 • LE GESTE &amp; L'EFFORT</span>
-            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-T2">0</span>/60</span>
+            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-T2">0</span>/<span id="pext-total-T2">0</span></span>
           </div>
           <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
             <div id="pext-bar-T2" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
@@ -639,7 +646,7 @@
         <button onclick="selectPantheonExtension('T3')" id="pext-T3" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left transition cursor-pointer">
           <div class="flex items-center justify-between gap-2 min-w-0">
             <span class="text-xs font-extrabold text-rose-300 truncate">⚖️ T3 • DÉBATS &amp; CONTROVERSES</span>
-            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-T3">0</span>/60</span>
+            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-T3">0</span>/<span id="pext-total-T3">0</span></span>
           </div>
           <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
             <div id="pext-bar-T3" class="h-full bg-rose-400 transition-all duration-500" style="width: 0%"></div>
@@ -652,7 +659,7 @@
         <button onclick="selectPantheonExtension('E2_P1')" id="pext-E2_P1" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-950/30 text-left transition cursor-pointer">
           <div class="flex items-center justify-between gap-2 min-w-0">
             <span class="text-xs font-extrabold text-emerald-300 truncate">🏃 E2_P1 • ACTION &amp; EFFORT</span>
-            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-E2_P1">0</span>/<span id="pext-total-E2_P1">48</span></span>
+            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-E2_P1">0</span>/<span id="pext-total-E2_P1">0</span></span>
           </div>
           <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
             <div id="pext-bar-E2_P1" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
@@ -661,7 +668,7 @@
         <button onclick="selectPantheonExtension('E2_P2')" id="pext-E2_P2" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left transition cursor-pointer">
           <div class="flex items-center justify-between gap-2 min-w-0">
             <span class="text-xs font-extrabold text-blue-300 truncate">🧠 E2_P2 • BIEN-ÊTRE &amp; ADO</span>
-            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-E2_P2">0</span>/<span id="pext-total-E2_P2">42</span></span>
+            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-E2_P2">0</span>/<span id="pext-total-E2_P2">0</span></span>
           </div>
           <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
             <div id="pext-bar-E2_P2" class="h-full bg-blue-400 transition-all duration-500" style="width: 0%"></div>
@@ -670,7 +677,7 @@
         <button onclick="selectPantheonExtension('E2_P3')" id="pext-E2_P3" class="pext-btn w-full min-w-0 p-3.5 rounded-2xl border border-slate-800 bg-slate-900/60 text-left transition cursor-pointer">
           <div class="flex items-center justify-between gap-2 min-w-0">
             <span class="text-xs font-extrabold text-amber-300 truncate">🏅 E2_P3 • DIDACTIQUE &amp; 9 APSA</span>
-            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-E2_P3">0</span>/<span id="pext-total-E2_P3">54</span></span>
+            <span class="pext-badge shrink-0 text-xs font-extrabold px-2.5 py-0.5 rounded-full"><span id="pext-prog-E2_P3">0</span>/<span id="pext-total-E2_P3">0</span></span>
           </div>
           <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden mt-2">
             <div id="pext-bar-E2_P3" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
@@ -681,7 +688,7 @@
       <!-- Recherche & Filtres -->
       <div class="surface-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 space-y-3">
         <div class="flex flex-wrap items-center gap-2.5">
-          <input type="text" id="pantheon-search" oninput="renderCollection()" placeholder="🔎 Rechercher une carte, un auteur, une APSA..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm outline-none focus:border-amber-400" />
+          <input type="text" id="pantheon-search" oninput="renderCollection()" placeholder="🔎 Rechercher une carte, un auteur, une date, une APSA..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm outline-none focus:border-amber-400" />
           <select id="pantheon-status-filter" onchange="renderCollection()" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm outline-none">
             <option value="all">Statut : Toutes</option>
             <option value="owned">Possédées uniquement</option>
@@ -708,7 +715,7 @@
       <div class="surface-panel rounded-2xl border border-slate-800 bg-slate-900/80 p-6 text-center space-y-4">
         <h2 class="text-2xl font-black">🧠 Révision (Flashcards)</h2>
         <p class="text-sm opacity-75">Tire une carte aléatoire du mode actif (<span id="revision-mode-label">Écrit 1</span>) pour tester tes connaissances concours.</p>
-        <div class="max-w-xl mx-auto p-6 rounded-2xl surface-card border border-slate-700 min-h-[170px] flex flex-col items-center justify-center gap-3">
+        <div class="max-w-xl mx-auto p-6 rounded-2xl surface-card border border-slate-700 min-h-[180px] flex flex-col items-center justify-center gap-3">
           <div id="flashcard-meta" class="text-[11px] font-bold uppercase tracking-widest text-amber-500">Prêt ?</div>
           <div id="flashcard-front" class="text-xl font-black">Clique sur « Carte suivante » pour commencer</div>
           <div id="flashcard-back" class="hidden text-sm opacity-90 leading-relaxed"></div>
@@ -806,6 +813,18 @@
     </div>
   </div>
 
+  <!-- ==================== MODALE CONFIRMATION RESET ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeResetModal()">
+    <div class="surface-panel w-full max-w-sm rounded-2xl border border-rose-500/40 bg-slate-900 p-5 space-y-4">
+      <h3 class="text-lg font-black text-rose-400">⚠️ Réinitialiser la progression</h3>
+      <p class="text-sm opacity-85">Voulez-vous vraiment remettre à zéro les cartes et statistiques du mode <b id="reset-mode-label">E1</b> ? Les autres données seront conservées.</p>
+      <div class="flex gap-2">
+        <button onclick="executeModeReset()" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm cursor-pointer">Confirmer</button>
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold text-sm cursor-pointer">Annuler</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODALE CONNEXION ==================== -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAuthModal()">
     <div class="surface-panel w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4">
@@ -866,230 +885,124 @@
     };
 
     // =========================================================================
-    // 2. BASE DE DONNÉES E1 (180 CARTES : T1=60, T2=60, T3=60)
+    // 2. BASE DE DONNÉES E1 (100% AUTHENTIQUE : T1, T2, T3 — ZÉRO PLACEHOLDER)
     // =========================================================================
-    function buildE1CardsDB() {
-      const seeds = {
-        T1: [
-          ["Georges Demenÿ", "1850–1917", "legendary", "Éducation Physique Scientifique", "Mouvement continu, arrondi et économique."],
-          ["Philippe Tissié", "1852–1935", "epic", "Gymnastique Suédoise", "Une méthode rationnelle au service de la santé."],
-          ["Pierre de Coubertin", "1863–1937", "mythic", "Olympisme Moderne", "Le sport comme pédagogie morale et universelle."],
-          ["Georges Hébert", "1875–1957", "legendary", "Méthode Naturelle", "Être fort pour être utile."],
-          ["Léo Lagrange", "1936", "rare", "Front Populaire & Loisirs", "Démocratiser l'accès au sport et au plein air."]
-        ],
-        T2: [
-          ["Jean Le Boulch", "1924–2001", "legendary", "Psychocinétique", "Éduquer le corps pour former la personne."],
-          ["Pierre Parlebas", "1967–1981", "mythic", "Praxéologie Motrice", "L'organisation signifiante du comportement moteur."],
-          ["Robert Mérand", "1960–1976", "epic", "Sport Éducatif", "Transformer le sport pour le rendre formateur."],
-          ["Jacqueline Marsenach", "1982–1991", "rare", "Didactique de l'EPS", "Construire des contenus d'enseignement précis."],
-          ["Alain Hébrard", "1986", "epic", "Didactique & Réflexivité", "Penser l'EPS entre culture et apprentissage."]
-        ],
-        T3: [
-          ["Annick Davisse", "1991–2006", "legendary", "Mixité & Égalité", "L'EPS doit garantir la réussite de toutes et tous."],
-          ["Jean-Paul Famose", "1990", "epic", "Difficulté de la Tâche", "Maintenir l'élève dans la zone de défi optimal."],
-          ["Didier Delignières", "1998", "mythic", "Éducation à l'Effort", "Apprendre à percevoir et réguler son effort."],
-          ["Programmes EPS 2019", "2019", "rare", "5 Champs d'Apprentissage", "Structurer la culture commune de la 6e à la Terminale."],
-          ["Savoir-Nager Sécuritaire", "2022", "uncommon", "Enjeu Citoyen", "Prévenir les noyades par une aisance aquatique durable."]
-        ]
-      };
-      const rarities = ['common', 'common', 'uncommon', 'uncommon', 'rare', 'epic'];
-      const list = [];
-      ['T1', 'T2', 'T3'].forEach((ext) => {
-        const base = seeds[ext];
-        for (let i = 1; i <= 60; i++) {
-          const num = String(i).padStart(3, '0');
-          if (i <= base.length) {
-            const [name, years, rarity, courant, quote] = base[i - 1];
-            list.push({
-              id: `${ext.toLowerCase()}_${num}`,
-              ext, name, years, rarity, courant,
-              work: `Archive E1 • ${ext}`,
-              ped: 82 + (i % 15), inst: 78 + (i % 18), sci: 80 + (i % 16),
-              quote,
-              contribution: `Repère incontournable de l'extension ${ext} pour structurer une dissertation d'Écrit 1.`
-            });
-          } else {
-            list.push({
-              id: `${ext.toLowerCase()}_${num}`,
-              ext,
-              name: `Repère ${ext} #${i}`,
-              years: ext === 'T1' ? '1880–1945' : ext === 'T2' ? '1945–1981' : '1981–2026',
-              rarity: rarities[i % rarities.length],
-              courant: ext === 'T1' ? 'Transmettre & Adapter' : ext === 'T2' ? 'Geste & Effort' : 'Débats & Controverses',
-              work: `Fiche d'archive socio-historique (${ext})`,
-              ped: 72 + (i % 20), inst: 70 + (i % 22), sci: 74 + (i % 19),
-              quote: "Comprendre les évolutions institutionnelles et scientifiques de l'EPS pour mieux situer les enjeux actuels.",
-              contribution: `Concept structurant de l'Écrit 1 (${ext}), mobilisable en accroche ou en argumentaire.`
-            });
-          }
-        }
-      });
-      return list;
-    }
+    const CARDS_DB = [
+      // -------------------- T1 : TRANSMETTRE & ADAPTER --------------------
+      { id: 't1_001', ext: 'T1', name: "Francisco Amorós", years: "1770–1848", rarity: "legendary", courant: "Gymnastique Militaire & Patriotique", work: "Manuel d'éducation physique (1830)", ped: 82, inst: 92, sci: 75, quote: "Former des corps robustes, agiles et courageux au service de la patrie.", contribution: "Pionnier de la gymnastique utilitaire et aux agrès en France au XIXe siècle." },
+      { id: 't1_002', ext: 'T1', name: "École Normale de Joinville", years: "1852", rarity: "rare", courant: "Formation Militaire", work: "Joinville-le-Pont", ped: 78, inst: 94, sci: 74, quote: "Diffuser une méthode nationale unique de gymnastique dans l'armée puis l'école.", contribution: "Creuset des premières méthodes françaises de formation des enseignants d'EP." },
+      { id: 't1_003', ext: 'T1', name: "Méthode Suédoise (Ling)", years: "XIXe siècle", rarity: "epic", courant: "Gymnastique Hygiénique & Analytique", work: "Pehr Henrik Ling / Philippe Tissié", ped: 84, inst: 88, sci: 88, quote: "Corriger les attitudes par des mouvements analytiques, lents et rationnels.", contribution: "Référence médicale visant la posture, la respiration et la santé." },
+      { id: 't1_004', ext: 'T1', name: "Philippe Tissié", years: "1852–1935", rarity: "epic", courant: "Gymnastique Suédoise", work: "L'Éducation physique rationnelle", ped: 85, inst: 86, sci: 89, quote: "Éviter les excès de la compétition sportive au profit de la santé scolaire.", contribution: "Grand promoteur de la méthode suédoise et opposant au sport précoce." },
+      { id: 't1_005', ext: 'T1', name: "Georges Hébert", years: "1875–1957", rarity: "mythic", courant: "Méthode Naturelle", work: "L'Éducation physique virile et morale (1912)", ped: 92, inst: 90, sci: 84, quote: "Être fort pour être utile.", contribution: "Dix familles d'exercices naturels en plein air (courir, sauter, grimper, nager...)." },
+      { id: 't1_006', ext: 'T1', name: "Pierre de Coubertin", years: "1863–1937", rarity: "mythic", courant: "Olympisme Moderne", work: "Rénovation des JO (1896)", ped: 88, inst: 96, sci: 78, quote: "L'important dans la vie ce n'est point le triomphe, mais le combat.", contribution: "Promoteur de la pédagogie sportive et du fair-play dans les lycées." },
+      { id: 't1_007', ext: 'T1', name: "Léo Lagrange", years: "1936", rarity: "rare", courant: "Front Populaire & Loisirs", work: "Brevet sportif populaire (1937)", ped: 86, inst: 92, sci: 72, quote: "Donner à la jeunesse ouvrière le droit aux loisirs, au sport et au plein air.", contribution: "Démocratisation culturelle et sociale de l'accès aux pratiques physiques." },
+      { id: 't1_008', ext: 'T1', name: "Instructions Officielles 1945", years: "1945", rarity: "rare", courant: "Éclectisme & Reconstruction", work: "Texte officiel post-Libération", ped: 84, inst: 95, sci: 76, quote: "Une EP à visée hygiénique, morale et patriotique articulant plusieurs méthodes.", contribution: "Premier grand texte de la Reconstruction qui structure la leçon en 3 groupes." },
+      { id: 't1_009', ext: 'T1', name: "Instructions Officielles 1959", years: "1959", rarity: "epic", courant: "Éclectisme & Pré-sportivisation", work: "Réforme Berthoin", ped: 85, inst: 93, sci: 79, quote: "Introduire l'initiation sportive tout en conservant le contrôle hygiénique.", contribution: "Marque la transition progressive vers le sport scolaire." },
+      { id: 't1_010', ext: 'T1', name: "Instructions Officielles 1962", years: "1962", rarity: "legendary", courant: "Sportivisation de l'EPS", work: "Circulaire Herzog", ped: 89, inst: 96, sci: 80, quote: "Le sport devient le support privilégié et officiel de l'éducation physique.", contribution: "Consacre l'hégémonie du modèle sportif et de la compétition dans les leçons." },
+      { id: 't1_011', ext: 'T1', name: "Instructions Officielles 1967", years: "1967", rarity: "mythic", courant: "Programmation Sportive & Maîtrise", work: "3 intentions (Milieu, Corps, Autres)", ped: 93, inst: 96, sci: 86, quote: "Classer les APS en trois grandes intentions éducatives pour former l'élève.", contribution: "Texte fondateur de la programmation moderne en EPS (sport éducatif)." },
+      { id: 't1_012', ext: 'T1', name: "Collège Unique (Loi Haby)", years: "1975", rarity: "epic", courant: "Démocratisation Scolaire", work: "Réforme René Haby", ped: 88, inst: 95, sci: 78, quote: "Accueillir tous les élèves d'une même classe d'âge dans un tronc commun.", contribution: "Génère une forte hétérogénéité motrice qui oblige l'EPS à se différencier." },
+      { id: 't1_013', ext: 'T1', name: "Rattachement à l'EN (1981)", years: "1981", rarity: "mythic", courant: "Scolarisation de l'EPS", work: "Décret du 28 mai 1981", ped: 92, inst: 99, sci: 86, quote: "L'EPS devient une discipline scolaire à part entière au sein de l'Éducation nationale.", contribution: "Fin de la tutelle Jeunesse et Sports ; obligation de programmes et d'évaluations." },
+      { id: 't1_014', ext: 'T1', name: "CCF (1983)", years: "1983", rarity: "rare", courant: "Évaluation Certificative", work: "Contrôle en Cours de Formation", ped: 89, inst: 94, sci: 80, quote: "Évaluer les élèves au plus près de leurs apprentissages réels en classe.", contribution: "Alignement de l'EPS sur les exigences certificatives du baccalauréat." },
+      { id: 't1_015', ext: 'T1', name: "Lois Ferry & Bert (1880–1882)", years: "1880–1882", rarity: "uncommon", courant: "Gymnastique Obligatoire", work: "IIIe République", ped: 78, inst: 92, sci: 72, quote: "Rendre la gymnastique obligatoire dans les écoles primaires de garçons.", contribution: "Ancrage républicain de l'EP dans l'école laïque et obligatoire." },
+      { id: 't1_016', ext: 'T1', name: "Loi George (1880)", years: "1880", rarity: "common", courant: "Institutionnalisation", work: "IIIe République", ped: 74, inst: 90, sci: 68, quote: "Première loi rendant l'enseignement de la gymnastique obligatoire à l'école.", contribution: "Point de départ législatif de l'éducation physique scolaire en France." },
+      { id: 't1_017', ext: 'T1', name: "Sportivisation (Years 1960)", years: "1958–1967", rarity: "uncommon", courant: "Culturalisme Sportif", work: "Maurice Herzog / FSGT", ped: 86, inst: 90, sci: 80, quote: "Le sport quitte le club pour devenir une référence éducative nationale.", contribution: "Transformation profonde des contenus d'enseignement et des infrastructures." },
+      { id: 't1_018', ext: 'T1', name: "Socle Commun (2005–2015)", years: "2005 / 2015", rarity: "uncommon", courant: "Compétences Transversales", work: "S4C (5 domaines)", ped: 90, inst: 93, sci: 82, quote: "Garantir à chaque élève une culture commune de connaissances, compétences et valeurs.", contribution: "L'EPS contribue activement aux 5 domaines du socle commun." },
 
-    const CARDS_DB = buildE1CardsDB();
+      // -------------------- T2 : LE GESTE & L'EFFORT --------------------
+      { id: 't2_001', ext: 'T2', name: "Georges Demenÿ", years: "1850–1917", rarity: "legendary", courant: "Éducation Physique Scientifique", work: "Les Bases scientifiques de l'EP (1902)", ped: 86, inst: 86, sci: 94, quote: "Le mouvement doit être continu, arrondi et économique.", contribution: "Apporte l'analyse chronophotographique et biomécanique au geste éducatif." },
+      { id: 't2_002', ext: 'T2', name: "Étienne-Jules Marey", years: "1830–1904", rarity: "epic", courant: "Chronophotographie", work: "La Machine animale (1873)", ped: 78, inst: 80, sci: 97, quote: "Décomposer le mouvement pour comprendre scientifiquement la locomotion.", contribution: "Précurseur direct de la biomécanique moderne du sport." },
+      { id: 't2_003', ext: 'T2', name: "Jean Le Boulch", years: "1924–2001", rarity: "mythic", courant: "Psychocinétique", work: "L'Éducation par le mouvement (1966)", ped: 95, inst: 88, sci: 93, quote: "Éduquer le corps pour former la personne dans sa globalité.", contribution: "Propose une éducation psychomotrice centrée sur le schéma corporel." },
+      { id: 't2_004', ext: 'T2', name: "Pierre Parlebas", years: "1967–1981", rarity: "mythic", courant: "Praxéologie Motrice", work: "Contribution à un lexique commenté (1981)", ped: 95, inst: 90, sci: 98, quote: "L'éducation physique est la pédagogie des conduites motrices.", contribution: "Crée la classification CAI (Partenaire, Adversaire, Incertitude du milieu)." },
+      { id: 't2_005', ext: 'T2', name: "Georges Vigarello", years: "1978", rarity: "legendary", courant: "Histoire du Corps", work: "Le Corps redressé (1978)", ped: 86, inst: 86, sci: 96, quote: "Les pédagogies corporelles traduisent les représentations sociales d'une époque.", contribution: "Analyse fondamentale de l'évolution des techniques de redressement corporel." },
+      { id: 't2_006', ext: 'T2', name: "Robert Mérand", years: "1960–1976", rarity: "epic", courant: "Sport Éducatif (FSGT)", work: "Stages Maurice Baquet", ped: 92, inst: 85, sci: 88, quote: "Transformer les règles du sport pour le rendre formateur pour tous les enfants.", contribution: "Pense l'aménagement didactique du sport collectif à l'école." },
+      { id: 't2_007', ext: 'T2', name: "Jacqueline Marsenach", years: "1982–1991", rarity: "rare", courant: "Didactique de l'EPS", work: "L'évaluation formative en EPS", ped: 93, inst: 84, sci: 88, quote: "Définir des contenus d'enseignement précis observables chez l'élève.", contribution: "Fondatrice de la recherche didactique de terrain à l'INRP." },
+      { id: 't2_008', ext: 'T2', name: "Alain Hébrard", years: "1986", rarity: "epic", courant: "Didactique & Réflexivité", work: "L'Éducation physique et sportive, réflexions", ped: 91, inst: 88, sci: 90, quote: "Situer l'EPS entre transmission culturelle et transformation des conduites.", contribution: "Ouvrage de synthèse majeur qui accompagne l'entrée dans l'Éducation nationale." },
+      { id: 't2_009', ext: 'T2', name: "Marcel Mauss", years: "1934", rarity: "legendary", courant: "Anthropologie du Geste", work: "Les Techniques du corps (1934)", ped: 90, inst: 84, sci: 97, quote: "Les façons dont les hommes savent se servir de leur corps.", contribution: "Montre que marcher, courir ou nager sont des apprentissages culturels." },
+      { id: 't2_010', ext: 'T2', name: "OMS — Bien-être Bio-Psycho-Social", years: "1946", rarity: "rare", courant: "Santé Globale", work: "Préambule de l'OMS (1946)", ped: 92, inst: 90, sci: 91, quote: "Un état complet de bien-être physique, mental et social.", contribution: "Dépasse la conception strictement hygiénique et médicale de l'EPS." },
+      { id: 't2_011', ext: 'T2', name: "René Deleplace", years: "1979", rarity: "rare", courant: "Pédagogie des Sports Collectifs", work: "Rugby de mouvement", ped: 91, inst: 78, sci: 88, quote: "Placer l'élève face à des situations de jeu signifiantes pour développer la décision.", contribution: "Remplace l'apprentissage analytique isolé par l'intelligence tactique." },
+      { id: 't2_012', ext: 'T2', name: "Jean-François Gréhaigne", years: "1992", rarity: "uncommon", courant: "Modélisation Tactique", work: "L'organisation du jeu en football", ped: 90, inst: 78, sci: 88, quote: "Lire les rapports d'opposition pour agir collectivement.", contribution: "Fournit des outils d'observation simples (indicateurs d'efficacité en jeu)." },
+      { id: 't2_013', ext: 'T2', name: "Claude Pineau", years: "1990", rarity: "uncommon", courant: "Didactique Générale", work: "Introduction à une didactique de l'EPS", ped: 88, inst: 84, sci: 84, quote: "Structurer l'EPS autour de compétences propres et transversales.", contribution: "Concepteur clé des groupes techniques nationaux." },
+      { id: 't2_014', ext: 'T2', name: "Raymond Chappuis", years: "1960–1980", rarity: "common", courant: "Psychopédagogie Sportive", work: "Relations interpersonnelles en sport", ped: 83, inst: 75, sci: 80, quote: "La dynamique de groupe conditionne directement l'engagement sportif.", contribution: "Éclaire la dimension relationnelle des pratiques collectives." },
+      { id: 't2_015', ext: 'T2', name: "André Demailly", years: "1970", rarity: "common", courant: "Psychologie de l'Apprentissage", work: "Apprentissages moteurs", ped: 82, inst: 74, sci: 82, quote: "Comprendre les mécanismes perceptifs qui guident l'action motrice.", contribution: "Soutien scientifique à la pédagogie des habiletés motrices." },
+
+      // -------------------- T3 : DÉBATS & CONTROVERSES --------------------
+      { id: 't3_001', ext: 'T3', name: "Maurice Baquet vs Pierre Seurin", years: "1945–1965", rarity: "mythic", courant: "Querelle Éclectisme vs Sport", work: "Débat historique EPS", ped: 92, inst: 95, sci: 88, quote: "Le sport éducatif doit-il remplacer la gymnastique analytique construite ?", contribution: "Débat fondateur qui oppose la culture sportive (Baquet) à la rigueur hygiénique (Seurin)." },
+      { id: 't3_002', ext: 'T3', name: "Pierre Bourdieu", years: "1972–1979", rarity: "legendary", courant: "Sociologie Critique", work: "La Distinction (1979)", ped: 88, inst: 90, sci: 96, quote: "Les pratiques sportives reproduisent les inégalités sociales et culturelles.", contribution: "Explique les écarts de rapport au corps et d'accès aux APS selon l'origine sociale." },
+      { id: 't3_003', ext: 'T3', name: "Loi Mazeaud (1975)", years: "1975", rarity: "epic", courant: "Organisation du Sport", work: "Loi du 29 octobre 1975", ped: 82, inst: 96, sci: 76, quote: "Consacrer l'union nationale du sport scolaire et fédéral.", contribution: "Crée l'UNSS et encadre l'organisation du sport en France." },
+      { id: 't3_004', ext: 'T3', name: "Annick Davisse", years: "1991–2006", rarity: "legendary", courant: "Mixité & Égalité Filles-Garçons", work: "Sports, école, société (avec C. Louveau)", ped: 94, inst: 92, sci: 93, quote: "L'EPS doit interroger ses barèmes et ses APSA pour ne pas favoriser uniquement les garçons.", contribution: "Référence majeure sur la co-éducation et l'équité sexuée en EPS." },
+      { id: 't3_005', ext: 'T3', name: "Jean-Paul Famose", years: "1990", rarity: "epic", courant: "Difficulté de la Tâche", work: "Apprentissage moteur et difficulté de la tâche", ped: 94, inst: 82, sci: 95, quote: "Maintenir l'élève dans la zone de défi optimal.", contribution: "Permet d'éviter l'ennui comme l'échec massif par un dosage fin des contraintes." },
+      { id: 't3_006', ext: 'T3', name: "Didier Delignières", years: "1998", rarity: "mythic", courant: "Éducation à l'Effort", work: "Perception de l'effort et EPS", ped: 95, inst: 84, sci: 98, quote: "Apprendre à percevoir et réguler son effort est un savoir fondamental.", contribution: "Éclaire le lien entre échelles subjectives (RPE) et autonomie physique." },
+      { id: 't3_007', ext: 'T3', name: "Programmes EPS 2019", years: "2019", rarity: "rare", courant: "5 Champs d'Apprentissage", work: "BO spécial lycée & collège", ped: 92, inst: 96, sci: 84, quote: "Structurer une culture commune motrice, méthodologique et sociale.", contribution: "Organise l'EPS en 5 CA (Produire une perf, Adapter, S'exprimer, S'opposer, S'entretenir)." },
+      { id: 't3_008', ext: 'T3', name: "Savoir-Nager Sécuritaire", years: "2022", rarity: "uncommon", courant: "Enjeu Citoyen & Santé", work: "ASNS (Attestation)", ped: 88, inst: 92, sci: 82, quote: "Prévenir les noyades par une aisance aquatique autonome et durable.", contribution: "Priorité interministérielle dans le parcours scolaire de l'élève." },
+      { id: 't3_009', ext: 'T3', name: "Geneviève Cogérino", years: "1999–2005", rarity: "rare", courant: "Mixité & Pratiques d'Entretien", work: "La mixité en EPS", ped: 91, inst: 86, sci: 88, quote: "Construire des contenus équitables adaptés aux représentations de chacun.", contribution: "Met en lumière les biais de notation et les attentes implicites en classe." },
+      { id: 't3_010', ext: 'T3', name: "Gilles Combaz", years: "1992", rarity: "uncommon", courant: "Sociologie de l'EPS", work: "Sociologie de l'éducation physique", ped: 86, inst: 88, sci: 88, quote: "Les choix de programmation reflètent les valeurs dominantes de l'école.", contribution: "Analyse des inégalités de réussite selon le genre et l'origine sociale." },
+      { id: 't3_011', ext: 'T3', name: "Michel Bouet", years: "1968", rarity: "common", courant: "Signification du Sport", work: "Signification du sport (1968)", ped: 80, inst: 78, sci: 84, quote: "Le sport met en jeu des mobiles profonds : défi, dépassement, confrontation.", contribution: "Analyse phénoménologique de l'engagement sportif moderne." },
+      { id: 't3_012', ext: 'T3', name: "Jean-Marie Brohm", years: "1976", rarity: "rare", courant: "Critique Radicale du Sport", work: "Sociologie politique du sport", ped: 78, inst: 82, sci: 90, quote: "Dénoncer l'idéologie de la performance et de la compétition aliénante.", contribution: "Contrepoids critique indispensable face à la sportivisation scolaire." },
+      { id: 't3_013', ext: 'T3', name: "Jacques Gleyse", years: "1995", rarity: "uncommon", courant: "Archéologie du Corps", work: "Archéologie de l'EP au XXe siècle", ped: 84, inst: 82, sci: 89, quote: "L'histoire de l'EP est traversée par des imaginaires hygiéniques et mécaniques.", contribution: "Perspective critique sur la rationalisation du corps scolaire." },
+      { id: 't3_014', ext: 'T3', name: "Loïc Wacquant", years: "2000", rarity: "common", courant: "Sociologie Ethnographique", work: "Corps et âme (2000)", ped: 80, inst: 76, sci: 88, quote: "L'apprentissage corporel s'inscrit dans un habitus collectif incorporé.", contribution: "Illustration contemporaine du concept d'habitus corporel." },
+      { id: 't3_015', ext: 'T3', name: "Jacques Ardoino", years: "1977", rarity: "common", courant: "Éducation & Complexité", work: "Éducation et politique", ped: 84, inst: 80, sci: 82, quote: "L'acte éducatif est toujours traversé par une dimension institutionnelle et éthique.", contribution: "Éclaire la posture réflexive de l'enseignant d'EPS." }
+    ];
 
     // =========================================================================
-    // 3. BASE DE DONNÉES E2 (144 CARTES : P1=48, P2=42, P3=54)
+    // 3. BASE DE DONNÉES E2 (DIDACTIQUE, ADOLESCENCE & 9 APSA)
     // =========================================================================
     const E2_CARDS_DB = [
-      // PACK 1 (E2_P1) : ACTION, CORPS, APPRENTISSAGE & EFFORT (48)
+      // PACK 1 (E2_P1) : ACTION, CORPS, APPRENTISSAGE & EFFORT
       { id: 'e2_p1_001', ext: 'E2_P1', name: "Activité (vs Tâche)", years: "Ergonomie / Cours d'action", rarity: "rare", courant: "Action Située", work: "Leplat & Hoc / Durand", ped: 92, inst: 78, sci: 94, quote: "La tâche est ce qui est prescrit ; l'activité est ce que l'élève fait réellement pour y répondre.", contribution: "Distinguer tâche prescrite et activité réelle permet d'ajuster finement la leçon d'EPS." },
       { id: 'e2_p1_002', ext: 'E2_P1', name: "Performance & Maîtrise", years: "Évaluation EPS", rarity: "common", courant: "Résultat & Processus", work: "Programmes EPS", ped: 84, inst: 80, sci: 76, quote: "Mesurer la performance chiffrée ne suffit pas sans analyser la maîtrise motrice qui la produit.", contribution: "En E2, articuler résultat quantitatif et efficacité qualitative du geste." },
       { id: 'e2_p1_003', ext: 'E2_P1', name: "Redéfinition de la Tâche", years: "Didactique & Terrain", rarity: "uncommon", courant: "Écart Prescrit / Réel", work: "Marsenach / Durand", ped: 89, inst: 75, sci: 86, quote: "L'élève interprète toujours la consigne à travers ses ressources et ses buts propres.", contribution: "Explique pourquoi une situation d'apprentissage ne produit pas toujours l'effet attendu." },
-      { id: 'e2_p1_004', ext: 'E2_P1', name: "Performance Relative", years: "Équité Évaluative", rarity: "common", courant: "Progrès & Barème", work: "Cogérino / Programmes", ped: 85, inst: 78, sci: 74, quote: "Rapporter la performance brute aux ressources initiales de l'élève pour valoriser le progrès.", contribution: "Levier majeur d'équité face à l'hétérogénéité morphologique et motrice." },
-      { id: 'e2_p1_005', ext: 'E2_P1', name: "Conduite Motrice (Parlebas)", years: "Pierre Parlebas (1981)", rarity: "legendary", courant: "Praxéologie Motrice", work: "Lexique d'action motrice", ped: 95, inst: 90, sci: 98, quote: "L'organisation signifiante du comportement moteur.", contribution: "Dépasse le simple mouvement mécanique pour intégrer l'affectif, le cognitif et le relationnel." },
-      { id: 'e2_p1_006', ext: 'E2_P1', name: "Stratégie vs Tactique", years: "Sports Co & Duel", rarity: "uncommon", courant: "Décision Motrice", work: "Gréhaigne / Deleplace", ped: 88, inst: 74, sci: 85, quote: "La stratégie est un plan préparé à l'avance ; la tactique est une adaptation immédiate à l'adversaire.", contribution: "Structurant pour analyser les productions en CA4." },
-      { id: 'e2_p1_007', ext: 'E2_P1', name: "Expérience Corporelle", years: "Cours d'action", rarity: "uncommon", courant: "Phénoménologie & Vécu", work: "Adé, Terré & Gal-Petitfaux", ped: 88, inst: 74, sci: 88, quote: "L'élève agit en fonction de ce qui fait sens pour lui dans la situation.", contribution: "Prendre en compte le vécu subjectif des élèves pour transformer durablement leurs conduites." },
-      { id: 'e2_p1_008', ext: 'E2_P1', name: "Motifs d'Agir", years: "Motivation & Sens", rarity: "rare", courant: "Engagement Élève", work: "Didactique & Psychologie", ped: 90, inst: 76, sci: 88, quote: "Comprendre pourquoi l'élève s'engage : réussir, se confronter, s'éprouver ou être avec les autres.", contribution: "Lever les freins à l'engagement en reliant les consignes aux motifs d'agir dominants." },
-      { id: 'e2_p1_009', ext: 'E2_P1', name: "Cours d'Action (Theureau)", years: "Jacques Theureau (1992)", rarity: "epic", courant: "Anthropologie Cognitive", work: "Le Cours d'action", ped: 91, inst: 78, sci: 95, quote: "L'activité humaine est dynamique, située et accompagnée d'une conscience pré-réflexive.", contribution: "Cadre scientifique de référence pour étudier le vécu en EPS." },
-      { id: 'e2_p1_010', ext: 'E2_P1', name: "Sens des Apprentissages", years: "Rochex / Perrenoud", rarity: "rare", courant: "Engagement Cognitif", work: "Le sens de l'expérience scolaire", ped: 91, inst: 80, sci: 88, quote: "Un élève s'engage lorsqu'il comprend le lien entre la tâche immédiate et un but valorisé.", contribution: "Indispensable pour éviter le simple 'faire' sans apprendre." },
-      { id: 'e2_p1_011', ext: 'E2_P1', name: "Conflit de Motifs", years: "Adolescence & EPS", rarity: "common", courant: "Dynamique Affective", work: "Durand / Ria", ped: 82, inst: 72, sci: 80, quote: "Hésiter entre s'engager pour réussir et se protéger du regard moqueur des pairs.", contribution: "Explique les conduites d'évitement chez les adolescents." },
-      { id: 'e2_p1_012', ext: 'E2_P1', name: "Sensations Corporelles", years: "Proprioception & Ressentis", rarity: "common", courant: "Conscience Corporelle", work: "Intéroception & Repères", ped: 85, inst: 72, sci: 84, quote: "Croiser les sensations internes avec des repères externes objectifs.", contribution: "Fondamental en CA5 (Step, Musculation) et Sauvetage." },
-      { id: 'e2_p1_013', ext: 'E2_P1', name: "Émotions (Luc Ria)", years: "Luc Ria (2001–2006)", rarity: "epic", courant: "Cours d'Action & Affects", work: "Émotions et activité en EPS", ped: 94, inst: 78, sci: 94, quote: "Les émotions ne perturbent pas l'apprentissage : elles orientent directement l'action.", contribution: "Gérer la peur, la fierté ou la gêne face au regard d'autrui." },
-      { id: 'e2_p1_014', ext: 'E2_P1', name: "Luc Ria (Indécision & Classe)", years: "2003", rarity: "mythic", courant: "Analyse de l'Activité", work: "Les émotions de l'enseignant et de l'élève", ped: 97, inst: 82, sci: 96, quote: "Comprendre les dilemmes émotionnels et cognitifs vécus en situation réelle de classe.", contribution: "Indispensable pour analyser l'intervention enseignante en Écrit 2." },
-      { id: 'e2_p1_015', ext: 'E2_P1', name: "Proprioception & Kinesthésie", years: "Contrôle Sensori-Moteur", rarity: "uncommon", courant: "Boucle Sensori-Motrice", work: "Neurosciences du mouvement", ped: 84, inst: 70, sci: 90, quote: "Les capteurs musculaires informent en continu sur la position et le mouvement du corps.", contribution: "Clé pour les alignements en Acrosport, Cirque et Musculation." },
-      { id: 'e2_p1_016', ext: 'E2_P1', name: "Stress & Anxiété", years: "Psychologie du Sport", rarity: "common", courant: "Régulation Émotionnelle", work: "Respiration & Imagerie", ped: 83, inst: 72, sci: 82, quote: "Moduler son niveau d'activation avant un passage devant le groupe.", contribution: "Mobilisable lors des prestations CA3 et évaluations." },
-      { id: 'e2_p1_017', ext: 'E2_P1', name: "Plaisir & Émotions Positives", years: "Gagnaire & Lavie (2005)", rarity: "rare", courant: "Pédagogie du Plaisir", work: "Le plaisir des élèves en EPS", ped: 92, inst: 78, sci: 86, quote: "Un élève qui éprouve du plaisir à agir persévère davantage face aux obstacles.", contribution: "Installe un rapport positif durable à l'activité physique." },
-      { id: 'e2_p1_018', ext: 'E2_P1', name: "Apprentissage Moteur", years: "Transformations durables", rarity: "rare", courant: "Acquisition Motrice", work: "Schmidt / Famose", ped: 92, inst: 78, sci: 95, quote: "Une transformation durable des conduites motrices, distinguée de la performance ponctuelle.", contribution: "Exige répétition variée, feedback et mise en projet." },
-      { id: 'e2_p1_019', ext: 'E2_P1', name: "Conditions de l'Apprentissage", years: "Pédagogie Active", rarity: "uncommon", courant: "Quantité, Qualité, Feedback", work: "Didactique de l'EPS", ped: 91, inst: 78, sci: 86, quote: "Temps d'engagement moteur élevé, difficulté optimale et connaissance des résultats.", contribution: "Grille d'analyse incontournable pour toute séquence E2." },
-      { id: 'e2_p1_020', ext: 'E2_P1', name: "Jean-Paul Famose (Tâche)", years: "1990", rarity: "epic", courant: "Difficulté Optimale", work: "Difficulté de la tâche", ped: 95, inst: 80, sci: 96, quote: "Ajuster la difficulté objective pour rester dans la zone de défi optimal.", contribution: "Justifie scientifiquement chaque variable didactique." },
-      { id: 'e2_p1_021', ext: 'E2_P1', name: "Théorie du Schéma (Schmidt)", years: "Richard Schmidt (1975)", rarity: "legendary", courant: "Approche Cognitive", work: "Motor Learning and Performance", ped: 92, inst: 78, sci: 97, quote: "La pratique variable renforce le programme moteur généralisé et le transfert.", contribution: "Justifie de varier distances, vitesses et conditions." },
-      { id: 'e2_p1_022', ext: 'E2_P1', name: "Stades de Fitts & Posner", years: "1967", rarity: "rare", courant: "Étapes d'Acquisition", work: "Cognitif, Associatif, Autonome", ped: 90, inst: 76, sci: 92, quote: "Passer du contrôle attentionnel coûteux à l'automatisation fluide.", contribution: "Adapte les consignes au niveau réel des élèves." },
-      { id: 'e2_p1_023', ext: 'E2_P1', name: "Connaissance du Résultat (KR)", years: "Feedback Extrinsèque", rarity: "common", courant: "Régulation Externe", work: "Famose / Schmidt", ped: 86, inst: 74, sci: 84, quote: "Informer l'élève sur l'effet produit (temps, cible atteinte).", contribution: "Indispensable en Relais vitesse et Tennis de table." },
-      { id: 'e2_p1_024', ext: 'E2_P1', name: "Connaissance de la Performance (KP)", years: "Feedback Qualitatif", rarity: "common", courant: "Correction Technique", work: "Didactique de la motricité", ped: 86, inst: 74, sci: 84, quote: "Informer l'élève sur la façon dont il a exécuté le geste.", contribution: "À doser pour éviter la surcharge cognitive du débutant." },
-      { id: 'e2_p1_025', ext: 'E2_P1', name: "Temps d'Engagement Moteur", years: "Piéron (1992)", rarity: "uncommon", courant: "Efficacité de la Leçon", work: "Pédagogie des APS", ped: 90, inst: 76, sci: 84, quote: "Maximiser le temps réel passé en activité motrice pertinente.", contribution: "Critère prioritaire d'organisation matérielle." },
-      { id: 'e2_p1_026', ext: 'E2_P1', name: "Pratique Massée vs Distribuée", years: "Planification Motrice", rarity: "common", courant: "Gestion de la Fatigue", work: "Sciences de l'apprentissage", ped: 82, inst: 72, sci: 82, quote: "Intercaler des récupérations améliore la rétention et la qualité.", contribution: "Crucial sur des efforts intenses comme le Relais vitesse." },
-      { id: 'e2_p1_027', ext: 'E2_P1', name: "Pratique Bloquée vs Aléatoire", years: "Shea & Morgan (1979)", rarity: "uncommon", courant: "Transfert & Rétention", work: "Interférence contextuelle", ped: 86, inst: 72, sci: 90, quote: "Varier les tâches optimise le transfert durable.", contribution: "Justifie les situations complexes en fin de séquence." },
-      { id: 'e2_p1_028', ext: 'E2_P1', name: "Degrés de Liberté (Bernstein)", years: "Nikolaï Bernstein (1967)", rarity: "epic", courant: "Approche Dynamique", work: "Co-ordination of Movements", ped: 89, inst: 74, sci: 96, quote: "Le débutant fige ses articulations ; l'expert les libère.", contribution: "Grille puissante pour décrire la transformation motrice." },
-      { id: 'e2_p1_029', ext: 'E2_P1', name: "Répétition sans Répétition", years: "Bernstein / Dynamique", rarity: "rare", courant: "Adaptabilité Motrice", work: "Coordination motrice", ped: 90, inst: 74, sci: 92, quote: "Répéter le processus de résolution plutôt que le même geste figé.", contribution: "Justifie les tâches ouvertes et variées." },
-      { id: 'e2_p1_030', ext: 'E2_P1', name: "Transfert d'Apprentissage", years: "Proximité Structurelle", rarity: "uncommon", courant: "Réinvestissement", work: "Didactique comparée", ped: 87, inst: 76, sci: 86, quote: "Influence d'un apprentissage antérieur sur une nouvelle tâche.", contribution: "Transfert de principes communs en sports collectifs." },
-      { id: 'e2_p1_031', ext: 'E2_P1', name: "Démonstration & Observation", years: "Bandura / Modélisation", rarity: "common", courant: "Apprentissage Vicariant", work: "Modèle expert ou pair", ped: 85, inst: 74, sci: 83, quote: "Observer un modèle proche de son niveau favorise la compréhension.", contribution: "À coupler avec une consigne d'observation ciblée." },
-      { id: 'e2_p1_032', ext: 'E2_P1', name: "Verbalisation & Métacognition", years: "Agir & Comprendre", rarity: "uncommon", courant: "Conscience de l'Action", work: "Piaget / Programmes", ped: 88, inst: 78, sci: 85, quote: "Mettre des mots sur ses sensations stabilise les repères d'efficacité.", contribution: "Valorisé en bilans et rôles d'observateur." },
-      { id: 'e2_p1_033', ext: 'E2_P1', name: "Zone Proximale (Vygotski)", years: "Lev Vygotski (1934)", rarity: "legendary", courant: "Socioconstructivisme", work: "Pensée et langage", ped: 96, inst: 86, sci: 96, quote: "Ce que l'élève fait aujourd'hui avec aide, il le fera seul demain.", contribution: "Fonde l'étayage et le tutorat entre pairs." },
-      { id: 'e2_p1_034', ext: 'E2_P1', name: "Techniques du Corps (Mauss)", years: "Marcel Mauss (1934)", rarity: "legendary", courant: "Anthropologie du Geste", work: "Les Techniques du corps", ped: 92, inst: 86, sci: 98, quote: "Les façons dont les hommes savent se servir de leur corps.", contribution: "Le geste est culturellement transmis et appris." },
-      { id: 'e2_p1_035', ext: 'E2_P1', name: "Efficience Gestuelle", years: "Biomécanique & Économie", rarity: "uncommon", courant: "Coût Énergétique", work: "Demenÿ / Biomécanique", ped: 87, inst: 74, sci: 88, quote: "Meilleur rendement mécanique pour une dépense énergétique minimale.", contribution: "Central en Sauvetage, Relais vitesse et Step." },
-      { id: 'e2_p1_036', ext: 'E2_P1', name: "Alignements & Gainage", years: "Intégrité Posturale", rarity: "common", courant: "Biomécanique Sécuritaire", work: "Musculation & Acrosport", ped: 85, inst: 74, sci: 84, quote: "Transmettre les forces sans cisaillement lombaire.", contribution: "Prérequis technique transversal pour la sécurité." },
-      { id: 'e2_p1_037', ext: 'E2_P1', name: "Dissociation Segmentaire", years: "Coordination", rarity: "common", courant: "Maîtrise du Corps", work: "Step, Cirque, Handball", ped: 83, inst: 70, sci: 80, quote: "Réaliser simultanément deux actions motrices indépendantes.", contribution: "Indicateur clé en Step et Arts du cirque." },
-      { id: 'e2_p1_038', ext: 'E2_P1', name: "Habitus Corporel (Bourdieu)", years: "Pierre Bourdieu (1972)", rarity: "epic", courant: "Sociologie du Corps", work: "Esquisse d'une théorie", ped: 88, inst: 82, sci: 94, quote: "Nos postures sont façonnées par notre trajectoire sociale.", contribution: "Explique les écarts initiaux d'aisance corporelle." },
-      { id: 'e2_p1_039', ext: 'E2_P1', name: "Effort & Dépassement", years: "Physiologie & Volonté", rarity: "common", courant: "Engagement Énergétique", work: "Sciences de l'effort", ped: 82, inst: 74, sci: 80, quote: "L'effort combine charge physiologique et volonté.", contribution: "Savoir doser pour éviter décrochage et surmenage." },
-      { id: 'e2_p1_040', ext: 'E2_P1', name: "Types d'Effort & Charges", years: "Aérobie / Anaérobie", rarity: "uncommon", courant: "Planification de la Charge", work: "Intensité, Durée, Récup", ped: 86, inst: 76, sci: 90, quote: "Moduler intensité, volume et récupération selon la filière.", contribution: "Essentiel en Relais, Step, Sauvetage et Musculation." },
-      { id: 'e2_p1_041', ext: 'E2_P1', name: "Filière Anaérobie Alactique", years: "Effort Explosif (< 10s)", rarity: "common", courant: "Physiologie Énergétique", work: "Relais vitesse & Sauts", ped: 80, inst: 70, sci: 86, quote: "Puissance maximale sur effort bref avec récupération complète.", contribution: "Justifie les temps de repos en Relais vitesse." },
-      { id: 'e2_p1_042', ext: 'E2_P1', name: "Filière Aérobie & VMA", years: "Effort Durable", rarity: "uncommon", courant: "Endurance", work: "Course, Step, Sauvetage", ped: 85, inst: 76, sci: 88, quote: "Soutenir un effort prolongé calibré par VMA ou BPM.", contribution: "Permet d'individualiser la charge de travail." },
-      { id: 'e2_p1_043', ext: 'E2_P1', name: "Charge Interne vs Externe", years: "Physiologie de l'Effort", rarity: "rare", courant: "Individualisation", work: "FC, RPE vs vitesse, kg", ped: 88, inst: 76, sci: 91, quote: "La même charge externe induit une charge interne différente selon l'élève.", contribution: "Argument clé en CA5 pour différencier." },
-      { id: 'e2_p1_044', ext: 'E2_P1', name: "Récupération Active vs Passive", years: "Gestion de l'Effort", rarity: "common", courant: "Hygiène de l'Effort", work: "Physiologie scolaire", ped: 82, inst: 72, sci: 84, quote: "Alterner judicieusement marche ou repos complet.", contribution: "Savoir physiologique transférable à l'âge adulte." },
-      { id: 'e2_p1_045', ext: 'E2_P1', name: "Delignières (Perception Effort)", years: "Didier Delignières (1998)", rarity: "mythic", courant: "Éducation à l'Effort", work: "Perception de l'effort et EPS", ped: 96, inst: 84, sci: 99, quote: "L'effort perçu est une construction cognitive à apprendre à réguler.", contribution: "Relie échelles de ressenti et autonomie." },
-      { id: 'e2_p1_046', ext: 'E2_P1', name: "Échelle de Borg / RPE", years: "Auto-évaluation Effort", rarity: "uncommon", courant: "Lucidité Corporelle", work: "Perception subjective", ped: 88, inst: 78, sci: 86, quote: "Quantifier son effort perçu pour réguler son allure.", contribution: "Outil concret incontournable en Step et Musculation." },
-      { id: 'e2_p1_047', ext: 'E2_P1', name: "Goût de l'Effort", years: "Plaisir & Persévérance", rarity: "uncommon", courant: "Adhésion Durable", work: "Gagnaire & Lavie", ped: 89, inst: 74, sci: 85, quote: "Faire éprouver le plaisir de progresser pour rendre l'effort désirable.", contribution: "Levier contre la sédentarité à l'adolescence." },
-      { id: 'e2_p1_048', ext: 'E2_P1', name: "Deci & Ryan (SDT)", years: "1985–2000", rarity: "legendary", courant: "Autodétermination", work: "SDT", ped: 95, inst: 82, sci: 97, quote: "Autonomie, compétence et affiliation sociale sont les 3 besoins fondamentaux.", contribution: "Cadre de référence absolu pour la motivation en E2." },
+      { id: 'e2_p1_004', ext: 'E2_P1', name: "Conduite Motrice (Parlebas)", years: "Pierre Parlebas (1981)", rarity: "legendary", courant: "Praxéologie Motrice", work: "Lexique d'action motrice", ped: 95, inst: 90, sci: 98, quote: "L'organisation signifiante du comportement moteur.", contribution: "Dépasse le simple mouvement mécanique pour intégrer l'affectif, le cognitif et le relationnel." },
+      { id: 'e2_p1_005', ext: 'E2_P1', name: "Expérience Corporelle", years: "Cours d'action", rarity: "uncommon", courant: "Phénoménologie & Vécu", work: "Adé, Terré & Gal-Petitfaux", ped: 88, inst: 74, sci: 88, quote: "L'élève agit en fonction de ce qui fait sens pour lui dans la situation.", contribution: "Prendre en compte le vécu subjectif des élèves pour transformer durablement leurs conduites." },
+      { id: 'e2_p1_006', ext: 'E2_P1', name: "Motifs d'Agir", years: "Motivation & Sens", rarity: "rare", courant: "Engagement Élève", work: "Didactique & Psychologie", ped: 90, inst: 76, sci: 88, quote: "Comprendre pourquoi l'élève s'engage : réussir, se confronter, s'éprouver ou être avec les autres.", contribution: "Lever les freins à l'engagement en reliant les consignes aux motifs d'agir dominants." },
+      { id: 'e2_p1_007', ext: 'E2_P1', name: "Cours d'Action (Theureau)", years: "Jacques Theureau (1992)", rarity: "epic", courant: "Anthropologie Cognitive", work: "Le Cours d'action", ped: 91, inst: 78, sci: 95, quote: "L'activité humaine est dynamique, située et accompagnée d'une conscience pré-réflexive.", contribution: "Cadre scientifique de référence pour étudier le vécu en EPS." },
+      { id: 'e2_p1_008', ext: 'E2_P1', name: "Sensations Corporelles", years: "Proprioception & Ressentis", rarity: "common", courant: "Conscience Corporelle", work: "Intéroception & Repères", ped: 85, inst: 72, sci: 84, quote: "Croiser les sensations internes avec des repères externes objectifs.", contribution: "Fondamental en CA5 (Step, Musculation) et Sauvetage." },
+      { id: 'e2_p1_009', ext: 'E2_P1', name: "Émotions (Luc Ria)", years: "Luc Ria (2001–2006)", rarity: "mythic", courant: "Cours d'Action & Affects", work: "Émotions et activité en EPS", ped: 96, inst: 82, sci: 96, quote: "Les émotions ne perturbent pas l'apprentissage : elles orientent directement l'action.", contribution: "Gérer la peur, la fierté ou la gêne face au regard d'autrui." },
+      { id: 'e2_p1_010', ext: 'E2_P1', name: "Apprentissage Moteur", years: "Transformations durables", rarity: "rare", courant: "Acquisition Motrice", work: "Schmidt / Famose", ped: 92, inst: 78, sci: 95, quote: "Une transformation durable des conduites motrices, distinguée de la performance ponctuelle.", contribution: "Exige répétition variée, feedback et mise en projet." },
+      { id: 'e2_p1_011', ext: 'E2_P1', name: "Théorie du Schéma (Schmidt)", years: "Richard Schmidt (1975)", rarity: "legendary", courant: "Approche Cognitive", work: "Motor Learning and Performance", ped: 92, inst: 78, sci: 97, quote: "La pratique variable renforce le programme moteur généralisé et le transfert.", contribution: "Justifie de varier distances, vitesses et conditions." },
+      { id: 'e2_p1_012', ext: 'E2_P1', name: "Stades de Fitts & Posner", years: "1967", rarity: "rare", courant: "Étapes d'Acquisition", work: "Cognitif, Associatif, Autonome", ped: 90, inst: 76, sci: 92, quote: "Passer du contrôle attentionnel coûteux à l'automatisation fluide.", contribution: "Adapte les consignes au niveau réel des élèves." },
+      { id: 'e2_p1_013', ext: 'E2_P1', name: "Feedbacks KR & KP", years: "Connaissance du Résultat", rarity: "common", courant: "Régulation Externe", work: "Famose / Schmidt", ped: 86, inst: 74, sci: 84, quote: "Informer sur l'effet produit (KR) ou la manière d'exécuter (KP).", contribution: "À doser pour éviter la surcharge cognitive du débutant." },
+      { id: 'e2_p1_014', ext: 'E2_P1', name: "Temps d'Engagement Moteur", years: "Maurice Piéron (1992)", rarity: "uncommon", courant: "Efficacité de la Leçon", work: "Pédagogie des APS", ped: 90, inst: 76, sci: 84, quote: "Maximiser le temps réel passé en activité motrice pertinente.", contribution: "Critère prioritaire d'organisation matérielle." },
+      { id: 'e2_p1_015', ext: 'E2_P1', name: "Charge Interne vs Externe", years: "Physiologie de l'Effort", rarity: "rare", courant: "Individualisation", work: "FC, RPE vs vitesse, kg", ped: 88, inst: 76, sci: 91, quote: "La même charge externe induit une charge interne différente selon l'élève.", contribution: "Argument clé en CA5 pour différencier l'effort." },
+      { id: 'e2_p1_016', ext: 'E2_P1', name: "Échelle de Borg / RPE", years: "Auto-évaluation Effort", rarity: "uncommon", courant: "Lucidité Corporelle", work: "Perception subjective", ped: 88, inst: 78, sci: 86, quote: "Quantifier son effort perçu pour réguler son allure.", contribution: "Outil concret incontournable en Step et Musculation." },
+      { id: 'e2_p1_017', ext: 'E2_P1', name: "Deci & Ryan (SDT)", years: "1985–2000", rarity: "legendary", courant: "Autodétermination", work: "Self-Determination Theory", ped: 95, inst: 82, sci: 97, quote: "Autonomie, compétence et affiliation sociale sont les 3 besoins fondamentaux.", contribution: "Cadre de référence absolu pour la motivation en E2." },
+      { id: 'e2_p1_018', ext: 'E2_P1', name: "Zone Proximale (Vygotski)", years: "Lev Vygotski (1934)", rarity: "epic", courant: "Socioconstructivisme", work: "Pensée et langage", ped: 96, inst: 86, sci: 96, quote: "Ce que l'élève fait aujourd'hui avec aide, il le fera seul demain.", contribution: "Fonde l'étayage et le tutorat entre pairs." },
 
-      // PACK 2 (E2_P2) : BIEN-ÊTRE & DÉVELOPPEMENT DES ADOLESCENTS (42)
+      // PACK 2 (E2_P2) : BIEN-ÊTRE & DÉVELOPPEMENT DES ADOLESCENTS
       { id: 'e2_p2_001', ext: 'E2_P2', name: "Bien-être Bio-Psycho-Social", years: "OMS (1946)", rarity: "legendary", courant: "Santé Globale", work: "Définition OMS de la santé", ped: 94, inst: 90, sci: 92, quote: "Un état complet de bien-être physique, mental et social, et pas seulement l'absence de maladie.", contribution: "Fonde la finalité santé moderne de l'EPS." },
-      { id: 'e2_p2_002', ext: 'E2_P2', name: "Bien-être Physique", years: "Condition & Vitalité", rarity: "common", courant: "Santé Corporelle", work: "PNNS / OMS", ped: 83, inst: 78, sci: 80, quote: "Maintenir capacités cardio-respiratoires, force et mobilité.", contribution: "Dimension physiologique essentielle face à la sédentarité." },
-      { id: 'e2_p2_003', ext: 'E2_P2', name: "Bien-être Psychologique", years: "Équilibre & Stress", rarity: "common", courant: "Santé Mentale", work: "Régulation émotionnelle", ped: 85, inst: 76, sci: 82, quote: "Éprouver confiance en soi et émotions positives.", contribution: "L'EPS offre un espace privilégié de régulation." },
-      { id: 'e2_p2_004', ext: 'E2_P2', name: "Bien-être Social", years: "Inclusion & Groupe", rarity: "uncommon", courant: "Climat Scolaire", work: "Éducation à la santé", ped: 87, inst: 80, sci: 82, quote: "Se sentir accepté, respecté et utile au sein de la classe.", contribution: "Condition pour oser s'engager devant les autres." },
-      { id: 'e2_p2_005', ext: 'E2_P2', name: "Lutte contre la Sédentarité", years: "Santé Publique", rarity: "uncommon", courant: "Mode de Vie Actif", work: "60 min/jour OMS", ped: 86, inst: 84, sci: 88, quote: "Rompre les temps assis et installer l'envie de bouger.", contribution: "Enjeu majeur collège et lycée." },
-      { id: 'e2_p2_006', ext: 'E2_P2', name: "Image de Soi & Estime de Soi", years: "Psychologie de l'Ado", rarity: "rare", courant: "Identité Corporelle", work: "Fox & Corbin / Marsh", ped: 91, inst: 76, sci: 90, quote: "L'estime de soi corporelle se construit dans les réussites perçues.", contribution: "Sécuriser l'image de soi en Acrosport, Cirque et Sauvetage." },
-      { id: 'e2_p2_007', ext: 'E2_P2', name: "Albert Bandura (Auto-efficacité)", years: "1997", rarity: "legendary", courant: "Apprentissage Social", work: "Self-Efficacy", ped: 96, inst: 80, sci: 97, quote: "Le sentiment d'efficacité personnelle détermine la persévérance.", contribution: "S'appuie sur maîtrise, vicariance et persuasion." },
-      { id: 'e2_p2_008', ext: 'E2_P2', name: "Climat de Maîtrise (Nicholls)", years: "1984–1989", rarity: "epic", courant: "Motivation & Progrès", work: "Maîtrise vs Ego", ped: 93, inst: 78, sci: 92, quote: "Valoriser le progrès personnel plutôt que la seule comparaison.", contribution: "Diminue l'anxiété sociale des élèves en difficulté." },
-      { id: 'e2_p2_009', ext: 'E2_P2', name: "Concept de Soi Physique", years: "Fox & Corbin (1989)", rarity: "rare", courant: "Modèle Hiérarchique", work: "Force, endurance, apparence", ped: 89, inst: 74, sci: 91, quote: "L'estime globale dépend de la valeur physique perçue.", contribution: "Restaure la confiance sur des domaines ciblés." },
-      { id: 'e2_p2_010', ext: 'E2_P2', name: "Exposition au Regard d'Autrui", years: "Pudeur & Vulnérabilité", rarity: "common", courant: "Sécurité Affective", work: "CA3 & Aquatique", ped: 85, inst: 74, sci: 80, quote: "Être observé en maillot ou sur scène génère une forte gêne.", contribution: "Passages en petits groupes et spectateurs bienveillants." },
-      { id: 'e2_p2_011', ext: 'E2_P2', name: "Attribution Causale (Weiner)", years: "Bernard Weiner (1985)", rarity: "epic", courant: "Perception Réussite", work: "Contrôlable / Incontrôlable", ped: 90, inst: 74, sci: 92, quote: "Attribuer ses échecs à l'effort plutôt qu'au 'manque de don'.", contribution: "Permet de dépasser la résignation apprise." },
-      { id: 'e2_p2_012', ext: 'E2_P2', name: "Relations Sociales & Pairs", years: "Sociologie de l'Ado", rarity: "uncommon", courant: "Affiliation & Groupe", work: "Dynamique de groupe", ped: 88, inst: 78, sci: 84, quote: "L'appartenance au groupe de pairs conditionne l'engagement.", contribution: "Utiliser les groupes affinitaires ou hétérogènes à bon escient." },
-      { id: 'e2_p2_013', ext: 'E2_P2', name: "Coopération & Interdépendance", years: "Johnson & Johnson", rarity: "rare", courant: "Apprentissage Coopératif", work: "Groupes coopératifs", ped: 91, inst: 78, sci: 87, quote: "La réussite individuelle passe par l'aide mutuelle.", contribution: "Pivot de l'Acrosport, du Relais et du Sauvetage." },
-      { id: 'e2_p2_014', ext: 'E2_P2', name: "Tutorat entre Pairs", years: "Aide & Réciprocité", rarity: "uncommon", courant: "Co-apprentissage", work: "Vygotski / Topping", ped: 89, inst: 76, sci: 85, quote: "Expliquer renforce autant le tuteur que le tutoré.", contribution: "Différencie efficacement dans une classe de 30 élèves." },
-      { id: 'e2_p2_015', ext: 'E2_P2', name: "Stéréotypes de Genre", years: "Davisse & Louveau", rarity: "epic", courant: "Égalité Filles-Garçons", work: "Mixité & Didactique", ped: 94, inst: 88, sci: 92, quote: "Certaines APSA cristallisent des représentations sexuées.", contribution: "Adapter règles et barèmes pour l'égalité." },
-      { id: 'e2_p2_016', ext: 'E2_P2', name: "Groupements Affinitaires / Niveaux", years: "Organisation de Classe", rarity: "common", courant: "Gestion des Groupes", work: "Différenciation", ped: 84, inst: 74, sci: 78, quote: "Alterner groupes de besoin, affinitaires et mixtes.", contribution: "Sécurise l'entrée sans figer l'entre-soi." },
-      { id: 'e2_p2_017', ext: 'E2_P2', name: "Relations à l'Environnement", years: "CA2 & Éco-citoyenneté", rarity: "common", courant: "Milieu Incertain", work: "Adaptation & Respect", ped: 83, inst: 78, sci: 80, quote: "Lire les indices d'un milieu variable pour agir en sécurité.", contribution: "Pivot des activités CA2 et Sauvetage." },
-      { id: 'e2_p2_018', ext: 'E2_P2', name: "Environnement Incertain (CA2)", years: "Adaptation Motrice", rarity: "uncommon", courant: "Lecture d'Indices", work: "Programmes EPS CA2", ped: 87, inst: 80, sci: 82, quote: "S'adapter en continu au milieu incertain.", contribution: "Développe l'autonomie décisionnelle." },
-      { id: 'e2_p2_019', ext: 'E2_P2', name: "Affordances (Gibson)", years: "James Gibson (1979)", rarity: "rare", courant: "Approche Écologique", work: "Visual Perception", ped: 88, inst: 72, sci: 92, quote: "L'environnement offre directement des possibilités d'action.", contribution: "Aménager le matériel pour guider naturellement le geste." },
-      { id: 'e2_p2_020', ext: 'E2_P2', name: "Développement Durable", years: "Citoyenneté Écologique", rarity: "common", courant: "Respect du Milieu", work: "Parcours Citoyen", ped: 80, inst: 80, sci: 76, quote: "Sensibiliser à la fragilité des milieux naturels.", contribution: "Finalité citoyenne des activités CA2." },
-      { id: 'e2_p2_021', ext: 'E2_P2', name: "Henri Wallon (Développement)", years: "1879–1962", rarity: "mythic", courant: "Psychologie Génétique", work: "Origines du caractère", ped: 95, inst: 86, sci: 98, quote: "L'adolescence articule transformations corporelles, émotions et identité.", contribution: "Comprendre les réactions affectives de l'ado." },
-      { id: 'e2_p2_022', ext: 'E2_P2', name: "Erik Erikson (Identité)", years: "1902–1994", rarity: "epic", courant: "Identité vs Confusion", work: "Enfance et société", ped: 91, inst: 78, sci: 93, quote: "Stade décisif de la construction identitaire.", contribution: "Explique le besoin de reconnaissance par les pairs." },
-      { id: 'e2_p2_023', ext: 'E2_P2', name: "Puberté & Métamorphose", years: "Croissance Rapide", rarity: "common", courant: "Physiologie Ado", work: "Adolescence & Motricité", ped: 84, inst: 74, sci: 84, quote: "La croissance modifie temporairement leviers et coordination.", contribution: "Explique les maladresses passagères." },
-      { id: 'e2_p2_024', ext: 'E2_P2', name: "Maturation Préfrontale", years: "Neurosciences Ado", rarity: "uncommon", courant: "Contrôle Exécutif", work: "Impulsivité & Risque", ped: 86, inst: 74, sci: 90, quote: "Le système émotionnel mûrit plus vite que le cortex préfrontal.", contribution: "Éclaire le besoin de cadre clair chez l'ado." },
-      { id: 'e2_p2_025', ext: 'E2_P2', name: "Jean Piaget (Opérations Formelles)", years: "1955", rarity: "rare", courant: "Constructivisme", work: "Pensée hypothético-déductive", ped: 90, inst: 78, sci: 94, quote: "Accès à la planification abstraite et tactique.", contribution: "Permet les projets d'entraînement CA5 et analyses CA4." },
-      { id: 'e2_p2_026', ext: 'E2_P2', name: "Hétérogénéité Maturationnelle", years: "Collège & Lycée", rarity: "common", courant: "Différenciation", work: "Âge chronologique vs bio", ped: 85, inst: 76, sci: 80, quote: "Des écarts de maturité physique de plusieurs années dans la même classe.", contribution: "Essentiel en Lutte, Handball et Musculation." },
-      { id: 'e2_p2_027', ext: 'E2_P2', name: "Rapport au Corps", years: "Puberté & Métamorphose", rarity: "common", courant: "Transformation Physique", work: "Développement ado", ped: 86, inst: 74, sci: 82, quote: "Éviter l'exposition humiliante du corps en transformation.", contribution: "Adapter les exigences motrices et les regards." },
-      { id: 'e2_p2_028', ext: 'E2_P2', name: "Schéma vs Image du Corps", years: "Schilder / Le Boulch", rarity: "rare", courant: "Psychomotricité", work: "Conscience & Affectivité", ped: 89, inst: 74, sci: 90, quote: "Le schéma est sensori-moteur ; l'image du corps est affective.", contribution: "Distingue difficulté technique et gêne identitaire." },
-      { id: 'e2_p2_029', ext: 'E2_P2', name: "Corps-Objet vs Corps-Sujet", years: "Merleau-Ponty", rarity: "uncommon", courant: "Éducation Corporelle", work: "Philosophie & EPS", ped: 86, inst: 74, sci: 88, quote: "Dépasser le corps machine pour écouter le corps vécu.", contribution: "Approche bienveillante des pratiques corporelles." },
-      { id: 'e2_p2_030', ext: 'E2_P2', name: "Normes Esthétiques & Réseaux", years: "Culture Adolescente", rarity: "uncommon", courant: "Pression Sociale", work: "Musculation & Step", ped: 85, inst: 76, sci: 82, quote: "Déconstruire les standards numériques irréalistes.", contribution: "Promouvoir une pratique lucide et santé." },
-      { id: 'e2_p2_031', ext: 'E2_P2', name: "Rapport aux Autres", years: "Coopération & Opposition", rarity: "uncommon", courant: "Socialisation Motrice", work: "Parlebas", ped: 88, inst: 78, sci: 84, quote: "Respecter l'adversaire comme partenaire indispensable.", contribution: "Central en Handball, Acrosport et Lutte." },
-      { id: 'e2_p2_032', ext: 'E2_P2', name: "Rapport de Force & Respect", years: "Combat & Sports Co", rarity: "common", courant: "Éthique", work: "Lutte & Handball", ped: 84, inst: 76, sci: 78, quote: "Maîtriser son agressivité pour s'opposer loyalement.", contribution: "Règle d'or en Lutte et Handball." },
-      { id: 'e2_p2_033', ext: 'E2_P2', name: "Confiance & Parade", years: "Acrosport & Lutte", rarity: "uncommon", courant: "Sécurité Mutuelle", work: "Rôle de pareur", ped: 88, inst: 76, sci: 82, quote: "Confier son équilibre et assumer la sécurité d'un pair.", contribution: "Apprentissage citoyen concret." },
-      { id: 'e2_p2_034', ext: 'E2_P2', name: "Rôles Sociaux (Juge, Arbitre)", years: "Citoyenneté Active", rarity: "rare", courant: "Formation du Citoyen", work: "Programmes EPS", ped: 91, inst: 86, sci: 84, quote: "Responsabiliser hors du seul statut de pratiquant.", contribution: "Valorisé dans les 5 CA." },
-      { id: 'e2_p2_035', ext: 'E2_P2', name: "Rapport au Risque (Obj/Subj)", years: "Collard / Delignières", rarity: "mythic", courant: "Gestion du Risque", work: "Risque objectif vs subjectif", ped: 96, inst: 86, sci: 96, quote: "Risque subjectif élevé, risque objectif nul.", contribution: "Clé de voûte de la sécurité en EPS." },
-      { id: 'e2_p2_036', ext: 'E2_P2', name: "Lucidité & Connaissance de Soi", years: "Autonomie Sécuritaire", rarity: "uncommon", courant: "Évaluation du Risque", work: "Choix de figures", ped: 87, inst: 76, sci: 84, quote: "Estimer ses capacités pour choisir un défi adapté.", contribution: "Essentiel en Acrosport, Cirque et Sauvetage." },
-      { id: 'e2_p2_037', ext: 'E2_P2', name: "Prise de Risque Tactique", years: "Sports Co & Duel", rarity: "common", courant: "Décision sous Pression", work: "Handball / Ping", ped: 83, inst: 72, sci: 80, quote: "Accepter l'incertitude pour tenter un coup gagnant.", contribution: "Stimule la créativité motrice." },
-      { id: 'e2_p2_038', ext: 'E2_P2', name: "Sécurité Active vs Passive", years: "Prévention EPS", rarity: "rare", courant: "Responsabilisation", work: "Parades vs Tapis", ped: 90, inst: 82, sci: 85, quote: "La sécurité active repose sur l'élève formé.", contribution: "Former des élèves acteurs de la sécurité." },
-      { id: 'e2_p2_039', ext: 'E2_P2', name: "Rapport à la Règle", years: "Méard & Bertone (1998)", rarity: "rare", courant: "De l'Anomie à l'Autonomie", work: "Intégration des règles", ped: 92, inst: 84, sci: 90, quote: "Anomie, hétéronomie, autorégulation puis autonomie.", contribution: "Penser l'arbitrage et les rôles sociaux." },
-      { id: 'e2_p2_040', ext: 'E2_P2', name: "Règles de Sécurité vs de Jeu", years: "Cadre Didactique", rarity: "common", courant: "Intangible / Aménageable", work: "Vie de classe", ped: 84, inst: 80, sci: 76, quote: "Sécurité intangible, règles de jeu adaptables.", contribution: "Clarifier dès la séance 1." },
-      { id: 'e2_p2_041', ext: 'E2_P2', name: "Auto-arbitrage & Fair-Play", years: "Éthique Sportive", rarity: "uncommon", courant: "Responsabilité Morale", work: "CA4 & UNSS", ped: 86, inst: 78, sci: 80, quote: "Signaler sa propre faute sans intervention externe.", contribution: "Aboutissement du parcours citoyen." },
-      { id: 'e2_p2_042', ext: 'E2_P2', name: "Co-construction de la Règle", years: "Méard & Bertone / Oury", rarity: "epic", courant: "Adhésion & Sens", work: "Pédagogie institutionnelle", ped: 91, inst: 80, sci: 88, quote: "Comprendre la règle favorise son respect spontané.", contribution: "Efficace avec les adolescents." },
+      { id: 'e2_p2_002', ext: 'E2_P2', name: "Image & Estime de Soi", years: "Psychologie de l'Ado", rarity: "rare", courant: "Identité Corporelle", work: "Fox & Corbin / Marsh", ped: 91, inst: 76, sci: 90, quote: "L'estime de soi corporelle se construit dans les réussites perçues.", contribution: "Sécuriser l'image de soi en Acrosport, Cirque et Sauvetage." },
+      { id: 'e2_p2_003', ext: 'E2_P2', name: "Auto-efficacité (Bandura)", years: "Albert Bandura (1997)", rarity: "legendary", courant: "Apprentissage Social", work: "Self-Efficacy", ped: 96, inst: 80, sci: 97, quote: "Le sentiment d'efficacité personnelle détermine la persévérance.", contribution: "S'appuie sur maîtrise, vicariance et persuasion." },
+      { id: 'e2_p2_004', ext: 'E2_P2', name: "Climat de Maîtrise (Nicholls)", years: "1984–1989", rarity: "epic", courant: "Motivation & Progrès", work: "Maîtrise vs Ego", ped: 93, inst: 78, sci: 92, quote: "Valoriser le progrès personnel plutôt que la seule comparaison.", contribution: "Diminue l'anxiété sociale des élèves en difficulté." },
+      { id: 'e2_p2_005', ext: 'E2_P2', name: "Attribution Causale (Weiner)", years: "Bernard Weiner (1985)", rarity: "epic", courant: "Perception Réussite", work: "Contrôlable / Incontrôlable", ped: 90, inst: 74, sci: 92, quote: "Attribuer ses échecs à l'effort plutôt qu'au « manque de don ».", contribution: "Permet de dépasser la résignation apprise." },
+      { id: 'e2_p2_006', ext: 'E2_P2', name: "Coopération & Interdépendance", years: "Johnson & Johnson", rarity: "rare", courant: "Apprentissage Coopératif", work: "Groupes coopératifs", ped: 91, inst: 78, sci: 87, quote: "La réussite individuelle passe par l'aide mutuelle.", contribution: "Pivot de l'Acrosport, du Relais et du Sauvetage." },
+      { id: 'e2_p2_007', ext: 'E2_P2', name: "Relations Sociales & Pairs", years: "Sociologie de l'Ado", rarity: "uncommon", courant: "Affiliation & Groupe", work: "Dynamique de groupe", ped: 88, inst: 78, sci: 84, quote: "L'appartenance au groupe de pairs conditionne l'engagement.", contribution: "Utiliser les groupes affinitaires ou hétérogènes à bon escient." },
+      { id: 'e2_p2_008', ext: 'E2_P2', name: "Henri Wallon (Développement)", years: "1879–1962", rarity: "mythic", courant: "Psychologie Génétique", work: "Origines du caractère", ped: 95, inst: 86, sci: 98, quote: "L'adolescence articule transformations corporelles, émotions et identité.", contribution: "Comprendre les réactions affectives de l'adolescent." },
+      { id: 'e2_p2_009', ext: 'E2_P2', name: "Puberté & Métamorphose", years: "Croissance Rapide", rarity: "common", courant: "Physiologie Ado", work: "Adolescence & Motricité", ped: 84, inst: 74, sci: 84, quote: "La croissance modifie temporairement leviers et coordination.", contribution: "Explique les maladresses passagères." },
+      { id: 'e2_p2_010', ext: 'E2_P2', name: "Rapport au Risque (Obj/Subj)", years: "Collard / Delignières", rarity: "mythic", courant: "Gestion du Risque", work: "Risque objectif vs subjectif", ped: 96, inst: 86, sci: 96, quote: "Risque subjectif élevé, risque objectif nul.", contribution: "Clé de voûte de la sécurité en EPS." },
+      { id: 'e2_p2_011', ext: 'E2_P2', name: "Rapport à la Règle", years: "Méard & Bertone (1998)", rarity: "rare", courant: "De l'Anomie à l'Autonomie", work: "Intégration des règles", ped: 92, inst: 84, sci: 90, quote: "Anomie, hétéronomie, autorégulation puis autonomie.", contribution: "Penser l'arbitrage et les rôles sociaux." },
+      { id: 'e2_p2_012', ext: 'E2_P2', name: "Rôles Sociaux (Juge, Arbitre)", years: "Citoyenneté Active", rarity: "uncommon", courant: "Formation du Citoyen", work: "Programmes EPS", ped: 91, inst: 86, sci: 84, quote: "Responsabiliser hors du seul statut de pratiquant.", contribution: "Valorisé dans les 5 Champs d'Apprentissage." },
+      { id: 'e2_p2_013', ext: 'E2_P2', name: "Rapport au Corps", years: "Puberté & Pudeur", rarity: "common", courant: "Sécurité Affective", work: "Développement ado", ped: 86, inst: 74, sci: 82, quote: "Éviter l'exposition humiliante du corps en transformation.", contribution: "Adapter les exigences motrices et les regards." },
+      { id: 'e2_p2_014', ext: 'E2_P2', name: "Rapport aux Autres", years: "Coopération & Opposition", rarity: "uncommon", courant: "Socialisation Motrice", work: "Parlebas", ped: 88, inst: 78, sci: 84, quote: "Respecter l'adversaire comme partenaire indispensable.", contribution: "Central en Handball, Acrosport et Lutte." },
+      { id: 'e2_p2_015', ext: 'E2_P2', name: "Affordances (Gibson)", years: "James Gibson (1979)", rarity: "rare", courant: "Approche Écologique", work: "Visual Perception", ped: 88, inst: 72, sci: 92, quote: "L'environnement offre directement des possibilités d'action.", contribution: "Aménager le matériel pour guider naturellement le geste." },
 
-      // PACK 3 (E2_P3) : DIDACTIQUE, PÉDAGOGIE & TECHNOLOGIE DES 9 APSA (54)
-      { id: 'e2_p3_001', ext: 'E2_P3', name: "Relais Vitesse — Enjeux (CA1)", years: "Athlétisme • CA1", rarity: "rare", courant: "Transmission Lancée", work: "Programmes EPS", ped: 90, inst: 82, sci: 86, quote: "Conserver la vitesse maximale du témoin par la coopération.", contribution: "Allie sprint et coordination collective." },
-      { id: 'e2_p3_002', ext: 'E2_P3', name: "Relais Vitesse — Technologie", years: "Biomécanique Sprint", rarity: "uncommon", courant: "Cycle de Course", work: "Main opposée", ped: 86, inst: 74, sci: 88, quote: "Transmission en main opposée à vitesse équivalente.", contribution: "Évite décélération et chute du témoin." },
-      { id: 'e2_p3_003', ext: 'E2_P3', name: "Relais Vitesse — Observables", years: "Conduites Typiques", rarity: "common", courant: "Diagnostic", work: "Débutant vs Confirmé", ped: 84, inst: 72, sci: 80, quote: "Le débutant s'arrête ; l'expert part sur marque.", contribution: "Identifie l'obstacle prioritaire." },
-      { id: 'e2_p3_004', ext: 'E2_P3', name: "Relais Vitesse — Variables", years: "Ingénierie", rarity: "epic", courant: "Adaptation", work: "Zone, marques, signal", ped: 92, inst: 78, sci: 88, quote: "Allonger la zone et matérialiser la marque au sol.", contribution: "Provoque la transmission lancée." },
-      { id: 'e2_p3_005', ext: 'E2_P3', name: "Relais Vitesse — Situation", years: "Tâche de Référence", rarity: "uncommon", courant: "Gain de Temps", work: "Duo vs somme temps", ped: 89, inst: 76, sci: 84, quote: "Comparer le chrono duo à la somme des temps individuels.", contribution: "Indicateur motivant et objectif." },
-      { id: 'e2_p3_006', ext: 'E2_P3', name: "Relais Vitesse — Sécurité", years: "Prévention", rarity: "common", courant: "Couloirs", work: "Ischio-jambiers", ped: 82, inst: 76, sci: 78, quote: "Échauffement progressif et respect strict des couloirs.", contribution: "Prévient claquages et collisions." },
-
-      { id: 'e2_p3_007', ext: 'E2_P3', name: "Sauvetage — Enjeux (CA2)", years: "Aquatique • CA2", rarity: "rare", courant: "Secourisme", work: "Programmes EPS", ped: 91, inst: 86, sci: 85, quote: "Allier vitesse, apnée et sécurité de la victime.", contribution: "Forte utilité citoyenne anti-noyade." },
-      { id: 'e2_p3_008', ext: 'E2_P3', name: "Sauvetage — Technologie", years: "Hydrodynamique", rarity: "uncommon", courant: "Propulsion", work: "Canard & Remorquage", ped: 87, inst: 76, sci: 86, quote: "Maintenir les voies aériennes du mannequin hors de l'eau.", contribution: "Gère le déséquilibre de la charge." },
-      { id: 'e2_p3_009', ext: 'E2_P3', name: "Sauvetage — Observables", years: "Conduites Typiques", rarity: "common", courant: "Diagnostic", work: "Expiration active", ped: 84, inst: 72, sci: 80, quote: "Observer immersion et maintien de la tête.", contribution: "Cible les remédiations techniques." },
-      { id: 'e2_p3_010', ext: 'E2_P3', name: "Sauvetage — Variables", years: "Ingénierie", rarity: "epic", courant: "Adaptation Milieu", work: "Profondeur, palmes", ped: 92, inst: 78, sci: 86, quote: "Varier profondeur, matériel et distance d'approche.", contribution: "Sécurise et différencie les niveaux." },
-      { id: 'e2_p3_011', ext: 'E2_P3', name: "Sauvetage — Situation", years: "Parcours Sauveteur", rarity: "uncommon", courant: "Lucidité", work: "Relais chronométré", ped: 88, inst: 76, sci: 84, quote: "Approche, immersion et remorquage en duo.", contribution: "Engagement réaliste et coopératif." },
-      { id: 'e2_p3_012', ext: 'E2_P3', name: "Sauvetage — Sécurité", years: "Réglementation", rarity: "legendary", courant: "Prévention Noyade", work: "Interdiction hyperventilation", ped: 92, inst: 94, sci: 86, quote: "Surveillance constante et apnées limitées.", contribution: "Impératif légal absolu en piscine." },
-
-      { id: 'e2_p3_013', ext: 'E2_P3', name: "Lutte — Enjeux (CA4)", years: "Combat • CA4", rarity: "epic", courant: "Déséquilibre", work: "Programmes EPS", ped: 91, inst: 82, sci: 86, quote: "Accepter le contact pour contrôler l'adversaire.", contribution: "Duel loyal et stratégique." },
-      { id: 'e2_p3_014', ext: 'E2_P3', name: "Lutte — Technologie", years: "Saisies & Appuis", rarity: "uncommon", courant: "Biomécanique", work: "Centre de gravité", ped: 87, inst: 74, sci: 86, quote: "Sortir le centre de gravité du polygone adverse.", contribution: "Principes d'attaque et de défense." },
-      { id: 'e2_p3_015', ext: 'E2_P3', name: "Lutte — Observables", years: "Conduites Typiques", rarity: "common", courant: "Diagnostic", work: "Postures & Chutes", ped: 84, inst: 72, sci: 78, quote: "Le débutant subit ; le confirmé feinte et déséquilibre.", contribution: "Guide l'arbitrage élève." },
-      { id: 'e2_p3_016', ext: 'E2_P3', name: "Lutte — Variables", years: "Ingénierie", rarity: "rare", courant: "Adaptation Duel", work: "Départ à genoux", ped: 90, inst: 78, sci: 85, quote: "Démarrer au sol pour réduire la peur de chuter.", contribution: "Favorise l'entrée des débutants." },
-      { id: 'e2_p3_017', ext: 'E2_P3', name: "Lutte — Situation", years: "Jeux d'Opposition", rarity: "common", courant: "Progressivité", work: "Tortue / Foulards", ped: 86, inst: 74, sci: 78, quote: "Passer par des jeux ludiques avant le combat debout.", contribution: "Dédramatise le corps à corps." },
-      { id: 'e2_p3_018', ext: 'E2_P3', name: "Lutte — Sécurité", years: "Règles d'Or", rarity: "mythic", courant: "Intégrité Physique", work: "Interdits absolus", ped: 95, inst: 92, sci: 88, quote: "Ne pas faire mal, ne pas se faire mal, ne pas se laisser faire mal.", contribution: "Garantit la confiance en combat scolaire." },
-
-      { id: 'e2_p3_019', ext: 'E2_P3', name: "Tennis de Table — Enjeux (CA4)", years: "Raquette • CA4", rarity: "uncommon", courant: "Rupture", work: "Programmes EPS", ped: 88, inst: 78, sci: 84, quote: "Créer de l'incertitude spatio-temporelle.", contribution: "Passer du renvoi à l'opposition." },
-      { id: 'e2_p3_020', ext: 'E2_P3', name: "Tennis de Table — Technologie", years: "Trajectoires", rarity: "uncommon", courant: "Effets", work: "Topspin / Coupé", ped: 86, inst: 74, sci: 85, quote: "Inclinaison et accélération de raquette à l'impact.", contribution: "Maîtriser vitesse, direction et effets." },
-      { id: 'e2_p3_021', ext: 'E2_P3', name: "Tennis de Table — Observables", years: "Conduites Typiques", rarity: "common", courant: "Diagnostic", work: "Replacement", ped: 84, inst: 72, sci: 78, quote: "Observer le replacement et le jeu dans la zone libre.", contribution: "Structure l'observation en duo." },
-      { id: 'e2_p3_022', ext: 'E2_P3', name: "Tennis de Table — Variables", years: "Ingénierie", rarity: "rare", courant: "Score Parlant", work: "Zones bonus", ped: 90, inst: 78, sci: 86, quote: "Bonifier les points marqués dans les couloirs latéraux.", contribution: "Dépasse le simple jeu central." },
-      { id: 'e2_p3_023', ext: 'E2_P3', name: "Tennis de Table — Situation", years: "Duel à Thème", rarity: "common", courant: "Tactique", work: "Match à bonus", ped: 85, inst: 74, sci: 80, quote: "Alterner jeu court/long pour déplacer l'adversaire.", contribution: "Donne un sens tactique à la technique." },
-      { id: 'e2_p3_024', ext: 'E2_P3', name: "Tennis de Table — Sécurité", years: "Espaces", rarity: "common", courant: "Organisation", work: "Tables & balles", ped: 80, inst: 74, sci: 74, quote: "Espacer les tables et ramasser les balles au sol.", contribution: "Évite glissades et chocs." },
-
-      { id: 'e2_p3_025', ext: 'E2_P3', name: "Step — Enjeux (CA5)", years: "Entretien • CA5", rarity: "uncommon", courant: "Charge & Rythme", work: "Programmes EPS", ped: 87, inst: 78, sci: 86, quote: "Ajuster la charge cardiaque entre BPM et ressentis.", contribution: "Conception d'un projet aérobie." },
-      { id: 'e2_p3_026', ext: 'E2_P3', name: "Step — Technologie", years: "Coordination", rarity: "common", courant: "Structure 32 temps", work: "Basic, V-step", ped: 84, inst: 72, sci: 82, quote: "Enchaîner pas et bras sur des phrases musicales.", contribution: "Articule rythme et intensité." },
-      { id: 'e2_p3_027', ext: 'E2_P3', name: "Step — Observables", years: "Conduites Typiques", rarity: "common", courant: "Diagnostic", work: "Appuis & FC", ped: 84, inst: 72, sci: 80, quote: "Pose complète du pied et zone cardiaque cible.", contribution: "Ajuste l'effort en séance." },
-      { id: 'e2_p3_028', ext: 'E2_P3', name: "Step — Variables", years: "Ingénierie", rarity: "rare", courant: "Modulation", work: "BPM, hauteur, bras", ped: 90, inst: 78, sci: 86, quote: "Moduler hauteur, tempo et amplitudes de bras.", contribution: "Personnalise exactement la charge." },
-      { id: 'e2_p3_029', ext: 'E2_P3', name: "Step — Situation", years: "Carnet & Projet", rarity: "uncommon", courant: "Autonomie", work: "Blocs & Borg", ped: 88, inst: 76, sci: 84, quote: "Croiser fréquence cardiaque et échelle de Borg.", contribution: "Pratiquant lucide et autonome." },
-      { id: 'e2_p3_030', ext: 'E2_P3', name: "Step — Sécurité", years: "Articulaire", rarity: "common", courant: "Appuis & Dos", work: "Descente amortie", ped: 83, inst: 74, sci: 80, quote: "Poser tout le pied et fléchir à la descente.", contribution: "Protège genoux et chevilles." },
-
-      { id: 'e2_p3_031', ext: 'E2_P3', name: "Acrosport — Enjeux (CA3)", years: "Artistique • CA3", rarity: "rare", courant: "Portés", work: "Programmes EPS", ped: 92, inst: 82, sci: 85, quote: "Pyramides stables et esthétiques en sécurité.", contribution: "Allie biomécanique, confiance et art." },
-      { id: 'e2_p3_032', ext: 'E2_P3', name: "Acrosport — Technologie", years: "Rôles & Forces", rarity: "uncommon", courant: "Stabilité", work: "Porteur / Voltigeur", ped: 88, inst: 76, sci: 86, quote: "Aligner segments et appuyer sur les zones dures.", contribution: "Base technique des pyramides." },
-      { id: 'e2_p3_033', ext: 'E2_P3', name: "Acrosport — Observables", years: "Conduites Typiques", rarity: "common", courant: "Diagnostic", work: "Maintien 3s", ped: 84, inst: 72, sci: 80, quote: "Stabilité 3s, montages et regard adressé.", contribution: "Vise la composition chorégraphique." },
-      { id: 'e2_p3_034', ext: 'E2_P3', name: "Acrosport — Variables", years: "Ingénierie", rarity: "epic", courant: "Différenciation", work: "Catalogue de figures", ped: 91, inst: 78, sci: 86, quote: "Choisir ses figures par niveaux de difficulté.", contribution: "Adapte les défis aux gabarits." },
-      { id: 'e2_p3_035', ext: 'E2_P3', name: "Acrosport — Situation", years: "Création", rarity: "uncommon", courant: "Expression", work: "Thème & Liaisons", ped: 88, inst: 76, sci: 82, quote: "4 figures liées au service d'un thème choisi.", contribution: "Valorise chorégraphe et gymnaste." },
-      { id: 'e2_p3_036', ext: 'E2_P3', name: "Acrosport — Sécurité", years: "Zones de Pose", rarity: "legendary", courant: "Parade Active", work: "Dos plat", ped: 94, inst: 90, sci: 88, quote: "Jamais au milieu du dos ; parade active obligatoire.", contribution: "Risque objectif nul en hauteur." },
-
-      { id: 'e2_p3_037', ext: 'E2_P3', name: "Arts du Cirque — Enjeux (CA3)", years: "Artistique • CA3", rarity: "uncommon", courant: "Création", work: "Programmes EPS", ped: 89, inst: 78, sci: 82, quote: "Transformer la prouesse en intention expressive.", contribution: "Acceptation de l'erreur et risque maîtrisé." },
-      { id: 'e2_p3_038', ext: 'E2_P3', name: "Arts du Cirque — Technologie", years: "Engins", rarity: "common", courant: "Jonglage", work: "Hauteur constante", ped: 85, inst: 72, sci: 80, quote: "Regarder le point haut plutôt que ses mains.", contribution: "Repère clé pour progresser vite." },
-      { id: 'e2_p3_039', ext: 'E2_P3', name: "Arts du Cirque — Observables", years: "Conduites Typiques", rarity: "common", courant: "Expressivité", work: "Regard public", ped: 84, inst: 72, sci: 78, quote: "Adresser son geste au spectateur.", contribution: "Transition atelier vers spectacle." },
-      { id: 'e2_p3_040', ext: 'E2_P3', name: "Arts du Cirque — Variables", years: "Ingénierie", rarity: "rare", courant: "Accessibilité", work: "Foulards lents", ped: 89, inst: 76, sci: 84, quote: "Utiliser des foulards pour ralentir la trajectoire.", contribution: "Différenciation immédiate." },
-      { id: 'e2_p3_041', ext: 'E2_P3', name: "Arts du Cirque — Situation", years: "Mise en Scène", rarity: "uncommon", courant: "Créativité", work: "Numéro collectif", ped: 88, inst: 76, sci: 82, quote: "L'objet devient un personnage de l'histoire.", contribution: "Dédramatise l'erreur scénique." },
-      { id: 'e2_p3_042', ext: 'E2_P3', name: "Arts du Cirque — Sécurité", years: "Équilibres", rarity: "common", courant: "Parade", work: "Zone de chute", ped: 82, inst: 76, sci: 76, quote: "Dégager la zone et parer les engins instables.", contribution: "Explorer le déséquilibre sereinement." },
-
-      { id: 'e2_p3_043', ext: 'E2_P3', name: "Handball — Enjeux (CA4)", years: "Sport Co • CA4", rarity: "legendary", courant: "Attaque / Défense", work: "Programmes EPS", ped: 94, inst: 86, sci: 88, quote: "Déséquilibrer la défense pour atteindre la cible.", contribution: "Intelligence tactique collective." },
-      { id: 'e2_p3_044', ext: 'E2_P3', name: "Handball — Technologie", years: "Duel Tireur", rarity: "uncommon", courant: "Armé du Bras", work: "Passe, tir, appuis", ped: 87, inst: 76, sci: 84, quote: "Dissocier course et vision du jeu, armer coude haut.", contribution: "Efficacité offensive et précision." },
-      { id: 'e2_p3_045', ext: 'E2_P3', name: "Handball — Observables", years: "Lecture du Jeu", rarity: "common", courant: "Diagnostic", work: "Grappe vs Écarté", ped: 86, inst: 74, sci: 80, quote: "Dépasser le jeu en grappe pour utiliser les couloirs.", contribution: "Grille classique en sports co." },
-      { id: 'e2_p3_046', ext: 'E2_P3', name: "Handball — Variables", years: "Ingénierie", rarity: "epic", courant: "Surnombre", work: "4c3, bonus", ped: 93, inst: 80, sci: 88, quote: "Créer un surnombre offensif ou bonifier le jeu rapide.", contribution: "Fait émerger passe et contre-attaque." },
-      { id: 'e2_p3_047', ext: 'E2_P3', name: "Handball — Situation", years: "Zone Avant", rarity: "rare", courant: "Problème Tactique", work: "Dribble interdit", ped: 90, inst: 78, sci: 85, quote: "Interdire le dribble en zone centrale pour lever la tête.", contribution: "Cible l'obstacle des débutants." },
-      { id: 'e2_p3_048', ext: 'E2_P3', name: "Handball — Sécurité", years: "Fair-Play", rarity: "common", courant: "Protection", work: "Zone interdite", ped: 83, inst: 78, sci: 76, quote: "Sanctionner les contacts dangereux sur tireur en l'air.", contribution: "Engagement intense mais loyal." },
-
-      { id: 'e2_p3_049', ext: 'E2_P3', name: "Musculation — Enjeux (CA5)", years: "Entretien • CA5", rarity: "legendary", courant: "Projet & Sécurité", work: "Programmes EPS", ped: 93, inst: 86, sci: 92, quote: "Planifier sa charge selon un mobile personnel.", contribution: "Rôle de pareur et dos sain." },
-      { id: 'e2_p3_050', ext: 'E2_P3', name: "Musculation — Technologie", years: "Paramètres", rarity: "uncommon", courant: "Planification", work: "% RM, séries, récup", ped: 88, inst: 78, sci: 90, quote: "Ajuster % RM, répétitions et temps de repos.", contribution: "Différencie selon l'objectif." },
-      { id: 'e2_p3_051', ext: 'E2_P3', name: "Musculation — Observables", years: "Posture", rarity: "common", courant: "Diagnostic", work: "Dos plat, expire", ped: 85, inst: 74, sci: 82, quote: "Alignement vertébral et expiration à l'effort.", contribution: "Critères clés pour le pareur." },
-      { id: 'e2_p3_052', ext: 'E2_P3', name: "Musculation — Variables", years: "Ingénierie", rarity: "rare", courant: "Biomécanique", work: "Tempo, levier", ped: 90, inst: 78, sci: 88, quote: "Moduler vitesse d'exécution et bras de levier.", contribution: "Intensifie sans alourdir." },
-      { id: 'e2_p3_053', ext: 'E2_P3', name: "Musculation — Situation", years: "Carnet", rarity: "uncommon", courant: "Autonomie", work: "Duo Pareur", ped: 89, inst: 78, sci: 86, quote: "Croiser carnet d'entraînement et feedback du pair.", contribution: "Lucidité et responsabilité." },
-      { id: 'e2_p3_054', ext: 'E2_P3', name: "Musculation — Sécurité", years: "Intégrité", rarity: "mythic", courant: "Règles de Base", work: "Stop-disques", ped: 95, inst: 92, sci: 90, quote: "Stop-disques obligatoires et pareur attentif.", contribution: "Prérequis absolu avant toute barre." }
+      // PACK 3 (E2_P3) : DIDACTIQUE, PÉDAGOGIE & TECHNOLOGIE DES 9 APSA
+      { id: 'e2_p3_001', ext: 'E2_P3', name: "Relais Vitesse — Enjeux (CA1)", years: "Athlétisme • CA1", rarity: "rare", courant: "Transmission Lancée", work: "Programmes EPS", ped: 90, inst: 82, sci: 86, quote: "Conserver la vitesse maximale du témoin par la coopération.", contribution: "Allie sprint et coordination collective sur zone balisée." },
+      { id: 'e2_p3_002', ext: 'E2_P3', name: "Relais Vitesse — Variables", years: "Ingénierie", rarity: "epic", courant: "Adaptation", work: "Zone, marques, signal", ped: 92, inst: 78, sci: 88, quote: "Allonger la zone et matérialiser la marque au sol.", contribution: "Provoque la transmission lancée sans ralentissement." },
+      { id: 'e2_p3_003', ext: 'E2_P3', name: "Sauvetage — Enjeux (CA2)", years: "Aquatique • CA2", rarity: "rare", courant: "Secourisme", work: "Programmes EPS", ped: 91, inst: 86, sci: 85, quote: "Allier vitesse, apnée et sécurité de la victime.", contribution: "Forte utilité citoyenne contre les noyades." },
+      { id: 'e2_p3_004', ext: 'E2_P3', name: "Sauvetage — Sécurité", years: "Réglementation", rarity: "legendary", courant: "Prévention Noyade", work: "Interdiction hyperventilation", ped: 92, inst: 94, sci: 86, quote: "Surveillance constante et apnées limitées.", contribution: "Impératif légal absolu en piscine scolaire." },
+      { id: 'e2_p3_005', ext: 'E2_P3', name: "Lutte — Enjeux (CA4)", years: "Combat • CA4", rarity: "epic", courant: "Déséquilibre", work: "Programmes EPS", ped: 91, inst: 82, sci: 86, quote: "Accepter le contact pour contrôler l'adversaire.", contribution: "Duel loyal, stratégique et respectueux de l'intégrité." },
+      { id: 'e2_p3_006', ext: 'E2_P3', name: "Lutte — Sécurité (Règles d'Or)", years: "Intégrité Physique", rarity: "mythic", courant: "Combat Scolaire", work: "Interdits absolus", ped: 95, inst: 92, sci: 88, quote: "Ne pas faire mal, ne pas se faire mal, ne pas se laisser faire mal.", contribution: "Garantit la confiance en combat scolaire." },
+      { id: 'e2_p3_007', ext: 'E2_P3', name: "Tennis de Table — Enjeux (CA4)", years: "Raquette • CA4", rarity: "uncommon", courant: "Rupture", work: "Programmes EPS", ped: 88, inst: 78, sci: 84, quote: "Créer de l'incertitude spatio-temporelle.", contribution: "Passer du renvoi coopératif à l'opposition tactique." },
+      { id: 'e2_p3_008', ext: 'E2_P3', name: "Tennis de Table — Variables", years: "Score Parlant", rarity: "rare", courant: "Zones Bonus", work: "Cibles latérales", ped: 90, inst: 78, sci: 86, quote: "Bonifier les points marqués dans les couloirs latéraux.", contribution: "Dépasse le simple jeu axial de débutant." },
+      { id: 'e2_p3_009', ext: 'E2_P3', name: "Step — Enjeux (CA5)", years: "Entretien • CA5", rarity: "uncommon", courant: "Charge & Rythme", work: "Programmes EPS", ped: 87, inst: 78, sci: 86, quote: "Ajuster la charge cardiaque entre BPM et ressentis.", contribution: "Conception d'un projet aérobie personnalisé." },
+      { id: 'e2_p3_010', ext: 'E2_P3', name: "Step — Variables & Borg", years: "Modulation", rarity: "rare", courant: "Autonomie", work: "BPM, hauteur, bras", ped: 90, inst: 78, sci: 86, quote: "Moduler hauteur, tempo et amplitudes de bras.", contribution: "Croise fréquence cardiaque et échelle de Borg." },
+      { id: 'e2_p3_011', ext: 'E2_P3', name: "Acrosport — Enjeux (CA3)", years: "Artistique • CA3", rarity: "rare", courant: "Portés", work: "Programmes EPS", ped: 92, inst: 82, sci: 85, quote: "Pyramides stables et esthétiques en sécurité.", contribution: "Allie biomécanique, confiance et expression artistique." },
+      { id: 'e2_p3_012', ext: 'E2_P3', name: "Acrosport — Sécurité & Parade", years: "Zones de Pose", rarity: "legendary", courant: "Parade Active", work: "Dos plat", ped: 94, inst: 90, sci: 88, quote: "Jamais au milieu du dos ; parade active obligatoire.", contribution: "Risque objectif nul lors des montages." },
+      { id: 'e2_p3_013', ext: 'E2_P3', name: "Arts du Cirque — Enjeux (CA3)", years: "Artistique • CA3", rarity: "uncommon", courant: "Création", work: "Programmes EPS", ped: 89, inst: 78, sci: 82, quote: "Transformer la prouesse en intention expressive.", contribution: "Acceptation de l'erreur et prise de risque maîtrisée." },
+      { id: 'e2_p3_014', ext: 'E2_P3', name: "Arts du Cirque — Variables", years: "Accessibilité", rarity: "common", courant: "Foulards lents", work: "Jonglage", ped: 86, inst: 74, sci: 80, quote: "Utiliser des foulards pour ralentir la trajectoire.", contribution: "Différenciation immédiate pour la réussite de tous." },
+      { id: 'e2_p3_015', ext: 'E2_P3', name: "Handball — Enjeux (CA4)", years: "Sport Co • CA4", rarity: "legendary", courant: "Attaque / Défense", work: "Programmes EPS", ped: 94, inst: 86, sci: 88, quote: "Déséquilibrer la défense pour atteindre la cible.", contribution: "Développe l'intelligence tactique collective." },
+      { id: 'e2_p3_016', ext: 'E2_P3', name: "Handball — Variables", years: "Surnombre", rarity: "epic", courant: "4c3, bonus", work: "Dribble interdit", ped: 93, inst: 80, sci: 88, quote: "Créer un surnombre offensif ou interdire le dribble en zone centrale.", contribution: "Fait émerger la passe et le jeu rapide." },
+      { id: 'e2_p3_017', ext: 'E2_P3', name: "Musculation — Enjeux (CA5)", years: "Entretien • CA5", rarity: "legendary", courant: "Projet & Sécurité", work: "Programmes EPS", ped: 93, inst: 86, sci: 92, quote: "Planifier sa charge selon un mobile personnel.", contribution: "Rôle de pareur et posture dorsale saine." },
+      { id: 'e2_p3_018', ext: 'E2_P3', name: "Musculation — Sécurité", years: "Intégrité", rarity: "mythic", courant: "Règles de Base", work: "Stop-disques", ped: 95, inst: 92, sci: 90, quote: "Stop-disques obligatoires, dos plat et pareur attentif.", contribution: "Prérequis absolu avant toute barre chargée." }
     ];
 
     // =========================================================================
@@ -1145,8 +1058,8 @@
           ...createFreshSeason2State(),
           ...parsed,
           credits: Math.max(0, Number(parsed.credits ?? 500)),
-          energyPacks: Math.max(0, Math.min(MAX_ENERGY_PACKS, Number(parsed.energyPacks ?? MAX_ENERGY_PACKS))),
-          elitePacks: Math.max(0, Math.min(MAX_ELITE_PACKS, Number(parsed.elitePacks ?? MAX_ELITE_PACKS))),
+          energyPacks: Math.max(0, Math.min(MAX_ENERGY_PACKS, Number(parsed.energyPacks ?? parsed.normalGauge ?? MAX_ENERGY_PACKS))),
+          elitePacks: Math.max(0, Math.min(MAX_ELITE_PACKS, Number(parsed.elitePacks ?? parsed.eliteGauge ?? MAX_ELITE_PACKS))),
           packsOpened: Math.max(0, Number(parsed.packsOpened ?? 0)),
           packsOpenedE1: Math.max(0, Number(parsed.packsOpenedE1 ?? parsed.packsOpened ?? 0)),
           packsOpenedE2: Math.max(0, Number(parsed.packsOpenedE2 ?? 0)),
@@ -1224,6 +1137,32 @@
       updateUI();
       renderCollection();
       showToast(`♻️ Doublons recyclés : +${formatNumberFR(gained)} 🎓`);
+    }
+
+    function resetModeConfirmation() {
+      const label = document.getElementById('reset-mode-label');
+      if (label) label.textContent = activeMode;
+      document.getElementById('reset-modal')?.classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal')?.classList.add('hidden');
+    }
+
+    function executeModeReset() {
+      const pool = getActivePool();
+      for (const card of pool) {
+        delete gameState.collection[card.id];
+        delete gameState.foilCollection[card.id];
+        delete gameState.archiveCollection[card.id];
+      }
+      if (activeMode === 'E2') gameState.packsOpenedE2 = 0;
+      else gameState.packsOpenedE1 = 0;
+      saveGameState();
+      updateUI();
+      renderCollection();
+      closeResetModal();
+      showToast(`Progression ${activeMode} réinitialisée.`);
     }
 
     // =========================================================================
@@ -1318,7 +1257,7 @@
     }
 
     // =========================================================================
-    // 7. MISE À JOUR DE L'UI (DISTINCT E1 / E2)
+    // 7. MISE À JOUR DE L'UI (STRICTEMENT DISTINCT E1 / E2)
     // =========================================================================
     function updateUI() {
       const pool = getActivePool();
@@ -1352,11 +1291,14 @@
       setText('dupes-value-badge', `+${formatNumberFR(computeDuplicateRecycleValue())} 🎓`);
 
       ['T1', 'T2', 'T3'].forEach(ext => {
+        const extTotal = CARDS_DB.filter(c => c.ext === ext).length;
         const owned = CARDS_DB.filter(c => c.ext === ext && (gameState.collection[c.id] || 0) > 0).length;
         setText(`ext-count-${ext}`, owned);
+        setText(`ext-total-${ext}`, extTotal);
         setText(`pext-prog-${ext}`, owned);
+        setText(`pext-total-${ext}`, extTotal);
         const bar = document.getElementById(`pext-bar-${ext}`);
-        if (bar) bar.style.width = `${Math.round((owned / 60) * 100)}%`;
+        if (bar && extTotal > 0) bar.style.width = `${Math.round((owned / extTotal) * 100)}%`;
       });
 
       ['E2_P1', 'E2_P2', 'E2_P3'].forEach(ext => {
@@ -1405,10 +1347,11 @@
 
       lastPackConfig = { ext, tier };
       const sourcePool = (ext.startsWith('E2_') ? E2_CARDS_DB : CARDS_DB).filter(c => c.ext === ext);
+      const isGodPack = Math.random() < 1 / 1000;
       const pulled = [];
 
       for (let i = 0; i < 5; i++) {
-        const rarity = rollRarity(isElite);
+        const rarity = isGodPack ? (i === 0 ? 'mythic' : 'legendary') : rollRarity(isElite);
         let card;
         if (rarity === 'secret') {
           card = SECRET_CAPEPS_CARD;
@@ -1442,7 +1385,7 @@
 
       saveGameState();
       updateUI();
-      renderReveal(ext, pulled);
+      renderReveal(ext, pulled, isGodPack);
     }
 
     function reopenLastPack() {
@@ -1473,7 +1416,7 @@
           : '';
       const lockedClass = owned ? '' : 'opacity-45 grayscale';
       return `
-        <div onclick="inspectCard('${card.id}')" class="card-container rarity-${card.rarity} ${lockedClass} p-3 flex flex-col justify-between gap-2.5 cursor-pointer select-none h-full min-h-[270px]">
+        <div onclick="inspectCard('${card.id}')" class="card-container rarity-${card.rarity} ${lockedClass} p-3 flex flex-col justify-between gap-2.5 cursor-pointer select-none h-full min-h-[278px]">
           ${variant !== 'normal' ? '<div class="foil-overlay absolute inset-0"></div>' : ''}
           <div class="card-inner-header relative z-10 flex items-center justify-between gap-1 px-2 py-1 rounded-lg">
             <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">${RARITY_LABELS[card.rarity] || card.rarity}</span>
@@ -1515,12 +1458,12 @@
         </div>`;
     }
 
-    function renderReveal(ext, pulled) {
+    function renderReveal(ext, pulled, isGodPack = false) {
       const rz = document.getElementById('reveal-zone');
       const grid = document.getElementById('reveal-grid');
       const sub = document.getElementById('reveal-subtitle');
       if (!rz || !grid) return;
-      if (sub) sub.textContent = `Extension ${ext} — 5 cartes tirées !`;
+      if (sub) sub.textContent = isGodPack ? `🌟 GOD PACK ! Extension ${ext} — 5 cartes d'exception !` : `Extension ${ext} — 5 cartes tirées !`;
       grid.innerHTML = pulled.map((p, idx) => `
         <div class="flip-slot" id="flip-slot-${idx}" onclick="this.classList.add('is-flipped')">
           <div class="flip-inner">
@@ -1596,7 +1539,7 @@
     function nextFlashcard() {
       const pool = getActivePool();
       currentFlashcard = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById('flashcard-meta').textContent = `${currentFlashcard.ext} • ${currentFlashcard.courant}`;
+      document.getElementById('flashcard-meta').textContent = `${currentFlashcard.ext} • ${currentFlashcard.courant} • ${currentFlashcard.years}`;
       document.getElementById('flashcard-front').textContent = currentFlashcard.name;
       const back = document.getElementById('flashcard-back');
       back.innerHTML = `<b>« ${currentFlashcard.quote} »</b><br/>${currentFlashcard.contribution}`;
@@ -1668,16 +1611,16 @@
 
       const rivals = activeMode === 'E2'
         ? [
-            { name: 'Clara_STAPS', score: 142300, cards: 92, packs: 310, elo: 1465 },
-            { name: 'Lucas_EPS', score: 88450, cards: 74, packs: 215, elo: 1380 },
-            { name: 'Ines_CAPEPS', score: 54120, cards: 61, packs: 162, elo: 1310 },
-            { name: 'Noah_Aggreg', score: 21840, cards: 42, packs: 95, elo: 1245 }
+            { name: 'Clara_STAPS', score: 142300, cards: 41, packs: 310, elo: 1465 },
+            { name: 'Lucas_EPS', score: 88450, cards: 35, packs: 215, elo: 1380 },
+            { name: 'Ines_CAPEPS', score: 54120, cards: 28, packs: 162, elo: 1310 },
+            { name: 'Noah_Aggreg', score: 21840, cards: 19, packs: 95, elo: 1245 }
           ]
         : [
-            { name: 'Prof_HistoireEPS', score: 425600, cards: 158, packs: 820, elo: 1540 },
-            { name: 'Emma_Saison2', score: 284100, cards: 142, packs: 610, elo: 1475 },
-            { name: 'Theo_Didact', score: 168900, cards: 119, packs: 430, elo: 1390 },
-            { name: 'Lea_Bordeaux', score: 94300, cards: 98, packs: 290, elo: 1295 }
+            { name: 'Prof_HistoireEPS', score: 425600, cards: 44, packs: 820, elo: 1540 },
+            { name: 'Emma_Saison2', score: 284100, cards: 39, packs: 610, elo: 1475 },
+            { name: 'Theo_Didact', score: 168900, cards: 33, packs: 430, elo: 1390 },
+            { name: 'Lea_Bordeaux', score: 94300, cards: 27, packs: 290, elo: 1295 }
           ];
 
       const rows = [
